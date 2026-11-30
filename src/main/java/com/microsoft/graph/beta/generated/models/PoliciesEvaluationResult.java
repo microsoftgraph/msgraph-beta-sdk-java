@@ -66,7 +66,7 @@ public class PoliciesEvaluationResult implements AdditionalDataHolder, BackedMod
         return this.backingStore;
     }
     /**
-     * Gets the details property value. The details property
+     * Gets the details property value. The per-policy evaluation results. Entries with errorDetails can be returned even when detailed successful results weren&apos;t requested. Read-only.
      * @return a {@link java.util.List<PoliciesEvaluationDetail>}
      */
     @jakarta.annotation.Nullable
@@ -99,7 +99,7 @@ public class PoliciesEvaluationResult implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("httpMethod");
     }
     /**
-     * Gets the isBlocked property value. The isBlocked property
+     * Gets the isBlocked property value. Indicates whether the resource policy service would block the simulated request. Evaluation actions don&apos;t perform the simulated request. Read-only.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -107,7 +107,7 @@ public class PoliciesEvaluationResult implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("isBlocked");
     }
     /**
-     * Gets the message property value. The message property
+     * Gets the message property value. A human-readable evaluation outcome or reason evaluation was skipped. A noncompliance message names at most four policy assignments and can append &apos;and others&apos;. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -115,7 +115,7 @@ public class PoliciesEvaluationResult implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("message");
     }
     /**
-     * Gets the normalizedRequestInput property value. The normalizedRequestInput property
+     * Gets the normalizedRequestInput property value. The input document passed to the policy engine, including request context and resource data. Populated only when includeNormalizedRequestInput is true and evaluation isn&apos;t skipped. Read-only.
      * @return a {@link UntypedNode}
      */
     @jakarta.annotation.Nullable
@@ -131,7 +131,7 @@ public class PoliciesEvaluationResult implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the resourceUri property value. The resourceUri property
+     * Gets the resourceUri property value. The URI of the request or resource that was evaluated. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -172,7 +172,7 @@ public class PoliciesEvaluationResult implements AdditionalDataHolder, BackedMod
         this.backingStore = value;
     }
     /**
-     * Sets the details property value. The details property
+     * Sets the details property value. The per-policy evaluation results. Entries with errorDetails can be returned even when detailed successful results weren&apos;t requested. Read-only.
      * @param value Value to set for the details property.
      */
     public void setDetails(@jakarta.annotation.Nullable final java.util.List<PoliciesEvaluationDetail> value) {
@@ -186,21 +186,21 @@ public class PoliciesEvaluationResult implements AdditionalDataHolder, BackedMod
         this.backingStore.set("httpMethod", value);
     }
     /**
-     * Sets the isBlocked property value. The isBlocked property
+     * Sets the isBlocked property value. Indicates whether the resource policy service would block the simulated request. Evaluation actions don&apos;t perform the simulated request. Read-only.
      * @param value Value to set for the isBlocked property.
      */
     public void setIsBlocked(@jakarta.annotation.Nullable final Boolean value) {
         this.backingStore.set("isBlocked", value);
     }
     /**
-     * Sets the message property value. The message property
+     * Sets the message property value. A human-readable evaluation outcome or reason evaluation was skipped. A noncompliance message names at most four policy assignments and can append &apos;and others&apos;. Read-only.
      * @param value Value to set for the message property.
      */
     public void setMessage(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("message", value);
     }
     /**
-     * Sets the normalizedRequestInput property value. The normalizedRequestInput property
+     * Sets the normalizedRequestInput property value. The input document passed to the policy engine, including request context and resource data. Populated only when includeNormalizedRequestInput is true and evaluation isn&apos;t skipped. Read-only.
      * @param value Value to set for the normalizedRequestInput property.
      */
     public void setNormalizedRequestInput(@jakarta.annotation.Nullable final UntypedNode value) {
@@ -214,7 +214,7 @@ public class PoliciesEvaluationResult implements AdditionalDataHolder, BackedMod
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the resourceUri property value. The resourceUri property
+     * Sets the resourceUri property value. The URI of the request or resource that was evaluated. Read-only.
      * @param value Value to set for the resourceUri property.
      */
     public void setResourceUri(@jakarta.annotation.Nullable final String value) {

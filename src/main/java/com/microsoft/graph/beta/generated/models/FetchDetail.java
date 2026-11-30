@@ -56,7 +56,7 @@ public class FetchDetail implements AdditionalDataHolder, BackedModel, Parsable 
         return this.backingStore;
     }
     /**
-     * Gets the durationMs property value. The durationMs property
+     * Gets the durationMs property value. The duration of the read, in milliseconds.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -84,7 +84,7 @@ public class FetchDetail implements AdditionalDataHolder, BackedModel, Parsable 
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the path property value. The path property
+     * Gets the path property value. The Microsoft Graph path of the side-channel read.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -118,7 +118,7 @@ public class FetchDetail implements AdditionalDataHolder, BackedModel, Parsable 
         this.backingStore = value;
     }
     /**
-     * Sets the durationMs property value. The durationMs property
+     * Sets the durationMs property value. The duration of the read, in milliseconds.
      * @param value Value to set for the durationMs property.
      */
     public void setDurationMs(@jakarta.annotation.Nullable final Integer value) {
@@ -132,7 +132,7 @@ public class FetchDetail implements AdditionalDataHolder, BackedModel, Parsable 
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the path property value. The path property
+     * Sets the path property value. The Microsoft Graph path of the side-channel read.
      * @param value Value to set for the path property.
      */
     public void setPath(@jakarta.annotation.Nullable final String value) {

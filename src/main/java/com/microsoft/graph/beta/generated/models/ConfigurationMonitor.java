@@ -83,7 +83,10 @@ public class ConfigurationMonitor extends Entity implements Parsable {
         deserializerMap.put("mode", (n) -> { this.setMode(n.getEnumValue(MonitorMode::forValue)); });
         deserializerMap.put("monitorRunFrequencyInHours", (n) -> { this.setMonitorRunFrequencyInHours(n.getIntegerValue()); });
         deserializerMap.put("parameters", (n) -> { this.setParameters(n.getObjectValue(OpenComplexDictionaryType::createFromDiscriminatorValue)); });
+        deserializerMap.put("runningOnBehalfOf", (n) -> { this.setRunningOnBehalfOf(n.getObjectValue(IdentitySet::createFromDiscriminatorValue)); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(MonitorStatus::forValue)); });
+        deserializerMap.put("template", (n) -> { this.setTemplate(n.getObjectValue(ConfigurationTemplateVersion::createFromDiscriminatorValue)); });
+        deserializerMap.put("templateOwnerTenantId", (n) -> { this.setTemplateOwnerTenantId(n.getStringValue()); });
         deserializerMap.put("tenantId", (n) -> { this.setTenantId(n.getStringValue()); });
         return deserializerMap;
     }
@@ -136,12 +139,36 @@ public class ConfigurationMonitor extends Entity implements Parsable {
         return this.backingStore.get("parameters");
     }
     /**
+     * Gets the runningOnBehalfOf property value. The runningOnBehalfOf property
+     * @return a {@link IdentitySet}
+     */
+    @jakarta.annotation.Nullable
+    public IdentitySet getRunningOnBehalfOf() {
+        return this.backingStore.get("runningOnBehalfOf");
+    }
+    /**
      * Gets the status property value. The status property
      * @return a {@link MonitorStatus}
      */
     @jakarta.annotation.Nullable
     public MonitorStatus getStatus() {
         return this.backingStore.get("status");
+    }
+    /**
+     * Gets the template property value. The template version referenced by the monitor. Supply templateId and version inline when creating a template-linked monitor. Supports $expand; cross-tenant expansion requires $select=version,templateId. Direct writes to the /template navigation endpoint aren&apos;t supported.
+     * @return a {@link ConfigurationTemplateVersion}
+     */
+    @jakarta.annotation.Nullable
+    public ConfigurationTemplateVersion getTemplate() {
+        return this.backingStore.get("template");
+    }
+    /**
+     * Gets the templateOwnerTenantId property value. The identifier of the tenant that owns the referenced template. For a template in the same tenant, the service populates this property automatically. Supports $filter.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getTemplateOwnerTenantId() {
+        return this.backingStore.get("templateOwnerTenantId");
     }
     /**
      * Gets the tenantId property value. Globally unique identifier (GUID) of the tenant for which the monitor runs. Fetched automatically by the system. Supports $filter (eq, ne).
@@ -165,7 +192,10 @@ public class ConfigurationMonitor extends Entity implements Parsable {
         writer.writeObjectValue("lastModifiedBy", this.getLastModifiedBy());
         writer.writeEnumValue("mode", this.getMode());
         writer.writeObjectValue("parameters", this.getParameters());
+        writer.writeObjectValue("runningOnBehalfOf", this.getRunningOnBehalfOf());
         writer.writeEnumValue("status", this.getStatus());
+        writer.writeObjectValue("template", this.getTemplate());
+        writer.writeStringValue("templateOwnerTenantId", this.getTemplateOwnerTenantId());
     }
     /**
      * Sets the baseline property value. The baseline property
@@ -245,11 +275,32 @@ public class ConfigurationMonitor extends Entity implements Parsable {
         this.backingStore.set("parameters", value);
     }
     /**
+     * Sets the runningOnBehalfOf property value. The runningOnBehalfOf property
+     * @param value Value to set for the runningOnBehalfOf property.
+     */
+    public void setRunningOnBehalfOf(@jakarta.annotation.Nullable final IdentitySet value) {
+        this.backingStore.set("runningOnBehalfOf", value);
+    }
+    /**
      * Sets the status property value. The status property
      * @param value Value to set for the status property.
      */
     public void setStatus(@jakarta.annotation.Nullable final MonitorStatus value) {
         this.backingStore.set("status", value);
+    }
+    /**
+     * Sets the template property value. The template version referenced by the monitor. Supply templateId and version inline when creating a template-linked monitor. Supports $expand; cross-tenant expansion requires $select=version,templateId. Direct writes to the /template navigation endpoint aren&apos;t supported.
+     * @param value Value to set for the template property.
+     */
+    public void setTemplate(@jakarta.annotation.Nullable final ConfigurationTemplateVersion value) {
+        this.backingStore.set("template", value);
+    }
+    /**
+     * Sets the templateOwnerTenantId property value. The identifier of the tenant that owns the referenced template. For a template in the same tenant, the service populates this property automatically. Supports $filter.
+     * @param value Value to set for the templateOwnerTenantId property.
+     */
+    public void setTemplateOwnerTenantId(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("templateOwnerTenantId", value);
     }
     /**
      * Sets the tenantId property value. Globally unique identifier (GUID) of the tenant for which the monitor runs. Fetched automatically by the system. Supports $filter (eq, ne).

@@ -181,7 +181,7 @@ public class Admin implements AdditionalDataHolder, BackedModel, Parsable {
         return this.backingStore.get("reportSettings");
     }
     /**
-     * Gets the resourcePolicy property value. The resourcePolicy property
+     * Gets the resourcePolicy property value. The resource policy definitions, assignments, configuration, and evaluation functionality.
      * @return a {@link ResourcePolicyRoot}
      */
     @jakarta.annotation.Nullable
@@ -354,7 +354,7 @@ public class Admin implements AdditionalDataHolder, BackedModel, Parsable {
         this.backingStore.set("reportSettings", value);
     }
     /**
-     * Sets the resourcePolicy property value. The resourcePolicy property
+     * Sets the resourcePolicy property value. The resource policy definitions, assignments, configuration, and evaluation functionality.
      * @param value Value to set for the resourcePolicy property.
      */
     public void setResourcePolicy(@jakarta.annotation.Nullable final ResourcePolicyRoot value) {

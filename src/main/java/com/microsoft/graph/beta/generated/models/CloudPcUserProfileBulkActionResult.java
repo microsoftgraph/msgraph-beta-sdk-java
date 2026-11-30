@@ -64,7 +64,7 @@ public class CloudPcUserProfileBulkActionResult implements AdditionalDataHolder,
         return this.backingStore;
     }
     /**
-     * Gets the failedCount property value. The failedCount property
+     * Gets the failedCount property value. Indicates the number of input IDs that the backend service rejected during input validation, which prevented the corresponding operations from starting. Read-only.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -92,7 +92,7 @@ public class CloudPcUserProfileBulkActionResult implements AdditionalDataHolder,
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the totalCount property value. The totalCount property
+     * Gets the totalCount property value. Indicates the total number of distinct input IDs the service attempted to act on. Read-Only.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -126,7 +126,7 @@ public class CloudPcUserProfileBulkActionResult implements AdditionalDataHolder,
         this.backingStore = value;
     }
     /**
-     * Sets the failedCount property value. The failedCount property
+     * Sets the failedCount property value. Indicates the number of input IDs that the backend service rejected during input validation, which prevented the corresponding operations from starting. Read-only.
      * @param value Value to set for the failedCount property.
      */
     public void setFailedCount(@jakarta.annotation.Nullable final Integer value) {
@@ -140,7 +140,7 @@ public class CloudPcUserProfileBulkActionResult implements AdditionalDataHolder,
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the totalCount property value. The totalCount property
+     * Sets the totalCount property value. Indicates the total number of distinct input IDs the service attempted to act on. Read-Only.
      * @param value Value to set for the totalCount property.
      */
     public void setTotalCount(@jakarta.annotation.Nullable final Integer value) {

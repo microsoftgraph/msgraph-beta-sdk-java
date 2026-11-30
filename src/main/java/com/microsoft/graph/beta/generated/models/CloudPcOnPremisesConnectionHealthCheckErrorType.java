@@ -25,6 +25,7 @@ public enum CloudPcOnPremisesConnectionHealthCheckErrorType implements ValuedEnu
     EndpointConnectivityCheckAzureADUrlNotAllowListed("endpointConnectivityCheckAzureADUrlNotAllowListed"),
     EndpointConnectivityCheckLocaleUrlNotAllowListed("endpointConnectivityCheckLocaleUrlNotAllowListed"),
     EndpointConnectivityCheckVMAgentEndPointCommunicationError("endpointConnectivityCheckVMAgentEndPointCommunicationError"),
+    EndpointConnectivityCheckAllEndpointChecksFailed("endpointConnectivityCheckAllEndpointChecksFailed"),
     EndpointConnectivityCheckUnknownError("endpointConnectivityCheckUnknownError"),
     AzureAdDeviceSyncCheckDeviceNotFound("azureAdDeviceSyncCheckDeviceNotFound"),
     AzureAdDeviceSyncCheckLongSyncCircle("azureAdDeviceSyncCheckLongSyncCircle"),
@@ -113,6 +114,7 @@ public enum CloudPcOnPremisesConnectionHealthCheckErrorType implements ValuedEnu
             case "endpointConnectivityCheckAzureADUrlNotAllowListed": return EndpointConnectivityCheckAzureADUrlNotAllowListed;
             case "endpointConnectivityCheckLocaleUrlNotAllowListed": return EndpointConnectivityCheckLocaleUrlNotAllowListed;
             case "endpointConnectivityCheckVMAgentEndPointCommunicationError": return EndpointConnectivityCheckVMAgentEndPointCommunicationError;
+            case "endpointConnectivityCheckAllEndpointChecksFailed": return EndpointConnectivityCheckAllEndpointChecksFailed;
             case "endpointConnectivityCheckUnknownError": return EndpointConnectivityCheckUnknownError;
             case "azureAdDeviceSyncCheckDeviceNotFound": return AzureAdDeviceSyncCheckDeviceNotFound;
             case "azureAdDeviceSyncCheckLongSyncCircle": return AzureAdDeviceSyncCheckLongSyncCircle;

@@ -73,7 +73,7 @@ public class DeletedItemsRequestBuilder extends BaseRequestBuilder {
         this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Void.class);
     }
     /**
-     * Get deletedItems from admin
+     * The container for deleted definitions and assignments.
      * @return a {@link ResourcePolicyDeletableRoot}
      * @throws ODataError When receiving a 4XX or 5XX status code
      */
@@ -82,7 +82,7 @@ public class DeletedItemsRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Get deletedItems from admin
+     * The container for deleted definitions and assignments.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link ResourcePolicyDeletableRoot}
      * @throws ODataError When receiving a 4XX or 5XX status code
@@ -140,7 +140,7 @@ public class DeletedItemsRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Get deletedItems from admin
+     * The container for deleted definitions and assignments.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -148,7 +148,7 @@ public class DeletedItemsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Get deletedItems from admin
+     * The container for deleted definitions and assignments.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -200,7 +200,7 @@ public class DeletedItemsRequestBuilder extends BaseRequestBuilder {
     public class DeleteRequestConfiguration extends BaseRequestConfiguration {
     }
     /**
-     * Get deletedItems from admin
+     * The container for deleted definitions and assignments.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

@@ -1,5 +1,6 @@
 package com.microsoft.graph.beta.directory.recovery;
 
+import com.microsoft.graph.beta.directory.recovery.configuration.ConfigurationRequestBuilder;
 import com.microsoft.graph.beta.directory.recovery.jobs.JobsRequestBuilder;
 import com.microsoft.graph.beta.directory.recovery.snapshots.SnapshotsRequestBuilder;
 import com.microsoft.graph.beta.models.entrarecoveryservices.Recovery;
@@ -22,6 +23,14 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class RecoveryRequestBuilder extends BaseRequestBuilder {
+    /**
+     * Provides operations to manage the configuration property of the microsoft.graph.entraRecoveryServices.recovery entity.
+     * @return a {@link ConfigurationRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public ConfigurationRequestBuilder configuration() {
+        return new ConfigurationRequestBuilder(pathParameters, requestAdapter);
+    }
     /**
      * Provides operations to manage the jobs property of the microsoft.graph.entraRecoveryServices.recovery entity.
      * @return a {@link JobsRequestBuilder}

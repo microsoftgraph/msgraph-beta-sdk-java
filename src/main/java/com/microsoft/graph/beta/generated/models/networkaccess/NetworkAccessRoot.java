@@ -70,6 +70,7 @@ public class NetworkAccessRoot extends Entity implements Parsable {
         deserializerMap.put("threatIntelligencePolicies", (n) -> { this.setThreatIntelligencePolicies(n.getCollectionOfObjectValues(ThreatIntelligencePolicy::createFromDiscriminatorValue)); });
         deserializerMap.put("tls", (n) -> { this.setTls(n.getObjectValue(TlsTermination::createFromDiscriminatorValue)); });
         deserializerMap.put("tlsInspectionPolicies", (n) -> { this.setTlsInspectionPolicies(n.getCollectionOfObjectValues(TlsInspectionPolicy::createFromDiscriminatorValue)); });
+        deserializerMap.put("webFilteringPolicies", (n) -> { this.setWebFilteringPolicies(n.getCollectionOfObjectValues(WebFilteringPolicy::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
@@ -161,6 +162,14 @@ public class NetworkAccessRoot extends Entity implements Parsable {
         return this.backingStore.get("tlsInspectionPolicies");
     }
     /**
+     * Gets the webFilteringPolicies property value. The web filtering policies that define how Global Secure Access allows or blocks web traffic.
+     * @return a {@link java.util.List<WebFilteringPolicy>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<WebFilteringPolicy> getWebFilteringPolicies() {
+        return this.backingStore.get("webFilteringPolicies");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -181,6 +190,7 @@ public class NetworkAccessRoot extends Entity implements Parsable {
         writer.writeCollectionOfObjectValues("threatIntelligencePolicies", this.getThreatIntelligencePolicies());
         writer.writeObjectValue("tls", this.getTls());
         writer.writeCollectionOfObjectValues("tlsInspectionPolicies", this.getTlsInspectionPolicies());
+        writer.writeCollectionOfObjectValues("webFilteringPolicies", this.getWebFilteringPolicies());
     }
     /**
      * Sets the alerts property value. The alerts property
@@ -279,5 +289,12 @@ public class NetworkAccessRoot extends Entity implements Parsable {
      */
     public void setTlsInspectionPolicies(@jakarta.annotation.Nullable final java.util.List<TlsInspectionPolicy> value) {
         this.backingStore.set("tlsInspectionPolicies", value);
+    }
+    /**
+     * Sets the webFilteringPolicies property value. The web filtering policies that define how Global Secure Access allows or blocks web traffic.
+     * @param value Value to set for the webFilteringPolicies property.
+     */
+    public void setWebFilteringPolicies(@jakarta.annotation.Nullable final java.util.List<WebFilteringPolicy> value) {
+        this.backingStore.set("webFilteringPolicies", value);
     }
 }

@@ -44,6 +44,7 @@ public class Snapshot extends Entity implements Parsable {
         deserializerMap.put("createdDateTime", (n) -> { this.setCreatedDateTime(n.getOffsetDateTimeValue()); });
         deserializerMap.put("recoveryJobs", (n) -> { this.setRecoveryJobs(n.getCollectionOfObjectValues(RecoveryJob::createFromDiscriminatorValue)); });
         deserializerMap.put("recoveryPreviewJobs", (n) -> { this.setRecoveryPreviewJobs(n.getCollectionOfObjectValues(RecoveryPreviewJob::createFromDiscriminatorValue)); });
+        deserializerMap.put("servicePlan", (n) -> { this.setServicePlan(n.getEnumValue(SnapshotTier::forValue)); });
         deserializerMap.put("totalChangedObjects", (n) -> { this.setTotalChangedObjects(n.getIntegerValue()); });
         return deserializerMap;
     }
@@ -64,6 +65,14 @@ public class Snapshot extends Entity implements Parsable {
         return this.backingStore.get("recoveryPreviewJobs");
     }
     /**
+     * Gets the servicePlan property value. The servicePlan property
+     * @return a {@link SnapshotTier}
+     */
+    @jakarta.annotation.Nullable
+    public SnapshotTier getServicePlan() {
+        return this.backingStore.get("servicePlan");
+    }
+    /**
      * Gets the totalChangedObjects property value. The total number of changed objects identified in this snapshot.
      * @return a {@link Integer}
      */
@@ -81,6 +90,7 @@ public class Snapshot extends Entity implements Parsable {
         writer.writeOffsetDateTimeValue("createdDateTime", this.getCreatedDateTime());
         writer.writeCollectionOfObjectValues("recoveryJobs", this.getRecoveryJobs());
         writer.writeCollectionOfObjectValues("recoveryPreviewJobs", this.getRecoveryPreviewJobs());
+        writer.writeEnumValue("servicePlan", this.getServicePlan());
         writer.writeIntegerValue("totalChangedObjects", this.getTotalChangedObjects());
     }
     /**
@@ -103,6 +113,13 @@ public class Snapshot extends Entity implements Parsable {
      */
     public void setRecoveryPreviewJobs(@jakarta.annotation.Nullable final java.util.List<RecoveryPreviewJob> value) {
         this.backingStore.set("recoveryPreviewJobs", value);
+    }
+    /**
+     * Sets the servicePlan property value. The servicePlan property
+     * @param value Value to set for the servicePlan property.
+     */
+    public void setServicePlan(@jakarta.annotation.Nullable final SnapshotTier value) {
+        this.backingStore.set("servicePlan", value);
     }
     /**
      * Sets the totalChangedObjects property value. The total number of changed objects identified in this snapshot.

@@ -26,12 +26,21 @@ public class Recovery extends Entity implements Parsable {
         return new Recovery();
     }
     /**
+     * Gets the configuration property value. The configuration property
+     * @return a {@link RecoveryConfiguration}
+     */
+    @jakarta.annotation.Nullable
+    public RecoveryConfiguration getConfiguration() {
+        return this.backingStore.get("configuration");
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(super.getFieldDeserializers());
+        deserializerMap.put("configuration", (n) -> { this.setConfiguration(n.getObjectValue(RecoveryConfiguration::createFromDiscriminatorValue)); });
         deserializerMap.put("jobs", (n) -> { this.setJobs(n.getCollectionOfObjectValues(RecoveryJobBase::createFromDiscriminatorValue)); });
         deserializerMap.put("snapshots", (n) -> { this.setSnapshots(n.getCollectionOfObjectValues(Snapshot::createFromDiscriminatorValue)); });
         return deserializerMap;
@@ -59,8 +68,16 @@ public class Recovery extends Entity implements Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         super.serialize(writer);
+        writer.writeObjectValue("configuration", this.getConfiguration());
         writer.writeCollectionOfObjectValues("jobs", this.getJobs());
         writer.writeCollectionOfObjectValues("snapshots", this.getSnapshots());
+    }
+    /**
+     * Sets the configuration property value. The configuration property
+     * @param value Value to set for the configuration property.
+     */
+    public void setConfiguration(@jakarta.annotation.Nullable final RecoveryConfiguration value) {
+        this.backingStore.set("configuration", value);
     }
     /**
      * Sets the jobs property value. Collection of all recovery jobs (both preview and recovery) for the tenant.

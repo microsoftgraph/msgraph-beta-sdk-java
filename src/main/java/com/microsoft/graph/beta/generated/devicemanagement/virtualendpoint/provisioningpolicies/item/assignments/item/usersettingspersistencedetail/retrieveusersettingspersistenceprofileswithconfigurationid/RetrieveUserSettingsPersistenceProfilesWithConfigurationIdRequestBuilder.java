@@ -38,19 +38,21 @@ public class RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBu
         super(requestAdapter, "{+baseurl}/deviceManagement/virtualEndpoint/provisioningPolicies/{cloudPcProvisioningPolicy%2Did}/assignments/{cloudPcProvisioningPolicyAssignment%2Did}/userSettingsPersistenceDetail/retrieveUserSettingsPersistenceProfiles(configurationId='{configurationId}'){?%24count,%24filter,%24search,%24skip,%24top}", rawUrl);
     }
     /**
-     * Invoke function retrieveUserSettingsPersistenceProfiles
+     * Retrieve the user storage list for Cloud PC user settings persistence under the selected Cloud PC policy assignment.
      * @return a {@link RetrieveUserSettingsPersistenceProfilesWithConfigurationIdGetResponse}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-retrieveusersettingspersistenceprofiles?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public RetrieveUserSettingsPersistenceProfilesWithConfigurationIdGetResponse get() {
         return get(null);
     }
     /**
-     * Invoke function retrieveUserSettingsPersistenceProfiles
+     * Retrieve the user storage list for Cloud PC user settings persistence under the selected Cloud PC policy assignment.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RetrieveUserSettingsPersistenceProfilesWithConfigurationIdGetResponse}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-retrieveusersettingspersistenceprofiles?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public RetrieveUserSettingsPersistenceProfilesWithConfigurationIdGetResponse get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
@@ -60,7 +62,7 @@ public class RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBu
         return this.requestAdapter.send(requestInfo, errorMapping, RetrieveUserSettingsPersistenceProfilesWithConfigurationIdGetResponse::createFromDiscriminatorValue);
     }
     /**
-     * Invoke function retrieveUserSettingsPersistenceProfiles
+     * Retrieve the user storage list for Cloud PC user settings persistence under the selected Cloud PC policy assignment.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -68,7 +70,7 @@ public class RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBu
         return toGetRequestInformation(null);
     }
     /**
-     * Invoke function retrieveUserSettingsPersistenceProfiles
+     * Retrieve the user storage list for Cloud PC user settings persistence under the selected Cloud PC policy assignment.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -90,7 +92,7 @@ public class RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBu
         return new RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Invoke function retrieveUserSettingsPersistenceProfiles
+     * Retrieve the user storage list for Cloud PC user settings persistence under the selected Cloud PC policy assignment.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

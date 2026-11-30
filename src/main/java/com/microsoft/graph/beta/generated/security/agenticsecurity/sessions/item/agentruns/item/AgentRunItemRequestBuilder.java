@@ -2,7 +2,6 @@ package com.microsoft.graph.beta.security.agenticsecurity.sessions.item.agentrun
 
 import com.microsoft.graph.beta.models.AgentRun;
 import com.microsoft.graph.beta.models.odataerrors.ODataError;
-import com.microsoft.graph.beta.security.agenticsecurity.sessions.item.agentruns.item.messages.MessagesRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.BaseRequestConfiguration;
 import com.microsoft.kiota.HttpMethod;
@@ -21,14 +20,6 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AgentRunItemRequestBuilder extends BaseRequestBuilder {
-    /**
-     * Provides operations to manage the messages property of the microsoft.graph.agentRun entity.
-     * @return a {@link MessagesRequestBuilder}
-     */
-    @jakarta.annotation.Nonnull
-    public MessagesRequestBuilder messages() {
-        return new MessagesRequestBuilder(pathParameters, requestAdapter);
-    }
     /**
      * Instantiates a new {@link AgentRunItemRequestBuilder} and sets the default values.
      * @param pathParameters Path parameters for the request

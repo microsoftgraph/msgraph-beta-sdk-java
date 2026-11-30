@@ -25,7 +25,7 @@ public class ResourcePolicyRoot extends Entity implements Parsable {
         return new ResourcePolicyRoot();
     }
     /**
-     * Gets the assignments property value. The assignments property
+     * Gets the assignments property value. The policy assignments in the tenant.
      * @return a {@link java.util.List<ResourcePolicyAssignment>}
      */
     @jakarta.annotation.Nullable
@@ -33,7 +33,7 @@ public class ResourcePolicyRoot extends Entity implements Parsable {
         return this.backingStore.get("assignments");
     }
     /**
-     * Gets the builtInDefinitions property value. The builtInDefinitions property
+     * Gets the builtInDefinitions property value. The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can&apos;t be created, updated, or deleted by callers.
      * @return a {@link java.util.List<ResourcePolicyDefinition>}
      */
     @jakarta.annotation.Nullable
@@ -41,7 +41,7 @@ public class ResourcePolicyRoot extends Entity implements Parsable {
         return this.backingStore.get("builtInDefinitions");
     }
     /**
-     * Gets the configuration property value. The configuration property
+     * Gets the configuration property value. The tenant-wide resource policy configuration singleton.
      * @return a {@link ResourcePolicyConfiguration}
      */
     @jakarta.annotation.Nullable
@@ -49,7 +49,7 @@ public class ResourcePolicyRoot extends Entity implements Parsable {
         return this.backingStore.get("configuration");
     }
     /**
-     * Gets the definitions property value. The definitions property
+     * Gets the definitions property value. The customer-authored policy definitions.
      * @return a {@link java.util.List<ResourcePolicyDefinition>}
      */
     @jakarta.annotation.Nullable
@@ -57,7 +57,7 @@ public class ResourcePolicyRoot extends Entity implements Parsable {
         return this.backingStore.get("definitions");
     }
     /**
-     * Gets the deletedItems property value. The deletedItems property
+     * Gets the deletedItems property value. The container for deleted definitions and assignments.
      * @return a {@link ResourcePolicyDeletableRoot}
      */
     @jakarta.annotation.Nullable
@@ -92,35 +92,35 @@ public class ResourcePolicyRoot extends Entity implements Parsable {
         writer.writeObjectValue("deletedItems", this.getDeletedItems());
     }
     /**
-     * Sets the assignments property value. The assignments property
+     * Sets the assignments property value. The policy assignments in the tenant.
      * @param value Value to set for the assignments property.
      */
     public void setAssignments(@jakarta.annotation.Nullable final java.util.List<ResourcePolicyAssignment> value) {
         this.backingStore.set("assignments", value);
     }
     /**
-     * Sets the builtInDefinitions property value. The builtInDefinitions property
+     * Sets the builtInDefinitions property value. The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can&apos;t be created, updated, or deleted by callers.
      * @param value Value to set for the builtInDefinitions property.
      */
     public void setBuiltInDefinitions(@jakarta.annotation.Nullable final java.util.List<ResourcePolicyDefinition> value) {
         this.backingStore.set("builtInDefinitions", value);
     }
     /**
-     * Sets the configuration property value. The configuration property
+     * Sets the configuration property value. The tenant-wide resource policy configuration singleton.
      * @param value Value to set for the configuration property.
      */
     public void setConfiguration(@jakarta.annotation.Nullable final ResourcePolicyConfiguration value) {
         this.backingStore.set("configuration", value);
     }
     /**
-     * Sets the definitions property value. The definitions property
+     * Sets the definitions property value. The customer-authored policy definitions.
      * @param value Value to set for the definitions property.
      */
     public void setDefinitions(@jakarta.annotation.Nullable final java.util.List<ResourcePolicyDefinition> value) {
         this.backingStore.set("definitions", value);
     }
     /**
-     * Sets the deletedItems property value. The deletedItems property
+     * Sets the deletedItems property value. The container for deleted definitions and assignments.
      * @param value Value to set for the deletedItems property.
      */
     public void setDeletedItems(@jakarta.annotation.Nullable final ResourcePolicyDeletableRoot value) {

@@ -17,6 +17,7 @@ import com.microsoft.graph.beta.networkaccess.tenantstatus.TenantStatusRequestBu
 import com.microsoft.graph.beta.networkaccess.threatintelligencepolicies.ThreatIntelligencePoliciesRequestBuilder;
 import com.microsoft.graph.beta.networkaccess.tls.TlsRequestBuilder;
 import com.microsoft.graph.beta.networkaccess.tlsinspectionpolicies.TlsInspectionPoliciesRequestBuilder;
+import com.microsoft.graph.beta.networkaccess.webfilteringpolicies.WebFilteringPoliciesRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.BaseRequestConfiguration;
 import com.microsoft.kiota.HttpMethod;
@@ -154,6 +155,14 @@ public class NetworkAccessRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public TlsInspectionPoliciesRequestBuilder tlsInspectionPolicies() {
         return new TlsInspectionPoliciesRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the webFilteringPolicies property of the microsoft.graph.networkaccess.networkAccessRoot entity.
+     * @return a {@link WebFilteringPoliciesRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public WebFilteringPoliciesRequestBuilder webFilteringPolicies() {
+        return new WebFilteringPoliciesRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Instantiates a new {@link NetworkAccessRequestBuilder} and sets the default values.

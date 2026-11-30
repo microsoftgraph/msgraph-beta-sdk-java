@@ -124,7 +124,7 @@ public class AuditLogRoot implements AdditionalDataHolder, BackedModel, Parsable
         return this.backingStore.get("provisioning");
     }
     /**
-     * Gets the resourcePolicy property value. The resourcePolicy property
+     * Gets the resourcePolicy property value. Represents Entra Resource Policy evaluation audit events for Microsoft Graph requests. Read-only.
      * @return a {@link java.util.List<ResourcePolicyEvaluationEvent>}
      */
     @jakarta.annotation.Nullable
@@ -240,7 +240,7 @@ public class AuditLogRoot implements AdditionalDataHolder, BackedModel, Parsable
         this.backingStore.set("provisioning", value);
     }
     /**
-     * Sets the resourcePolicy property value. The resourcePolicy property
+     * Sets the resourcePolicy property value. Represents Entra Resource Policy evaluation audit events for Microsoft Graph requests. Read-only.
      * @param value Value to set for the resourcePolicy property.
      */
     public void setResourcePolicy(@jakarta.annotation.Nullable final java.util.List<ResourcePolicyEvaluationEvent> value) {

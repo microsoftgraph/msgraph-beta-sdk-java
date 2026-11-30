@@ -60,6 +60,14 @@ public class RiskyAgent extends Entity implements Parsable {
         return this.backingStore.get("agentPlatform");
     }
     /**
+     * Gets the agentTypeId property value. The agentTypeId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getAgentTypeId() {
+        return this.backingStore.get("agentTypeId");
+    }
+    /**
      * Gets the associatedUserId property value. The associatedUserId property
      * @return a {@link String}
      */
@@ -109,6 +117,7 @@ public class RiskyAgent extends Entity implements Parsable {
         deserializerMap.put("additionalInfo", (n) -> { this.setAdditionalInfo(n.getStringValue()); });
         deserializerMap.put("agentDisplayName", (n) -> { this.setAgentDisplayName(n.getStringValue()); });
         deserializerMap.put("agentPlatform", (n) -> { this.setAgentPlatform(n.getStringValue()); });
+        deserializerMap.put("agentTypeId", (n) -> { this.setAgentTypeId(n.getStringValue()); });
         deserializerMap.put("associatedUserId", (n) -> { this.setAssociatedUserId(n.getStringValue()); });
         deserializerMap.put("blastRadiusRisk", (n) -> { this.setBlastRadiusRisk(n.getObjectValue(BlastRadiusRisk::createFromDiscriminatorValue)); });
         deserializerMap.put("blueprintId", (n) -> { this.setBlueprintId(n.getStringValue()); });
@@ -225,6 +234,7 @@ public class RiskyAgent extends Entity implements Parsable {
         writer.writeStringValue("additionalInfo", this.getAdditionalInfo());
         writer.writeStringValue("agentDisplayName", this.getAgentDisplayName());
         writer.writeStringValue("agentPlatform", this.getAgentPlatform());
+        writer.writeStringValue("agentTypeId", this.getAgentTypeId());
         writer.writeStringValue("associatedUserId", this.getAssociatedUserId());
         writer.writeObjectValue("blastRadiusRisk", this.getBlastRadiusRisk());
         writer.writeStringValue("blueprintId", this.getBlueprintId());
@@ -262,6 +272,13 @@ public class RiskyAgent extends Entity implements Parsable {
      */
     public void setAgentPlatform(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("agentPlatform", value);
+    }
+    /**
+     * Sets the agentTypeId property value. The agentTypeId property
+     * @param value Value to set for the agentTypeId property.
+     */
+    public void setAgentTypeId(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("agentTypeId", value);
     }
     /**
      * Sets the associatedUserId property value. The associatedUserId property

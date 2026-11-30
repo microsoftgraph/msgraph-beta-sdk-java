@@ -14,7 +14,17 @@ public enum InvestigationInputType implements ValuedEnum {
     AzureSubscriptionId("azureSubscriptionId"),
     AzureIdentityId("azureIdentityId"),
     Keyword("keyword"),
-    UnknownFutureValue("unknownFutureValue");
+    UnknownFutureValue("unknownFutureValue"),
+    DefenderTriageAlertId("defenderTriageAlertId"),
+    EntraUserId("entraUserId"),
+    Target("target"),
+    TargetExclusions("targetExclusions"),
+    BreakGlassExclusions("breakGlassExclusions"),
+    AttackCategory("attackCategory"),
+    ActionApproval("actionApproval"),
+    CodeAnalysis("codeAnalysis"),
+    Authentication("authentication"),
+    CustomHeader("customHeader");
     public final String value;
     InvestigationInputType(final String value) {
         this.value = value;
@@ -32,6 +42,16 @@ public enum InvestigationInputType implements ValuedEnum {
             case "azureIdentityId": return AzureIdentityId;
             case "keyword": return Keyword;
             case "unknownFutureValue": return UnknownFutureValue;
+            case "defenderTriageAlertId": return DefenderTriageAlertId;
+            case "entraUserId": return EntraUserId;
+            case "target": return Target;
+            case "targetExclusions": return TargetExclusions;
+            case "breakGlassExclusions": return BreakGlassExclusions;
+            case "attackCategory": return AttackCategory;
+            case "actionApproval": return ActionApproval;
+            case "codeAnalysis": return CodeAnalysis;
+            case "authentication": return Authentication;
+            case "customHeader": return CustomHeader;
             default: return null;
         }
     }

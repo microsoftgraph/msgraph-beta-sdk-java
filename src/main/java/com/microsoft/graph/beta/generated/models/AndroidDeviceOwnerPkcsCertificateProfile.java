@@ -98,11 +98,20 @@ public class AndroidDeviceOwnerPkcsCertificateProfile extends AndroidDeviceOwner
         deserializerMap.put("certificationAuthorityName", (n) -> { this.setCertificationAuthorityName(n.getStringValue()); });
         deserializerMap.put("certificationAuthorityType", (n) -> { this.setCertificationAuthorityType(n.getEnumValue(DeviceManagementCertificationAuthority::forValue)); });
         deserializerMap.put("customSubjectAlternativeNames", (n) -> { this.setCustomSubjectAlternativeNames(n.getCollectionOfObjectValues(CustomSubjectAlternativeName::createFromDiscriminatorValue)); });
+        deserializerMap.put("keyAlgorithm", (n) -> { this.setKeyAlgorithm(n.getEnumValue(CertificateProfileKeyAlgorithm::forValue)); });
         deserializerMap.put("managedDeviceCertificateStates", (n) -> { this.setManagedDeviceCertificateStates(n.getCollectionOfObjectValues(ManagedDeviceCertificateState::createFromDiscriminatorValue)); });
         deserializerMap.put("silentCertificateAccessDetails", (n) -> { this.setSilentCertificateAccessDetails(n.getCollectionOfObjectValues(AndroidDeviceOwnerSilentCertificateAccess::createFromDiscriminatorValue)); });
         deserializerMap.put("subjectAlternativeNameFormatString", (n) -> { this.setSubjectAlternativeNameFormatString(n.getStringValue()); });
         deserializerMap.put("subjectNameFormatString", (n) -> { this.setSubjectNameFormatString(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+     * @return a {@link CertificateProfileKeyAlgorithm}
+     */
+    @jakarta.annotation.Nullable
+    public CertificateProfileKeyAlgorithm getKeyAlgorithm() {
+        return this.backingStore.get("keyAlgorithm");
     }
     /**
      * Gets the managedDeviceCertificateStates property value. Certificate state for devices. This collection can contain a maximum of 2147483647 elements.
@@ -150,6 +159,7 @@ public class AndroidDeviceOwnerPkcsCertificateProfile extends AndroidDeviceOwner
         writer.writeStringValue("certificationAuthorityName", this.getCertificationAuthorityName());
         writer.writeEnumValue("certificationAuthorityType", this.getCertificationAuthorityType());
         writer.writeCollectionOfObjectValues("customSubjectAlternativeNames", this.getCustomSubjectAlternativeNames());
+        writer.writeEnumValue("keyAlgorithm", this.getKeyAlgorithm());
         writer.writeCollectionOfObjectValues("managedDeviceCertificateStates", this.getManagedDeviceCertificateStates());
         writer.writeCollectionOfObjectValues("silentCertificateAccessDetails", this.getSilentCertificateAccessDetails());
         writer.writeStringValue("subjectAlternativeNameFormatString", this.getSubjectAlternativeNameFormatString());
@@ -203,6 +213,13 @@ public class AndroidDeviceOwnerPkcsCertificateProfile extends AndroidDeviceOwner
      */
     public void setCustomSubjectAlternativeNames(@jakarta.annotation.Nullable final java.util.List<CustomSubjectAlternativeName> value) {
         this.backingStore.set("customSubjectAlternativeNames", value);
+    }
+    /**
+     * Sets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+     * @param value Value to set for the keyAlgorithm property.
+     */
+    public void setKeyAlgorithm(@jakarta.annotation.Nullable final CertificateProfileKeyAlgorithm value) {
+        this.backingStore.set("keyAlgorithm", value);
     }
     /**
      * Sets the managedDeviceCertificateStates property value. Certificate state for devices. This collection can contain a maximum of 2147483647 elements.

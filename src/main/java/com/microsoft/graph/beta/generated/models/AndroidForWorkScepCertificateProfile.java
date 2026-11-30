@@ -46,6 +46,14 @@ public class AndroidForWorkScepCertificateProfile extends AndroidForWorkCertific
         return this.backingStore.get("customSubjectAlternativeNames");
     }
     /**
+     * Gets the eccCurve property value. Elliptic curve requested when keyAlgorithm is ecc. The property must be null for RSA certificates.
+     * @return a {@link EccCurve}
+     */
+    @jakarta.annotation.Nullable
+    public EccCurve getEccCurve() {
+        return this.backingStore.get("eccCurve");
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
@@ -54,7 +62,9 @@ public class AndroidForWorkScepCertificateProfile extends AndroidForWorkCertific
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(super.getFieldDeserializers());
         deserializerMap.put("certificateStore", (n) -> { this.setCertificateStore(n.getEnumValue(CertificateStore::forValue)); });
         deserializerMap.put("customSubjectAlternativeNames", (n) -> { this.setCustomSubjectAlternativeNames(n.getCollectionOfObjectValues(CustomSubjectAlternativeName::createFromDiscriminatorValue)); });
+        deserializerMap.put("eccCurve", (n) -> { this.setEccCurve(n.getEnumValue(EccCurve::forValue)); });
         deserializerMap.put("hashAlgorithm", (n) -> { this.setHashAlgorithm(n.getEnumSetValue(HashAlgorithms::forValue)); });
+        deserializerMap.put("keyAlgorithm", (n) -> { this.setKeyAlgorithm(n.getEnumValue(CertificateProfileKeyAlgorithm::forValue)); });
         deserializerMap.put("keySize", (n) -> { this.setKeySize(n.getEnumValue(KeySize::forValue)); });
         deserializerMap.put("keyUsage", (n) -> { this.setKeyUsage(n.getEnumSetValue(KeyUsages::forValue)); });
         deserializerMap.put("managedDeviceCertificateStates", (n) -> { this.setManagedDeviceCertificateStates(n.getCollectionOfObjectValues(ManagedDeviceCertificateState::createFromDiscriminatorValue)); });
@@ -72,7 +82,15 @@ public class AndroidForWorkScepCertificateProfile extends AndroidForWorkCertific
         return this.backingStore.get("hashAlgorithm");
     }
     /**
-     * Gets the keySize property value. Key Size Options.
+     * Gets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+     * @return a {@link CertificateProfileKeyAlgorithm}
+     */
+    @jakarta.annotation.Nullable
+    public CertificateProfileKeyAlgorithm getKeyAlgorithm() {
+        return this.backingStore.get("keyAlgorithm");
+    }
+    /**
+     * Gets the keySize property value. SCEP Key Size. Possible values are: size1024, size2048, size4096.
      * @return a {@link KeySize}
      */
     @jakarta.annotation.Nullable
@@ -128,7 +146,9 @@ public class AndroidForWorkScepCertificateProfile extends AndroidForWorkCertific
         super.serialize(writer);
         writer.writeEnumValue("certificateStore", this.getCertificateStore());
         writer.writeCollectionOfObjectValues("customSubjectAlternativeNames", this.getCustomSubjectAlternativeNames());
+        writer.writeEnumValue("eccCurve", this.getEccCurve());
         writer.writeEnumSetValue("hashAlgorithm", this.getHashAlgorithm());
+        writer.writeEnumValue("keyAlgorithm", this.getKeyAlgorithm());
         writer.writeEnumValue("keySize", this.getKeySize());
         writer.writeEnumSetValue("keyUsage", this.getKeyUsage());
         writer.writeCollectionOfObjectValues("managedDeviceCertificateStates", this.getManagedDeviceCertificateStates());
@@ -151,6 +171,13 @@ public class AndroidForWorkScepCertificateProfile extends AndroidForWorkCertific
         this.backingStore.set("customSubjectAlternativeNames", value);
     }
     /**
+     * Sets the eccCurve property value. Elliptic curve requested when keyAlgorithm is ecc. The property must be null for RSA certificates.
+     * @param value Value to set for the eccCurve property.
+     */
+    public void setEccCurve(@jakarta.annotation.Nullable final EccCurve value) {
+        this.backingStore.set("eccCurve", value);
+    }
+    /**
      * Sets the hashAlgorithm property value. Hash Algorithm Options.
      * @param value Value to set for the hashAlgorithm property.
      */
@@ -158,7 +185,14 @@ public class AndroidForWorkScepCertificateProfile extends AndroidForWorkCertific
         this.backingStore.set("hashAlgorithm", value);
     }
     /**
-     * Sets the keySize property value. Key Size Options.
+     * Sets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+     * @param value Value to set for the keyAlgorithm property.
+     */
+    public void setKeyAlgorithm(@jakarta.annotation.Nullable final CertificateProfileKeyAlgorithm value) {
+        this.backingStore.set("keyAlgorithm", value);
+    }
+    /**
+     * Sets the keySize property value. SCEP Key Size. Possible values are: size1024, size2048, size4096.
      * @param value Value to set for the keySize property.
      */
     public void setKeySize(@jakarta.annotation.Nullable final KeySize value) {

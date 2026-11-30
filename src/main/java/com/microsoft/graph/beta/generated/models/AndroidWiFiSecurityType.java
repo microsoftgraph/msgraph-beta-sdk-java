@@ -19,7 +19,9 @@ public enum AndroidWiFiSecurityType implements ValuedEnum {
     /**  Indicates Android Wifi Security Type is set to WPA encryption. This restricts the preSharedKey to a string between 8 and 64 characters long. Use AndroidWorkProfileWifiConfiguration to configure basic Wi-Fi options. */
     WpaPersonal("wpaPersonal"),
     /** Evolvable enumeration sentinel value. Do not use. */
-    UnknownFutureValue("unknownFutureValue");
+    UnknownFutureValue("unknownFutureValue"),
+    /** Indicates Android Wi-Fi Security Type is set to WPA3-Enterprise 192-bit mode. Must use AndroidWorkProfileEnterpriseWifiConfiguration type to configure enterprise options. */
+    Wpa3Enterprise192Bit("wpa3Enterprise192Bit");
     public final String value;
     AndroidWiFiSecurityType(final String value) {
         this.value = value;
@@ -36,6 +38,7 @@ public enum AndroidWiFiSecurityType implements ValuedEnum {
             case "wep": return Wep;
             case "wpaPersonal": return WpaPersonal;
             case "unknownFutureValue": return UnknownFutureValue;
+            case "wpa3Enterprise192Bit": return Wpa3Enterprise192Bit;
             default: return null;
         }
     }

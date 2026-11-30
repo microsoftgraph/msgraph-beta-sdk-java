@@ -2,6 +2,8 @@ package com.microsoft.graph.beta.devicemanagement.virtualendpoint.managedlicense
 
 import com.microsoft.graph.beta.devicemanagement.virtualendpoint.managedlicenses.count.CountRequestBuilder;
 import com.microsoft.graph.beta.devicemanagement.virtualendpoint.managedlicenses.item.CloudPcManagedLicenseItemRequestBuilder;
+import com.microsoft.graph.beta.devicemanagement.virtualendpoint.managedlicenses.retrievemanagedlicenseoperationwithoperationrequestid.RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder;
+import com.microsoft.graph.beta.devicemanagement.virtualendpoint.managedlicenses.submitmanagedlicenseoperation.SubmitManagedLicenseOperationRequestBuilder;
 import com.microsoft.graph.beta.models.CloudPcManagedLicense;
 import com.microsoft.graph.beta.models.CloudPcManagedLicenseCollectionResponse;
 import com.microsoft.graph.beta.models.odataerrors.ODataError;
@@ -30,6 +32,14 @@ public class ManagedLicensesRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public CountRequestBuilder count() {
         return new CountRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to call the submitManagedLicenseOperation method.
+     * @return a {@link SubmitManagedLicenseOperationRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public SubmitManagedLicenseOperationRequestBuilder submitManagedLicenseOperation() {
+        return new SubmitManagedLicenseOperationRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to manage the managedLicenses property of the microsoft.graph.virtualEndpoint entity.
@@ -107,6 +117,16 @@ public class ManagedLicensesRequestBuilder extends BaseRequestBuilder {
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
         errorMapping.put("XXX", ODataError::createFromDiscriminatorValue);
         return this.requestAdapter.send(requestInfo, errorMapping, CloudPcManagedLicense::createFromDiscriminatorValue);
+    }
+    /**
+     * Provides operations to call the retrieveManagedLicenseOperation method.
+     * @param operationRequestId Usage: operationRequestId=&apos;{operationRequestId}&apos;
+     * @return a {@link RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder retrieveManagedLicenseOperationWithOperationRequestId(@jakarta.annotation.Nonnull final String operationRequestId) {
+        Objects.requireNonNull(operationRequestId);
+        return new RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder(pathParameters, requestAdapter, operationRequestId);
     }
     /**
      * Get information about cloudPcManagedLicense objects that the Cloud PC service manages directly.
