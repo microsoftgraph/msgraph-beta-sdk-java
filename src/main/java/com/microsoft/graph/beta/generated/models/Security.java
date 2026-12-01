@@ -7,6 +7,7 @@ import com.microsoft.graph.beta.models.security.CaseManagementRoot;
 import com.microsoft.graph.beta.models.security.CasesRoot;
 import com.microsoft.graph.beta.models.security.CollaborationRoot;
 import com.microsoft.graph.beta.models.security.DataDiscoveryRoot;
+import com.microsoft.graph.beta.models.security.HuntingSavedFunction;
 import com.microsoft.graph.beta.models.security.IdentityContainer;
 import com.microsoft.graph.beta.models.security.Incident;
 import com.microsoft.graph.beta.models.security.IncidentTask;
@@ -184,7 +185,7 @@ public class Security implements AdditionalDataHolder, BackedModel, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(38);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(39);
         deserializerMap.put("agenticSecurity", (n) -> { this.setAgenticSecurity(n.getObjectValue(AgenticSecurityRoot::createFromDiscriminatorValue)); });
         deserializerMap.put("alerts", (n) -> { this.setAlerts(n.getCollectionOfObjectValues(Alert::createFromDiscriminatorValue)); });
         deserializerMap.put("alerts_v2", (n) -> { this.setAlertsV2(n.getCollectionOfObjectValues(Alert::createFromDiscriminatorValue)); });
@@ -200,6 +201,7 @@ public class Security implements AdditionalDataHolder, BackedModel, Parsable {
         deserializerMap.put("domainSecurityProfiles", (n) -> { this.setDomainSecurityProfiles(n.getCollectionOfObjectValues(DomainSecurityProfile::createFromDiscriminatorValue)); });
         deserializerMap.put("fileSecurityProfiles", (n) -> { this.setFileSecurityProfiles(n.getCollectionOfObjectValues(FileSecurityProfile::createFromDiscriminatorValue)); });
         deserializerMap.put("hostSecurityProfiles", (n) -> { this.setHostSecurityProfiles(n.getCollectionOfObjectValues(HostSecurityProfile::createFromDiscriminatorValue)); });
+        deserializerMap.put("huntingSavedFunctions", (n) -> { this.setHuntingSavedFunctions(n.getCollectionOfObjectValues(HuntingSavedFunction::createFromDiscriminatorValue)); });
         deserializerMap.put("identities", (n) -> { this.setIdentities(n.getObjectValue(IdentityContainer::createFromDiscriminatorValue)); });
         deserializerMap.put("incidents", (n) -> { this.setIncidents(n.getCollectionOfObjectValues(Incident::createFromDiscriminatorValue)); });
         deserializerMap.put("incidentTasks", (n) -> { this.setIncidentTasks(n.getCollectionOfObjectValues(IncidentTask::createFromDiscriminatorValue)); });
@@ -240,6 +242,14 @@ public class Security implements AdditionalDataHolder, BackedModel, Parsable {
     @jakarta.annotation.Nullable
     public java.util.List<HostSecurityProfile> getHostSecurityProfiles() {
         return this.backingStore.get("hostSecurityProfiles");
+    }
+    /**
+     * Gets the huntingSavedFunctions property value. The huntingSavedFunctions property
+     * @return a {@link java.util.List<HuntingSavedFunction>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<HuntingSavedFunction> getHuntingSavedFunctions() {
+        return this.backingStore.get("huntingSavedFunctions");
     }
     /**
      * Gets the identities property value. A container for security identities APIs.
@@ -446,6 +456,7 @@ public class Security implements AdditionalDataHolder, BackedModel, Parsable {
         writer.writeCollectionOfObjectValues("domainSecurityProfiles", this.getDomainSecurityProfiles());
         writer.writeCollectionOfObjectValues("fileSecurityProfiles", this.getFileSecurityProfiles());
         writer.writeCollectionOfObjectValues("hostSecurityProfiles", this.getHostSecurityProfiles());
+        writer.writeCollectionOfObjectValues("huntingSavedFunctions", this.getHuntingSavedFunctions());
         writer.writeObjectValue("identities", this.getIdentities());
         writer.writeCollectionOfObjectValues("incidents", this.getIncidents());
         writer.writeCollectionOfObjectValues("incidentTasks", this.getIncidentTasks());
@@ -590,6 +601,13 @@ public class Security implements AdditionalDataHolder, BackedModel, Parsable {
      */
     public void setHostSecurityProfiles(@jakarta.annotation.Nullable final java.util.List<HostSecurityProfile> value) {
         this.backingStore.set("hostSecurityProfiles", value);
+    }
+    /**
+     * Sets the huntingSavedFunctions property value. The huntingSavedFunctions property
+     * @param value Value to set for the huntingSavedFunctions property.
+     */
+    public void setHuntingSavedFunctions(@jakarta.annotation.Nullable final java.util.List<HuntingSavedFunction> value) {
+        this.backingStore.set("huntingSavedFunctions", value);
     }
     /**
      * Sets the identities property value. A container for security identities APIs.

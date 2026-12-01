@@ -55,7 +55,7 @@ public class ResourcePolicyDefinitionVersionVersionItemRequestBuilder extends Ba
         this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Void.class);
     }
     /**
-     * Get previousVersions from admin
+     * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @return a {@link ResourcePolicyDefinitionVersion}
      * @throws ODataError When receiving a 4XX or 5XX status code
      */
@@ -64,7 +64,7 @@ public class ResourcePolicyDefinitionVersionVersionItemRequestBuilder extends Ba
         return get(null);
     }
     /**
-     * Get previousVersions from admin
+     * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link ResourcePolicyDefinitionVersion}
      * @throws ODataError When receiving a 4XX or 5XX status code
@@ -122,7 +122,7 @@ public class ResourcePolicyDefinitionVersionVersionItemRequestBuilder extends Ba
         return requestInfo;
     }
     /**
-     * Get previousVersions from admin
+     * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -130,7 +130,7 @@ public class ResourcePolicyDefinitionVersionVersionItemRequestBuilder extends Ba
         return toGetRequestInformation(null);
     }
     /**
-     * Get previousVersions from admin
+     * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -182,7 +182,7 @@ public class ResourcePolicyDefinitionVersionVersionItemRequestBuilder extends Ba
     public class DeleteRequestConfiguration extends BaseRequestConfiguration {
     }
     /**
-     * Get previousVersions from admin
+     * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

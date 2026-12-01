@@ -121,7 +121,6 @@ public class ChatMessage extends Entity implements Parsable {
         deserializerMap.put("etag", (n) -> { this.setEtag(n.getStringValue()); });
         deserializerMap.put("eventDetail", (n) -> { this.setEventDetail(n.getObjectValue(EventMessageDetail::createFromDiscriminatorValue)); });
         deserializerMap.put("from", (n) -> { this.setFrom(n.getObjectValue(ChatMessageFromIdentitySet::createFromDiscriminatorValue)); });
-        deserializerMap.put("hasReplies", (n) -> { this.setHasReplies(n.getBooleanValue()); });
         deserializerMap.put("hostedContents", (n) -> { this.setHostedContents(n.getCollectionOfObjectValues(ChatMessageHostedContent::createFromDiscriminatorValue)); });
         deserializerMap.put("importance", (n) -> { this.setImportance(n.getEnumValue(ChatMessageImportance::forValue)); });
         deserializerMap.put("lastEditedDateTime", (n) -> { this.setLastEditedDateTime(n.getOffsetDateTimeValue()); });
@@ -130,6 +129,7 @@ public class ChatMessage extends Entity implements Parsable {
         deserializerMap.put("mentions", (n) -> { this.setMentions(n.getCollectionOfObjectValues(ChatMessageMention::createFromDiscriminatorValue)); });
         deserializerMap.put("messageHistory", (n) -> { this.setMessageHistory(n.getCollectionOfObjectValues(ChatMessageHistoryItem::createFromDiscriminatorValue)); });
         deserializerMap.put("messageType", (n) -> { this.setMessageType(n.getEnumValue(ChatMessageType::forValue)); });
+        deserializerMap.put("migrationDetails", (n) -> { this.setMigrationDetails(n.getObjectValue(MigrationDetails::createFromDiscriminatorValue)); });
         deserializerMap.put("onBehalfOf", (n) -> { this.setOnBehalfOf(n.getObjectValue(ChatMessageFromIdentitySet::createFromDiscriminatorValue)); });
         deserializerMap.put("policyViolation", (n) -> { this.setPolicyViolation(n.getObjectValue(ChatMessagePolicyViolation::createFromDiscriminatorValue)); });
         deserializerMap.put("reactions", (n) -> { this.setReactions(n.getCollectionOfObjectValues(ChatMessageReaction::createFromDiscriminatorValue)); });
@@ -147,14 +147,6 @@ public class ChatMessage extends Entity implements Parsable {
     @jakarta.annotation.Nullable
     public ChatMessageFromIdentitySet getFrom() {
         return this.backingStore.get("from");
-    }
-    /**
-     * Gets the hasReplies property value. The hasReplies property
-     * @return a {@link Boolean}
-     */
-    @jakarta.annotation.Nullable
-    public Boolean getHasReplies() {
-        return this.backingStore.get("hasReplies");
     }
     /**
      * Gets the hostedContents property value. Content in a message hosted by Microsoft Teams - for example, images or code snippets.
@@ -219,6 +211,14 @@ public class ChatMessage extends Entity implements Parsable {
     @jakarta.annotation.Nullable
     public ChatMessageType getMessageType() {
         return this.backingStore.get("messageType");
+    }
+    /**
+     * Gets the migrationDetails property value. The migrationDetails property
+     * @return a {@link MigrationDetails}
+     */
+    @jakarta.annotation.Nullable
+    public MigrationDetails getMigrationDetails() {
+        return this.backingStore.get("migrationDetails");
     }
     /**
      * Gets the onBehalfOf property value. User attribution of the message when bot sends a message on behalf of a user.
@@ -301,7 +301,6 @@ public class ChatMessage extends Entity implements Parsable {
         writer.writeStringValue("etag", this.getEtag());
         writer.writeObjectValue("eventDetail", this.getEventDetail());
         writer.writeObjectValue("from", this.getFrom());
-        writer.writeBooleanValue("hasReplies", this.getHasReplies());
         writer.writeCollectionOfObjectValues("hostedContents", this.getHostedContents());
         writer.writeEnumValue("importance", this.getImportance());
         writer.writeOffsetDateTimeValue("lastEditedDateTime", this.getLastEditedDateTime());
@@ -310,6 +309,7 @@ public class ChatMessage extends Entity implements Parsable {
         writer.writeCollectionOfObjectValues("mentions", this.getMentions());
         writer.writeCollectionOfObjectValues("messageHistory", this.getMessageHistory());
         writer.writeEnumValue("messageType", this.getMessageType());
+        writer.writeObjectValue("migrationDetails", this.getMigrationDetails());
         writer.writeObjectValue("onBehalfOf", this.getOnBehalfOf());
         writer.writeObjectValue("policyViolation", this.getPolicyViolation());
         writer.writeCollectionOfObjectValues("reactions", this.getReactions());
@@ -390,13 +390,6 @@ public class ChatMessage extends Entity implements Parsable {
         this.backingStore.set("from", value);
     }
     /**
-     * Sets the hasReplies property value. The hasReplies property
-     * @param value Value to set for the hasReplies property.
-     */
-    public void setHasReplies(@jakarta.annotation.Nullable final Boolean value) {
-        this.backingStore.set("hasReplies", value);
-    }
-    /**
      * Sets the hostedContents property value. Content in a message hosted by Microsoft Teams - for example, images or code snippets.
      * @param value Value to set for the hostedContents property.
      */
@@ -451,6 +444,13 @@ public class ChatMessage extends Entity implements Parsable {
      */
     public void setMessageType(@jakarta.annotation.Nullable final ChatMessageType value) {
         this.backingStore.set("messageType", value);
+    }
+    /**
+     * Sets the migrationDetails property value. The migrationDetails property
+     * @param value Value to set for the migrationDetails property.
+     */
+    public void setMigrationDetails(@jakarta.annotation.Nullable final MigrationDetails value) {
+        this.backingStore.set("migrationDetails", value);
     }
     /**
      * Sets the onBehalfOf property value. User attribution of the message when bot sends a message on behalf of a user.

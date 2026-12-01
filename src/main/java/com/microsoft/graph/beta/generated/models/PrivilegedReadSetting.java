@@ -48,7 +48,7 @@ public class PrivilegedReadSetting implements AdditionalDataHolder, BackedModel,
         return value;
     }
     /**
-     * Gets the appId property value. The appId property
+     * Gets the appId property value. The customer-owned application&apos;s client ID used for fetchAsPolicy() calls. Setting this value activates privileged reads for the tenant. When absent or null, privileged reads are disabled and fetchAsPolicy() fails with HTTP 403.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -100,7 +100,7 @@ public class PrivilegedReadSetting implements AdditionalDataHolder, BackedModel,
         this.backingStore.set("additionalData", value);
     }
     /**
-     * Sets the appId property value. The appId property
+     * Sets the appId property value. The customer-owned application&apos;s client ID used for fetchAsPolicy() calls. Setting this value activates privileged reads for the tenant. When absent or null, privileged reads are disabled and fetchAsPolicy() fails with HTTP 403.
      * @param value Value to set for the appId property.
      */
     public void setAppId(@jakarta.annotation.Nullable final String value) {

@@ -82,7 +82,7 @@ public class ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends BaseRe
         this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Void.class);
     }
     /**
-     * Get definitions from admin
+     * The deleted definitions retained for 30 days, during which they can be restored.
      * @return a {@link ResourcePolicyDefinition}
      * @throws ODataError When receiving a 4XX or 5XX status code
      */
@@ -91,7 +91,7 @@ public class ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends BaseRe
         return get(null);
     }
     /**
-     * Get definitions from admin
+     * The deleted definitions retained for 30 days, during which they can be restored.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link ResourcePolicyDefinition}
      * @throws ODataError When receiving a 4XX or 5XX status code
@@ -149,7 +149,7 @@ public class ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends BaseRe
         return requestInfo;
     }
     /**
-     * Get definitions from admin
+     * The deleted definitions retained for 30 days, during which they can be restored.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -157,7 +157,7 @@ public class ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends BaseRe
         return toGetRequestInformation(null);
     }
     /**
-     * Get definitions from admin
+     * The deleted definitions retained for 30 days, during which they can be restored.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -209,7 +209,7 @@ public class ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends BaseRe
     public class DeleteRequestConfiguration extends BaseRequestConfiguration {
     }
     /**
-     * Get definitions from admin
+     * The deleted definitions retained for 30 days, during which they can be restored.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

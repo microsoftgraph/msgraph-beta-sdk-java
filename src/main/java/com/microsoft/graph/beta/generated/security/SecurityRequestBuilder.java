@@ -17,6 +17,7 @@ import com.microsoft.graph.beta.security.datasecurityandgovernance.DataSecurityA
 import com.microsoft.graph.beta.security.domainsecurityprofiles.DomainSecurityProfilesRequestBuilder;
 import com.microsoft.graph.beta.security.filesecurityprofiles.FileSecurityProfilesRequestBuilder;
 import com.microsoft.graph.beta.security.hostsecurityprofiles.HostSecurityProfilesRequestBuilder;
+import com.microsoft.graph.beta.security.huntingsavedfunctions.HuntingSavedFunctionsRequestBuilder;
 import com.microsoft.graph.beta.security.identities.IdentitiesRequestBuilder;
 import com.microsoft.graph.beta.security.incidents.IncidentsRequestBuilder;
 import com.microsoft.graph.beta.security.incidenttasks.IncidentTasksRequestBuilder;
@@ -195,6 +196,14 @@ public class SecurityRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public HostSecurityProfilesRequestBuilder hostSecurityProfiles() {
         return new HostSecurityProfilesRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the huntingSavedFunctions property of the microsoft.graph.security entity.
+     * @return a {@link HuntingSavedFunctionsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public HuntingSavedFunctionsRequestBuilder huntingSavedFunctions() {
+        return new HuntingSavedFunctionsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to manage the identities property of the microsoft.graph.security entity.

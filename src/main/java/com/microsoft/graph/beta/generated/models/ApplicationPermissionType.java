@@ -10,7 +10,9 @@ public enum ApplicationPermissionType implements ValuedEnum {
     /** Represents a type of permission that is for an app and user scenario. */
     Scope("scope"),
     /** This will help in making this enum evolable and adding more values in the future- */
-    UnknownFutureValue("unknownFutureValue");
+    UnknownFutureValue("unknownFutureValue"),
+    /** Represents a Microsoft Entra directory role that is assigned to the application&apos;s service principal in the governed tenant. The permission id is the Entra role template id. */
+    EntraRole("entraRole");
     public final String value;
     ApplicationPermissionType(final String value) {
         this.value = value;
@@ -24,6 +26,7 @@ public enum ApplicationPermissionType implements ValuedEnum {
             case "role": return Role;
             case "scope": return Scope;
             case "unknownFutureValue": return UnknownFutureValue;
+            case "entraRole": return EntraRole;
             default: return null;
         }
     }

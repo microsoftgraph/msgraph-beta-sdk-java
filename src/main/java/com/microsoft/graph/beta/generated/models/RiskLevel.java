@@ -10,7 +10,8 @@ public enum RiskLevel implements ValuedEnum {
     High("high"),
     Hidden("hidden"),
     None("none"),
-    UnknownFutureValue("unknownFutureValue");
+    UnknownFutureValue("unknownFutureValue"),
+    NotEvaluated("notEvaluated");
     public final String value;
     RiskLevel(final String value) {
         this.value = value;
@@ -27,6 +28,7 @@ public enum RiskLevel implements ValuedEnum {
             case "hidden": return Hidden;
             case "none": return None;
             case "unknownFutureValue": return UnknownFutureValue;
+            case "notEvaluated": return NotEvaluated;
             default: return null;
         }
     }

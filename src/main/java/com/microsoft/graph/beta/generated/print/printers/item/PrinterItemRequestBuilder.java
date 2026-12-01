@@ -5,6 +5,7 @@ import com.microsoft.graph.beta.models.Printer;
 import com.microsoft.graph.beta.print.printers.item.connectors.ConnectorsRequestBuilder;
 import com.microsoft.graph.beta.print.printers.item.getcapabilities.GetCapabilitiesRequestBuilder;
 import com.microsoft.graph.beta.print.printers.item.jobs.JobsRequestBuilder;
+import com.microsoft.graph.beta.print.printers.item.pullprintprinters.PullPrintPrintersRequestBuilder;
 import com.microsoft.graph.beta.print.printers.item.resetdefaults.ResetDefaultsRequestBuilder;
 import com.microsoft.graph.beta.print.printers.item.restorefactorydefaults.RestoreFactoryDefaultsRequestBuilder;
 import com.microsoft.graph.beta.print.printers.item.share.ShareRequestBuilder;
@@ -54,6 +55,14 @@ public class PrinterItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public JobsRequestBuilder jobs() {
         return new JobsRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the pullPrintPrinters property of the microsoft.graph.printer entity.
+     * @return a {@link PullPrintPrintersRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public PullPrintPrintersRequestBuilder pullPrintPrinters() {
+        return new PullPrintPrintersRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to call the resetDefaults method.

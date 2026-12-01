@@ -48,6 +48,7 @@ public class EventMessageDetail implements AdditionalDataHolder, BackedModel, Pa
                 case "#microsoft.graph.channelSharingUpdatedEventMessageDetail": return new ChannelSharingUpdatedEventMessageDetail();
                 case "#microsoft.graph.channelUnsetAsFavoriteByDefaultEventMessageDetail": return new ChannelUnsetAsFavoriteByDefaultEventMessageDetail();
                 case "#microsoft.graph.chatRenamedEventMessageDetail": return new ChatRenamedEventMessageDetail();
+                case "#microsoft.graph.chatToChannelMigrationEventMessageDetail": return new ChatToChannelMigrationEventMessageDetail();
                 case "#microsoft.graph.conversationMemberRoleUpdatedEventMessageDetail": return new ConversationMemberRoleUpdatedEventMessageDetail();
                 case "#microsoft.graph.meetingPolicyUpdatedEventMessageDetail": return new MeetingPolicyUpdatedEventMessageDetail();
                 case "#microsoft.graph.membersAddedEventMessageDetail": return new MembersAddedEventMessageDetail();

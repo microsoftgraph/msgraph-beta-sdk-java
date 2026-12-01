@@ -45,7 +45,9 @@ public enum DeviceManagementConfigurationTemplateFamily implements ValuedEnum {
     /** Windows Recovery and Remediation Configuration Policy */
     WindowsRecoveryAndRemediationConfiguration("windowsRecoveryAndRemediationConfiguration"),
     /** Indicates Template Family for Maintenance Windows templates */
-    MaintenanceWindows("maintenanceWindows");
+    MaintenanceWindows("maintenanceWindows"),
+    /** Identifies policy templates that let Intune administrators exclude targeted devices from Defender Shielding mitigation recommendations and enforcement */
+    EndpointSecurityShieldingExclusions("endpointSecurityShieldingExclusions");
     public final String value;
     DeviceManagementConfigurationTemplateFamily(final String value) {
         this.value = value;
@@ -75,6 +77,7 @@ public enum DeviceManagementConfigurationTemplateFamily implements ValuedEnum {
             case "companyPortal": return CompanyPortal;
             case "windowsRecoveryAndRemediationConfiguration": return WindowsRecoveryAndRemediationConfiguration;
             case "maintenanceWindows": return MaintenanceWindows;
+            case "endpointSecurityShieldingExclusions": return EndpointSecurityShieldingExclusions;
             default: return null;
         }
     }

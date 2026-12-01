@@ -93,19 +93,21 @@ public class UserSettingsPersistenceDetailRequestBuilder extends BaseRequestBuil
         this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Void.class);
     }
     /**
-     * The assignment targeted user settings persistence for the provisioning policy. It allows user application data and Windows settings to be saved and applied between sessions.
+     * Get a specific cloudPCUserSettingsPersistenceDetail under the selected policy assignment.
      * @return a {@link CloudPCUserSettingsPersistenceDetail}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-get?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public CloudPCUserSettingsPersistenceDetail get() {
         return get(null);
     }
     /**
-     * The assignment targeted user settings persistence for the provisioning policy. It allows user application data and Windows settings to be saved and applied between sessions.
+     * Get a specific cloudPCUserSettingsPersistenceDetail under the selected policy assignment.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link CloudPCUserSettingsPersistenceDetail}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-get?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public CloudPCUserSettingsPersistenceDetail get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
@@ -115,21 +117,23 @@ public class UserSettingsPersistenceDetailRequestBuilder extends BaseRequestBuil
         return this.requestAdapter.send(requestInfo, errorMapping, CloudPCUserSettingsPersistenceDetail::createFromDiscriminatorValue);
     }
     /**
-     * Update the navigation property userSettingsPersistenceDetail in deviceManagement
+     * Update the specific cloudPCUserSettingsPersistenceDetail object for the selected policy assignment.
      * @param body The request body
      * @return a {@link CloudPCUserSettingsPersistenceDetail}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-update?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public CloudPCUserSettingsPersistenceDetail patch(@jakarta.annotation.Nonnull final CloudPCUserSettingsPersistenceDetail body) {
         return patch(body, null);
     }
     /**
-     * Update the navigation property userSettingsPersistenceDetail in deviceManagement
+     * Update the specific cloudPCUserSettingsPersistenceDetail object for the selected policy assignment.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link CloudPCUserSettingsPersistenceDetail}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-update?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public CloudPCUserSettingsPersistenceDetail patch(@jakarta.annotation.Nonnull final CloudPCUserSettingsPersistenceDetail body, @jakarta.annotation.Nullable final java.util.function.Consumer<PatchRequestConfiguration> requestConfiguration) {
@@ -180,7 +184,7 @@ public class UserSettingsPersistenceDetailRequestBuilder extends BaseRequestBuil
         return requestInfo;
     }
     /**
-     * The assignment targeted user settings persistence for the provisioning policy. It allows user application data and Windows settings to be saved and applied between sessions.
+     * Get a specific cloudPCUserSettingsPersistenceDetail under the selected policy assignment.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -188,7 +192,7 @@ public class UserSettingsPersistenceDetailRequestBuilder extends BaseRequestBuil
         return toGetRequestInformation(null);
     }
     /**
-     * The assignment targeted user settings persistence for the provisioning policy. It allows user application data and Windows settings to be saved and applied between sessions.
+     * Get a specific cloudPCUserSettingsPersistenceDetail under the selected policy assignment.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -200,7 +204,7 @@ public class UserSettingsPersistenceDetailRequestBuilder extends BaseRequestBuil
         return requestInfo;
     }
     /**
-     * Update the navigation property userSettingsPersistenceDetail in deviceManagement
+     * Update the specific cloudPCUserSettingsPersistenceDetail object for the selected policy assignment.
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -209,7 +213,7 @@ public class UserSettingsPersistenceDetailRequestBuilder extends BaseRequestBuil
         return toPatchRequestInformation(body, null);
     }
     /**
-     * Update the navigation property userSettingsPersistenceDetail in deviceManagement
+     * Update the specific cloudPCUserSettingsPersistenceDetail object for the selected policy assignment.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
@@ -240,7 +244,7 @@ public class UserSettingsPersistenceDetailRequestBuilder extends BaseRequestBuil
     public class DeleteRequestConfiguration extends BaseRequestConfiguration {
     }
     /**
-     * The assignment targeted user settings persistence for the provisioning policy. It allows user application data and Windows settings to be saved and applied between sessions.
+     * Get a specific cloudPCUserSettingsPersistenceDetail under the selected policy assignment.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

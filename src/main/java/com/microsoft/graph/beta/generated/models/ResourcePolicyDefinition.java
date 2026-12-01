@@ -50,7 +50,7 @@ public class ResourcePolicyDefinition implements AdditionalDataHolder, BackedMod
         return value;
     }
     /**
-     * Gets the assignments property value. The assignments property
+     * Gets the assignments property value. The assignments for this definition. Read-only. Supports $expand.
      * @return a {@link java.util.List<ResourcePolicyAssignment>}
      */
     @jakarta.annotation.Nullable
@@ -74,7 +74,7 @@ public class ResourcePolicyDefinition implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("category");
     }
     /**
-     * Gets the createdDateTime property value. The createdDateTime property
+     * Gets the createdDateTime property value. The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -82,7 +82,7 @@ public class ResourcePolicyDefinition implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("createdDateTime");
     }
     /**
-     * Gets the deletedDateTime property value. The deletedDateTime property
+     * Gets the deletedDateTime property value. The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -90,7 +90,7 @@ public class ResourcePolicyDefinition implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("deletedDateTime");
     }
     /**
-     * Gets the description property value. The description property
+     * Gets the description property value. The description extracted from the Rego policy metadata. Maximum length is 1,024 characters. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -98,7 +98,7 @@ public class ResourcePolicyDefinition implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("description");
     }
     /**
-     * Gets the displayName property value. The displayName property
+     * Gets the displayName property value. The display name extracted from the Rego policy&apos;s metadata.title. Maximum length is 128 characters. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -128,7 +128,7 @@ public class ResourcePolicyDefinition implements AdditionalDataHolder, BackedMod
         return deserializerMap;
     }
     /**
-     * Gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Gets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -144,7 +144,7 @@ public class ResourcePolicyDefinition implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the paramsSchema property value. The paramsSchema property
+     * Gets the paramsSchema property value. The JSON parameter schema extracted from the Rego policy&apos;s metadata. Assignment parameter values are validated against this schema. Supports $select. Read-only.
      * @return a {@link UntypedNode}
      */
     @jakarta.annotation.Nullable
@@ -152,7 +152,7 @@ public class ResourcePolicyDefinition implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("paramsSchema");
     }
     /**
-     * Gets the previousVersions property value. The previousVersions property
+     * Gets the previousVersions property value. The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @return a {@link java.util.List<ResourcePolicyDefinitionVersion>}
      */
     @jakarta.annotation.Nullable
@@ -160,7 +160,7 @@ public class ResourcePolicyDefinition implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("previousVersions");
     }
     /**
-     * Gets the rule property value. The rule property
+     * Gets the rule property value. The Rego policy and its computed applicability information.
      * @return a {@link ResourcePolicyRule}
      */
     @jakarta.annotation.Nullable
@@ -168,7 +168,7 @@ public class ResourcePolicyDefinition implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("rule");
     }
     /**
-     * Gets the uniqueName property value. The uniqueName property
+     * Gets the uniqueName property value. The immutable unique name and primary key, matching the name in the Rego package. Required in a JSON create request; derived from the package name in a plain-text create request. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) and the exact names utils and input are reserved, regardless of case. Hyphens and non-ASCII characters aren&apos;t allowed.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -176,7 +176,7 @@ public class ResourcePolicyDefinition implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("uniqueName");
     }
     /**
-     * Gets the version property value. The version property
+     * Gets the version property value. The three-part semantic version extracted from the Rego package name, such as 1.0.0 in package graph.requireapplicationname[&apos;1.0.0&apos;]. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -205,7 +205,7 @@ public class ResourcePolicyDefinition implements AdditionalDataHolder, BackedMod
         this.backingStore.set("additionalData", value);
     }
     /**
-     * Sets the assignments property value. The assignments property
+     * Sets the assignments property value. The assignments for this definition. Read-only. Supports $expand.
      * @param value Value to set for the assignments property.
      */
     public void setAssignments(@jakarta.annotation.Nullable final java.util.List<ResourcePolicyAssignment> value) {
@@ -227,35 +227,35 @@ public class ResourcePolicyDefinition implements AdditionalDataHolder, BackedMod
         this.backingStore.set("category", value);
     }
     /**
-     * Sets the createdDateTime property value. The createdDateTime property
+     * Sets the createdDateTime property value. The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @param value Value to set for the createdDateTime property.
      */
     public void setCreatedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("createdDateTime", value);
     }
     /**
-     * Sets the deletedDateTime property value. The deletedDateTime property
+     * Sets the deletedDateTime property value. The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.
      * @param value Value to set for the deletedDateTime property.
      */
     public void setDeletedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("deletedDateTime", value);
     }
     /**
-     * Sets the description property value. The description property
+     * Sets the description property value. The description extracted from the Rego policy metadata. Maximum length is 1,024 characters. Read-only.
      * @param value Value to set for the description property.
      */
     public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("description", value);
     }
     /**
-     * Sets the displayName property value. The displayName property
+     * Sets the displayName property value. The display name extracted from the Rego policy&apos;s metadata.title. Maximum length is 128 characters. Read-only.
      * @param value Value to set for the displayName property.
      */
     public void setDisplayName(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("displayName", value);
     }
     /**
-     * Sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Sets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @param value Value to set for the lastModifiedDateTime property.
      */
     public void setLastModifiedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
@@ -269,35 +269,35 @@ public class ResourcePolicyDefinition implements AdditionalDataHolder, BackedMod
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the paramsSchema property value. The paramsSchema property
+     * Sets the paramsSchema property value. The JSON parameter schema extracted from the Rego policy&apos;s metadata. Assignment parameter values are validated against this schema. Supports $select. Read-only.
      * @param value Value to set for the paramsSchema property.
      */
     public void setParamsSchema(@jakarta.annotation.Nullable final UntypedNode value) {
         this.backingStore.set("paramsSchema", value);
     }
     /**
-     * Sets the previousVersions property value. The previousVersions property
+     * Sets the previousVersions property value. The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @param value Value to set for the previousVersions property.
      */
     public void setPreviousVersions(@jakarta.annotation.Nullable final java.util.List<ResourcePolicyDefinitionVersion> value) {
         this.backingStore.set("previousVersions", value);
     }
     /**
-     * Sets the rule property value. The rule property
+     * Sets the rule property value. The Rego policy and its computed applicability information.
      * @param value Value to set for the rule property.
      */
     public void setRule(@jakarta.annotation.Nullable final ResourcePolicyRule value) {
         this.backingStore.set("rule", value);
     }
     /**
-     * Sets the uniqueName property value. The uniqueName property
+     * Sets the uniqueName property value. The immutable unique name and primary key, matching the name in the Rego package. Required in a JSON create request; derived from the package name in a plain-text create request. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) and the exact names utils and input are reserved, regardless of case. Hyphens and non-ASCII characters aren&apos;t allowed.
      * @param value Value to set for the uniqueName property.
      */
     public void setUniqueName(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("uniqueName", value);
     }
     /**
-     * Sets the version property value. The version property
+     * Sets the version property value. The three-part semantic version extracted from the Rego package name, such as 1.0.0 in package graph.requireapplicationname[&apos;1.0.0&apos;]. Read-only.
      * @param value Value to set for the version property.
      */
     public void setVersion(@jakarta.annotation.Nullable final String value) {

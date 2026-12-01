@@ -57,7 +57,7 @@ public class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("appliedPolicyEffects");
     }
     /**
-     * Gets the assignedPolicyDisplayName property value. The assignedPolicyDisplayName property
+     * Gets the assignedPolicyDisplayName property value. The display name of the evaluated policy definition. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -65,7 +65,7 @@ public class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("assignedPolicyDisplayName");
     }
     /**
-     * Gets the assignmentUniqueName property value. The assignmentUniqueName property
+     * Gets the assignmentUniqueName property value. The unique name of the evaluated assignment. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -81,7 +81,7 @@ public class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedMod
         return this.backingStore;
     }
     /**
-     * Gets the enforcementMode property value. The enforcementMode property
+     * Gets the enforcementMode property value. The enforcement mode of the evaluated assignment. Null for inline policy evaluations. Read-only. The possible values are: doNotEnforce, enforce, unknownFutureValue.
      * @return a {@link EnforcementMode}
      */
     @jakarta.annotation.Nullable
@@ -89,7 +89,7 @@ public class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("enforcementMode");
     }
     /**
-     * Gets the errorDetails property value. The errorDetails property
+     * Gets the errorDetails property value. The loading or evaluation errors for this policy, or null when there are no errors. Read-only.
      * @return a {@link PolicyEvaluationErrorDetail}
      */
     @jakarta.annotation.Nullable
@@ -121,7 +121,7 @@ public class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the reasons property value. The reasons property
+     * Gets the reasons property value. The client-facing reasons supplied by a successfully evaluated noncompliant policy. Returned only when detailed results are requested and the policy supplies reasons. Read-only.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -153,14 +153,14 @@ public class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedMod
         this.backingStore.set("appliedPolicyEffects", value);
     }
     /**
-     * Sets the assignedPolicyDisplayName property value. The assignedPolicyDisplayName property
+     * Sets the assignedPolicyDisplayName property value. The display name of the evaluated policy definition. Read-only.
      * @param value Value to set for the assignedPolicyDisplayName property.
      */
     public void setAssignedPolicyDisplayName(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("assignedPolicyDisplayName", value);
     }
     /**
-     * Sets the assignmentUniqueName property value. The assignmentUniqueName property
+     * Sets the assignmentUniqueName property value. The unique name of the evaluated assignment. Read-only.
      * @param value Value to set for the assignmentUniqueName property.
      */
     public void setAssignmentUniqueName(@jakarta.annotation.Nullable final String value) {
@@ -175,14 +175,14 @@ public class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedMod
         this.backingStore = value;
     }
     /**
-     * Sets the enforcementMode property value. The enforcementMode property
+     * Sets the enforcementMode property value. The enforcement mode of the evaluated assignment. Null for inline policy evaluations. Read-only. The possible values are: doNotEnforce, enforce, unknownFutureValue.
      * @param value Value to set for the enforcementMode property.
      */
     public void setEnforcementMode(@jakarta.annotation.Nullable final EnforcementMode value) {
         this.backingStore.set("enforcementMode", value);
     }
     /**
-     * Sets the errorDetails property value. The errorDetails property
+     * Sets the errorDetails property value. The loading or evaluation errors for this policy, or null when there are no errors. Read-only.
      * @param value Value to set for the errorDetails property.
      */
     public void setErrorDetails(@jakarta.annotation.Nullable final PolicyEvaluationErrorDetail value) {
@@ -196,7 +196,7 @@ public class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedMod
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the reasons property value. The reasons property
+     * Sets the reasons property value. The client-facing reasons supplied by a successfully evaluated noncompliant policy. Returned only when detailed results are requested and the policy supplies reasons. Read-only.
      * @param value Value to set for the reasons property.
      */
     public void setReasons(@jakarta.annotation.Nullable final java.util.List<String> value) {

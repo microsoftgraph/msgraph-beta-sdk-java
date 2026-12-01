@@ -26,6 +26,14 @@ public class Chat extends Entity implements Parsable {
         return new Chat();
     }
     /**
+     * Gets the channelMigrationDetails property value. The channelMigrationDetails property
+     * @return a {@link ChatToChannelMigrationDetails}
+     */
+    @jakarta.annotation.Nullable
+    public ChatToChannelMigrationDetails getChannelMigrationDetails() {
+        return this.backingStore.get("channelMigrationDetails");
+    }
+    /**
      * Gets the chatType property value. The chatType property
      * @return a {@link ChatType}
      */
@@ -56,6 +64,7 @@ public class Chat extends Entity implements Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(super.getFieldDeserializers());
+        deserializerMap.put("channelMigrationDetails", (n) -> { this.setChannelMigrationDetails(n.getObjectValue(ChatToChannelMigrationDetails::createFromDiscriminatorValue)); });
         deserializerMap.put("chatType", (n) -> { this.setChatType(n.getEnumValue(ChatType::forValue)); });
         deserializerMap.put("createdBy", (n) -> { this.setCreatedBy(n.getObjectValue(IdentitySet::createFromDiscriminatorValue)); });
         deserializerMap.put("createdDateTime", (n) -> { this.setCreatedDateTime(n.getOffsetDateTimeValue()); });
@@ -230,6 +239,7 @@ public class Chat extends Entity implements Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         super.serialize(writer);
+        writer.writeObjectValue("channelMigrationDetails", this.getChannelMigrationDetails());
         writer.writeEnumValue("chatType", this.getChatType());
         writer.writeObjectValue("createdBy", this.getCreatedBy());
         writer.writeOffsetDateTimeValue("createdDateTime", this.getCreatedDateTime());
@@ -251,6 +261,13 @@ public class Chat extends Entity implements Parsable {
         writer.writeStringValue("topic", this.getTopic());
         writer.writeObjectValue("viewpoint", this.getViewpoint());
         writer.writeStringValue("webUrl", this.getWebUrl());
+    }
+    /**
+     * Sets the channelMigrationDetails property value. The channelMigrationDetails property
+     * @param value Value to set for the channelMigrationDetails property.
+     */
+    public void setChannelMigrationDetails(@jakarta.annotation.Nullable final ChatToChannelMigrationDetails value) {
+        this.backingStore.set("channelMigrationDetails", value);
     }
     /**
      * Sets the chatType property value. The chatType property

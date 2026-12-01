@@ -6,6 +6,7 @@ import com.microsoft.graph.beta.print.printershares.item.allowedgroups.AllowedGr
 import com.microsoft.graph.beta.print.printershares.item.allowedusers.AllowedUsersRequestBuilder;
 import com.microsoft.graph.beta.print.printershares.item.jobs.JobsRequestBuilder;
 import com.microsoft.graph.beta.print.printershares.item.printer.PrinterRequestBuilder;
+import com.microsoft.graph.beta.print.printershares.item.pullprintprinter.PullPrintPrinterRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.BaseRequestConfiguration;
 import com.microsoft.kiota.HttpMethod;
@@ -67,6 +68,17 @@ public class PrinterShareItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public PrinterRequestBuilder printer() {
         return new PrinterRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the pullPrintPrinter property of the microsoft.graph.printerShare entity.
+     * @return a {@link PullPrintPrinterRequestBuilder}
+     * @deprecated
+     * The printerShares navigation property is deprecated and will stop returning data on July 31, 2023. Please use the shares navigation property instead of this. as of 2023-06/Tasks_And_Plans on 2023-06-13 and will be removed 2023-07-31
+     */
+    @Deprecated
+    @jakarta.annotation.Nonnull
+    public PullPrintPrinterRequestBuilder pullPrintPrinter() {
+        return new PullPrintPrinterRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Instantiates a new {@link PrinterShareItemRequestBuilder} and sets the default values.

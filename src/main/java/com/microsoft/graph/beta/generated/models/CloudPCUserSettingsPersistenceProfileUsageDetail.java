@@ -69,7 +69,7 @@ public class CloudPCUserSettingsPersistenceProfileUsageDetail implements Additio
         return deserializerMap;
     }
     /**
-     * Gets the lastUsedSizeSyncDateTime property value. The lastUsedSizeSyncDateTime property
+     * Gets the lastUsedSizeSyncDateTime property value. The last time the user settings persistence profile size was synchronized. For example, midnight UTC on Jan 1, 2025 looks like this: 2025-01-01T00:00:00Z. Read-Only.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -85,7 +85,7 @@ public class CloudPCUserSettingsPersistenceProfileUsageDetail implements Additio
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the profileUsedSizeInGB property value. The profileUsedSizeInGB property
+     * Gets the profileUsedSizeInGB property value. Indicates the size in gigabytes of the cloud profile for a specific user. For example, 10 GB used size returns 10 as a response. Read-Only.
      * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
@@ -119,7 +119,7 @@ public class CloudPCUserSettingsPersistenceProfileUsageDetail implements Additio
         this.backingStore = value;
     }
     /**
-     * Sets the lastUsedSizeSyncDateTime property value. The lastUsedSizeSyncDateTime property
+     * Sets the lastUsedSizeSyncDateTime property value. The last time the user settings persistence profile size was synchronized. For example, midnight UTC on Jan 1, 2025 looks like this: 2025-01-01T00:00:00Z. Read-Only.
      * @param value Value to set for the lastUsedSizeSyncDateTime property.
      */
     public void setLastUsedSizeSyncDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
@@ -133,7 +133,7 @@ public class CloudPCUserSettingsPersistenceProfileUsageDetail implements Additio
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the profileUsedSizeInGB property value. The profileUsedSizeInGB property
+     * Sets the profileUsedSizeInGB property value. Indicates the size in gigabytes of the cloud profile for a specific user. For example, 10 GB used size returns 10 as a response. Read-Only.
      * @param value Value to set for the profileUsedSizeInGB property.
      */
     public void setProfileUsedSizeInGB(@jakarta.annotation.Nullable final Double value) {

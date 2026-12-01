@@ -48,7 +48,7 @@ public class PolicyEvaluationErrorDetail implements AdditionalDataHolder, Backed
         return value;
     }
     /**
-     * Gets the applicabilityEvaluationError property value. The applicabilityEvaluationError property
+     * Gets the applicabilityEvaluationError property value. The error from evaluating policy applicability, or null when no applicability error occurred.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -64,7 +64,7 @@ public class PolicyEvaluationErrorDetail implements AdditionalDataHolder, Backed
         return this.backingStore;
     }
     /**
-     * Gets the effectEvaluationError property value. The effectEvaluationError property
+     * Gets the effectEvaluationError property value. The error from evaluating the policy effect, or null when no effect evaluation error occurred.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -93,7 +93,7 @@ public class PolicyEvaluationErrorDetail implements AdditionalDataHolder, Backed
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the policyLoadingError property value. The policyLoadingError property
+     * Gets the policyLoadingError property value. The error from loading the policy, or null when no loading error occurred.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -120,7 +120,7 @@ public class PolicyEvaluationErrorDetail implements AdditionalDataHolder, Backed
         this.backingStore.set("additionalData", value);
     }
     /**
-     * Sets the applicabilityEvaluationError property value. The applicabilityEvaluationError property
+     * Sets the applicabilityEvaluationError property value. The error from evaluating policy applicability, or null when no applicability error occurred.
      * @param value Value to set for the applicabilityEvaluationError property.
      */
     public void setApplicabilityEvaluationError(@jakarta.annotation.Nullable final String value) {
@@ -135,7 +135,7 @@ public class PolicyEvaluationErrorDetail implements AdditionalDataHolder, Backed
         this.backingStore = value;
     }
     /**
-     * Sets the effectEvaluationError property value. The effectEvaluationError property
+     * Sets the effectEvaluationError property value. The error from evaluating the policy effect, or null when no effect evaluation error occurred.
      * @param value Value to set for the effectEvaluationError property.
      */
     public void setEffectEvaluationError(@jakarta.annotation.Nullable final String value) {
@@ -149,7 +149,7 @@ public class PolicyEvaluationErrorDetail implements AdditionalDataHolder, Backed
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the policyLoadingError property value. The policyLoadingError property
+     * Sets the policyLoadingError property value. The error from loading the policy, or null when no loading error occurred.
      * @param value Value to set for the policyLoadingError property.
      */
     public void setPolicyLoadingError(@jakarta.annotation.Nullable final String value) {

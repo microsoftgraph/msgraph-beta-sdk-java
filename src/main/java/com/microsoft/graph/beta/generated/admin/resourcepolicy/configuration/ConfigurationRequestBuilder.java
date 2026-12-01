@@ -56,19 +56,21 @@ public class ConfigurationRequestBuilder extends BaseRequestBuilder {
         this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Void.class);
     }
     /**
-     * Get configuration from admin
+     * Read the tenant-wide resourcePolicyConfiguration singleton.
      * @return a {@link ResourcePolicyConfiguration}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-get?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public ResourcePolicyConfiguration get() {
         return get(null);
     }
     /**
-     * Get configuration from admin
+     * Read the tenant-wide resourcePolicyConfiguration singleton.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link ResourcePolicyConfiguration}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-get?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public ResourcePolicyConfiguration get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
@@ -88,21 +90,23 @@ public class ConfigurationRequestBuilder extends BaseRequestBuilder {
         return new GetFederatedIdentityCredentialSubjectWithAppIdRequestBuilder(pathParameters, requestAdapter, appId);
     }
     /**
-     * Update the navigation property configuration in admin
+     * Update the tenant-wide resourcePolicyConfiguration singleton. Retrieve the current configuration and supply its @odata.etag value in the If-Match header to protect against concurrent changes. A stale ETag causes 412 Precondition Failed; retrieve the latest configuration before retrying the update. When configuring the singleton for the first time, the initial GET response represents the default configuration and has no ETag.
      * @param body The request body
      * @return a {@link ResourcePolicyConfiguration}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-update?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public ResourcePolicyConfiguration patch(@jakarta.annotation.Nonnull final ResourcePolicyConfiguration body) {
         return patch(body, null);
     }
     /**
-     * Update the navigation property configuration in admin
+     * Update the tenant-wide resourcePolicyConfiguration singleton. Retrieve the current configuration and supply its @odata.etag value in the If-Match header to protect against concurrent changes. A stale ETag causes 412 Precondition Failed; retrieve the latest configuration before retrying the update. When configuring the singleton for the first time, the initial GET response represents the default configuration and has no ETag.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link ResourcePolicyConfiguration}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-update?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public ResourcePolicyConfiguration patch(@jakarta.annotation.Nonnull final ResourcePolicyConfiguration body, @jakarta.annotation.Nullable final java.util.function.Consumer<PatchRequestConfiguration> requestConfiguration) {
@@ -133,7 +137,7 @@ public class ConfigurationRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Get configuration from admin
+     * Read the tenant-wide resourcePolicyConfiguration singleton.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -141,7 +145,7 @@ public class ConfigurationRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Get configuration from admin
+     * Read the tenant-wide resourcePolicyConfiguration singleton.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -153,7 +157,7 @@ public class ConfigurationRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Update the navigation property configuration in admin
+     * Update the tenant-wide resourcePolicyConfiguration singleton. Retrieve the current configuration and supply its @odata.etag value in the If-Match header to protect against concurrent changes. A stale ETag causes 412 Precondition Failed; retrieve the latest configuration before retrying the update. When configuring the singleton for the first time, the initial GET response represents the default configuration and has no ETag.
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -162,7 +166,7 @@ public class ConfigurationRequestBuilder extends BaseRequestBuilder {
         return toPatchRequestInformation(body, null);
     }
     /**
-     * Update the navigation property configuration in admin
+     * Update the tenant-wide resourcePolicyConfiguration singleton. Retrieve the current configuration and supply its @odata.etag value in the If-Match header to protect against concurrent changes. A stale ETag causes 412 Precondition Failed; retrieve the latest configuration before retrying the update. When configuring the singleton for the first time, the initial GET response represents the default configuration and has no ETag.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
@@ -193,7 +197,7 @@ public class ConfigurationRequestBuilder extends BaseRequestBuilder {
     public class DeleteRequestConfiguration extends BaseRequestConfiguration {
     }
     /**
-     * Get configuration from admin
+     * Read the tenant-wide resourcePolicyConfiguration singleton.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

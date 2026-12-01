@@ -196,6 +196,7 @@ public class Application extends DirectoryObject implements Parsable {
         deserializerMap.put("isDisabled", (n) -> { this.setIsDisabled(n.getBooleanValue()); });
         deserializerMap.put("isFallbackPublicClient", (n) -> { this.setIsFallbackPublicClient(n.getBooleanValue()); });
         deserializerMap.put("isHardDeleteProtectionEnabled", (n) -> { this.setIsHardDeleteProtectionEnabled(n.getBooleanValue()); });
+        deserializerMap.put("isSingleInstance", (n) -> { this.setIsSingleInstance(n.getBooleanValue()); });
         deserializerMap.put("keyCredentials", (n) -> { this.setKeyCredentials(n.getCollectionOfObjectValues(KeyCredential::createFromDiscriminatorValue)); });
         deserializerMap.put("logo", (n) -> { this.setLogo(n.getByteArrayValue()); });
         deserializerMap.put("managerApplications", (n) -> { this.setManagerApplications(n.getCollectionOfPrimitiveValues(UUID.class)); });
@@ -306,6 +307,14 @@ public class Application extends DirectoryObject implements Parsable {
     @jakarta.annotation.Nullable
     public Boolean getIsHardDeleteProtectionEnabled() {
         return this.backingStore.get("isHardDeleteProtectionEnabled");
+    }
+    /**
+     * Gets the isSingleInstance property value. Specifies whether an agentIdentityBlueprint supports a single agent identity per tenant without an agent identity blueprint principal. Defaults to false. Immutable after creation, whether set to true or false. Not nullable. Supports $filter (eq) with the ConsistencyLevel: eventual header and $count=true.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getIsSingleInstance() {
+        return this.backingStore.get("isSingleInstance");
     }
     /**
      * Gets the keyCredentials property value. The collection of key credentials associated with the application. Not nullable. Supports $filter (eq, not, ge, le).
@@ -452,7 +461,7 @@ public class Application extends DirectoryObject implements Parsable {
         return this.backingStore.get("signInAudience");
     }
     /**
-     * Gets the signInAudienceRestrictions property value. The signInAudienceRestrictions property
+     * Gets the signInAudienceRestrictions property value. Specifies restrictions on the supported account types where signInAudience is AzureADMultipleOrgs. The value type determines the restrictions that can be applied:unrestrictedAudience: There are no additional restrictions on the supported account types allowed by signInAudience.allowedTenantsAudience: The application can only be used in the specified Entra tenants. Only supported when signInAudience is AzureADMultipleOrgs. Default is a value of type unrestrictedAudience. Requires $select to retrieve.
      * @return a {@link SignInAudienceRestrictionsBase}
      */
     @jakarta.annotation.Nullable
@@ -572,6 +581,7 @@ public class Application extends DirectoryObject implements Parsable {
         writer.writeBooleanValue("isDisabled", this.getIsDisabled());
         writer.writeBooleanValue("isFallbackPublicClient", this.getIsFallbackPublicClient());
         writer.writeBooleanValue("isHardDeleteProtectionEnabled", this.getIsHardDeleteProtectionEnabled());
+        writer.writeBooleanValue("isSingleInstance", this.getIsSingleInstance());
         writer.writeCollectionOfObjectValues("keyCredentials", this.getKeyCredentials());
         writer.writeByteArrayValue("logo", this.getLogo());
         writer.writeCollectionOfPrimitiveValues("managerApplications", this.getManagerApplications());
@@ -785,6 +795,13 @@ public class Application extends DirectoryObject implements Parsable {
         this.backingStore.set("isHardDeleteProtectionEnabled", value);
     }
     /**
+     * Sets the isSingleInstance property value. Specifies whether an agentIdentityBlueprint supports a single agent identity per tenant without an agent identity blueprint principal. Defaults to false. Immutable after creation, whether set to true or false. Not nullable. Supports $filter (eq) with the ConsistencyLevel: eventual header and $count=true.
+     * @param value Value to set for the isSingleInstance property.
+     */
+    public void setIsSingleInstance(@jakarta.annotation.Nullable final Boolean value) {
+        this.backingStore.set("isSingleInstance", value);
+    }
+    /**
      * Sets the keyCredentials property value. The collection of key credentials associated with the application. Not nullable. Supports $filter (eq, not, ge, le).
      * @param value Value to set for the keyCredentials property.
      */
@@ -911,7 +928,7 @@ public class Application extends DirectoryObject implements Parsable {
         this.backingStore.set("signInAudience", value);
     }
     /**
-     * Sets the signInAudienceRestrictions property value. The signInAudienceRestrictions property
+     * Sets the signInAudienceRestrictions property value. Specifies restrictions on the supported account types where signInAudience is AzureADMultipleOrgs. The value type determines the restrictions that can be applied:unrestrictedAudience: There are no additional restrictions on the supported account types allowed by signInAudience.allowedTenantsAudience: The application can only be used in the specified Entra tenants. Only supported when signInAudience is AzureADMultipleOrgs. Default is a value of type unrestrictedAudience. Requires $select to retrieve.
      * @param value Value to set for the signInAudienceRestrictions property.
      */
     public void setSignInAudienceRestrictions(@jakarta.annotation.Nullable final SignInAudienceRestrictionsBase value) {

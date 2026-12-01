@@ -42,6 +42,7 @@ public class DeviceCompliancePolicy extends Entity implements Parsable {
                 case "#microsoft.graph.windows10MobileCompliancePolicy": return new Windows10MobileCompliancePolicy();
                 case "#microsoft.graph.windows81CompliancePolicy": return new Windows81CompliancePolicy();
                 case "#microsoft.graph.windowsPhone81CompliancePolicy": return new WindowsPhone81CompliancePolicy();
+                case "#microsoft.graph.windowsSoftwareCompliancePolicy": return new WindowsSoftwareCompliancePolicy();
             }
         }
         return new DeviceCompliancePolicy();

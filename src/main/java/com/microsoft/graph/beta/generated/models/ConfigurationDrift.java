@@ -54,6 +54,7 @@ public class ConfigurationDrift extends Entity implements Parsable {
         deserializerMap.put("monitorId", (n) -> { this.setMonitorId(n.getStringValue()); });
         deserializerMap.put("resourceInstanceIdentifier", (n) -> { this.setResourceInstanceIdentifier(n.getObjectValue(OpenComplexDictionaryType::createFromDiscriminatorValue)); });
         deserializerMap.put("resourceType", (n) -> { this.setResourceType(n.getStringValue()); });
+        deserializerMap.put("resourceVersion", (n) -> { this.setResourceVersion(n.getIntegerValue()); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(DriftStatus::forValue)); });
         deserializerMap.put("tenantId", (n) -> { this.setTenantId(n.getStringValue()); });
         return deserializerMap;
@@ -89,6 +90,14 @@ public class ConfigurationDrift extends Entity implements Parsable {
     @jakarta.annotation.Nullable
     public String getResourceType() {
         return this.backingStore.get("resourceType");
+    }
+    /**
+     * Gets the resourceVersion property value. The processing framework for the baseline resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource.
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getResourceVersion() {
+        return this.backingStore.get("resourceVersion");
     }
     /**
      * Gets the status property value. The status property
@@ -157,6 +166,13 @@ public class ConfigurationDrift extends Entity implements Parsable {
      */
     public void setResourceType(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("resourceType", value);
+    }
+    /**
+     * Sets the resourceVersion property value. The processing framework for the baseline resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource.
+     * @param value Value to set for the resourceVersion property.
+     */
+    public void setResourceVersion(@jakarta.annotation.Nullable final Integer value) {
+        this.backingStore.set("resourceVersion", value);
     }
     /**
      * Sets the status property value. The status property

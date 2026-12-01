@@ -112,6 +112,7 @@ public class AccessPackageAssignmentRequest extends Entity implements Parsable {
         deserializerMap.put("requestState", (n) -> { this.setRequestState(n.getStringValue()); });
         deserializerMap.put("requestStatus", (n) -> { this.setRequestStatus(n.getStringValue()); });
         deserializerMap.put("requestType", (n) -> { this.setRequestType(n.getStringValue()); });
+        deserializerMap.put("resourceRoleRiskAnalysisResults", (n) -> { this.setResourceRoleRiskAnalysisResults(n.getCollectionOfObjectValues(ResourceRoleRiskAnalysisResult::createFromDiscriminatorValue)); });
         deserializerMap.put("schedule", (n) -> { this.setSchedule(n.getObjectValue(RequestSchedule::createFromDiscriminatorValue)); });
         deserializerMap.put("verifiedCredentialsData", (n) -> { this.setVerifiedCredentialsData(n.getCollectionOfObjectValues(VerifiedCredentialData::createFromDiscriminatorValue)); });
         return deserializerMap;
@@ -181,6 +182,14 @@ public class AccessPackageAssignmentRequest extends Entity implements Parsable {
         return this.backingStore.get("requestType");
     }
     /**
+     * Gets the resourceRoleRiskAnalysisResults property value. Risk analysis results grouped by resource role for this request. Inclusion depends on the caller and read operation. Read-only. Not nullable when included.
+     * @return a {@link java.util.List<ResourceRoleRiskAnalysisResult>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<ResourceRoleRiskAnalysisResult> getResourceRoleRiskAnalysisResults() {
+        return this.backingStore.get("resourceRoleRiskAnalysisResults");
+    }
+    /**
      * Gets the schedule property value. The range of dates that access is to be assigned to the requestor. Read-only.
      * @return a {@link RequestSchedule}
      */
@@ -219,6 +228,7 @@ public class AccessPackageAssignmentRequest extends Entity implements Parsable {
         writer.writeStringValue("requestState", this.getRequestState());
         writer.writeStringValue("requestStatus", this.getRequestStatus());
         writer.writeStringValue("requestType", this.getRequestType());
+        writer.writeCollectionOfObjectValues("resourceRoleRiskAnalysisResults", this.getResourceRoleRiskAnalysisResults());
         writer.writeObjectValue("schedule", this.getSchedule());
         writer.writeCollectionOfObjectValues("verifiedCredentialsData", this.getVerifiedCredentialsData());
     }
@@ -333,6 +343,13 @@ public class AccessPackageAssignmentRequest extends Entity implements Parsable {
      */
     public void setRequestType(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("requestType", value);
+    }
+    /**
+     * Sets the resourceRoleRiskAnalysisResults property value. Risk analysis results grouped by resource role for this request. Inclusion depends on the caller and read operation. Read-only. Not nullable when included.
+     * @param value Value to set for the resourceRoleRiskAnalysisResults property.
+     */
+    public void setResourceRoleRiskAnalysisResults(@jakarta.annotation.Nullable final java.util.List<ResourceRoleRiskAnalysisResult> value) {
+        this.backingStore.set("resourceRoleRiskAnalysisResults", value);
     }
     /**
      * Sets the schedule property value. The range of dates that access is to be assigned to the requestor. Read-only.

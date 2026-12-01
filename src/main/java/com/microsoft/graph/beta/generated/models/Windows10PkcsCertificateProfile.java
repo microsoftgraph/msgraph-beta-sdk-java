@@ -89,10 +89,19 @@ public class Windows10PkcsCertificateProfile extends Windows10CertificateProfile
         deserializerMap.put("certificationAuthorityName", (n) -> { this.setCertificationAuthorityName(n.getStringValue()); });
         deserializerMap.put("customSubjectAlternativeNames", (n) -> { this.setCustomSubjectAlternativeNames(n.getCollectionOfObjectValues(CustomSubjectAlternativeName::createFromDiscriminatorValue)); });
         deserializerMap.put("extendedKeyUsages", (n) -> { this.setExtendedKeyUsages(n.getCollectionOfObjectValues(ExtendedKeyUsage::createFromDiscriminatorValue)); });
+        deserializerMap.put("keyAlgorithm", (n) -> { this.setKeyAlgorithm(n.getEnumValue(CertificateProfileKeyAlgorithm::forValue)); });
         deserializerMap.put("managedDeviceCertificateStates", (n) -> { this.setManagedDeviceCertificateStates(n.getCollectionOfObjectValues(ManagedDeviceCertificateState::createFromDiscriminatorValue)); });
         deserializerMap.put("subjectAlternativeNameFormatString", (n) -> { this.setSubjectAlternativeNameFormatString(n.getStringValue()); });
         deserializerMap.put("subjectNameFormatString", (n) -> { this.setSubjectNameFormatString(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+     * @return a {@link CertificateProfileKeyAlgorithm}
+     */
+    @jakarta.annotation.Nullable
+    public CertificateProfileKeyAlgorithm getKeyAlgorithm() {
+        return this.backingStore.get("keyAlgorithm");
     }
     /**
      * Gets the managedDeviceCertificateStates property value. Certificate state for devices. This collection can contain a maximum of 2147483647 elements.
@@ -131,6 +140,7 @@ public class Windows10PkcsCertificateProfile extends Windows10CertificateProfile
         writer.writeStringValue("certificationAuthorityName", this.getCertificationAuthorityName());
         writer.writeCollectionOfObjectValues("customSubjectAlternativeNames", this.getCustomSubjectAlternativeNames());
         writer.writeCollectionOfObjectValues("extendedKeyUsages", this.getExtendedKeyUsages());
+        writer.writeEnumValue("keyAlgorithm", this.getKeyAlgorithm());
         writer.writeCollectionOfObjectValues("managedDeviceCertificateStates", this.getManagedDeviceCertificateStates());
         writer.writeStringValue("subjectAlternativeNameFormatString", this.getSubjectAlternativeNameFormatString());
         writer.writeStringValue("subjectNameFormatString", this.getSubjectNameFormatString());
@@ -176,6 +186,13 @@ public class Windows10PkcsCertificateProfile extends Windows10CertificateProfile
      */
     public void setExtendedKeyUsages(@jakarta.annotation.Nullable final java.util.List<ExtendedKeyUsage> value) {
         this.backingStore.set("extendedKeyUsages", value);
+    }
+    /**
+     * Sets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+     * @param value Value to set for the keyAlgorithm property.
+     */
+    public void setKeyAlgorithm(@jakarta.annotation.Nullable final CertificateProfileKeyAlgorithm value) {
+        this.backingStore.set("keyAlgorithm", value);
     }
     /**
      * Sets the managedDeviceCertificateStates property value. Certificate state for devices. This collection can contain a maximum of 2147483647 elements.

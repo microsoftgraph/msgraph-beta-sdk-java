@@ -60,7 +60,7 @@ public class PreviousVersionsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/admin/resourcePolicy/deletedItems/definitions/{resourcePolicyDefinition%2DuniqueName}/previousVersions{?%24count,%24expand,%24filter,%24orderby,%24search,%24select,%24skip,%24top}", rawUrl);
     }
     /**
-     * Get previousVersions from admin
+     * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @return a {@link ResourcePolicyDefinitionVersionCollectionResponse}
      * @throws ODataError When receiving a 4XX or 5XX status code
      */
@@ -69,7 +69,7 @@ public class PreviousVersionsRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Get previousVersions from admin
+     * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link ResourcePolicyDefinitionVersionCollectionResponse}
      * @throws ODataError When receiving a 4XX or 5XX status code
@@ -107,7 +107,7 @@ public class PreviousVersionsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, ResourcePolicyDefinitionVersion::createFromDiscriminatorValue);
     }
     /**
-     * Get previousVersions from admin
+     * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -115,7 +115,7 @@ public class PreviousVersionsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Get previousVersions from admin
+     * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -161,7 +161,7 @@ public class PreviousVersionsRequestBuilder extends BaseRequestBuilder {
         return new PreviousVersionsRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Get previousVersions from admin
+     * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

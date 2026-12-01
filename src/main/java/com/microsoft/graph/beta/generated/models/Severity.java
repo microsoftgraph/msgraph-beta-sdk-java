@@ -9,7 +9,8 @@ public enum Severity implements ValuedEnum {
     Low("low"),
     Medium("medium"),
     High("high"),
-    UnknownFutureValue("unknownFutureValue");
+    UnknownFutureValue("unknownFutureValue"),
+    Informational("informational");
     public final String value;
     Severity(final String value) {
         this.value = value;
@@ -25,6 +26,7 @@ public enum Severity implements ValuedEnum {
             case "medium": return Medium;
             case "high": return High;
             case "unknownFutureValue": return UnknownFutureValue;
+            case "informational": return Informational;
             default: return null;
         }
     }

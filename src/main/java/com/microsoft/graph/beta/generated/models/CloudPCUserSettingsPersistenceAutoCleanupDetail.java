@@ -49,7 +49,7 @@ public class CloudPCUserSettingsPersistenceAutoCleanupDetail implements Addition
         return value;
     }
     /**
-     * Gets the autoCleanupMode property value. The autoCleanupMode property
+     * Gets the autoCleanupMode property value. Specifies the cleanup mode for detached cloud profiles. This property is a flags enum that supports bitwise combination. Possible values are: none (no automatic cleanup), scheduled (cleanup inactive profiles on a regular schedule), onQuotaExceeded (cleanup only when storage quota is exceeded), unknownFutureValue. The default value is none.
      * @return a {@link EnumSet<CloudPcAutoCleanupMode>}
      */
     @jakarta.annotation.Nullable
@@ -77,7 +77,7 @@ public class CloudPCUserSettingsPersistenceAutoCleanupDetail implements Addition
         return deserializerMap;
     }
     /**
-     * Gets the inactiveProfileRetentionDays property value. The inactiveProfileRetentionDays property
+     * Gets the inactiveProfileRetentionDays property value. Specifies the number of inactivity days before a detached cloud profile becomes eligible for cleanup. Only applies when autoCleanupMode includes scheduled or onQuotaExceeded. Valid values range from 5 to 365 days. Default value is null. For example, when set to 45, detached profiles inactive for more than 45 days are eligible for cleanup based on the configured mode.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -111,7 +111,7 @@ public class CloudPCUserSettingsPersistenceAutoCleanupDetail implements Addition
         this.backingStore.set("additionalData", value);
     }
     /**
-     * Sets the autoCleanupMode property value. The autoCleanupMode property
+     * Sets the autoCleanupMode property value. Specifies the cleanup mode for detached cloud profiles. This property is a flags enum that supports bitwise combination. Possible values are: none (no automatic cleanup), scheduled (cleanup inactive profiles on a regular schedule), onQuotaExceeded (cleanup only when storage quota is exceeded), unknownFutureValue. The default value is none.
      * @param value Value to set for the autoCleanupMode property.
      */
     public void setAutoCleanupMode(@jakarta.annotation.Nullable final EnumSet<CloudPcAutoCleanupMode> value) {
@@ -126,7 +126,7 @@ public class CloudPCUserSettingsPersistenceAutoCleanupDetail implements Addition
         this.backingStore = value;
     }
     /**
-     * Sets the inactiveProfileRetentionDays property value. The inactiveProfileRetentionDays property
+     * Sets the inactiveProfileRetentionDays property value. Specifies the number of inactivity days before a detached cloud profile becomes eligible for cleanup. Only applies when autoCleanupMode includes scheduled or onQuotaExceeded. Valid values range from 5 to 365 days. Default value is null. For example, when set to 45, detached profiles inactive for more than 45 days are eligible for cleanup based on the configured mode.
      * @param value Value to set for the inactiveProfileRetentionDays property.
      */
     public void setInactiveProfileRetentionDays(@jakarta.annotation.Nullable final Integer value) {
