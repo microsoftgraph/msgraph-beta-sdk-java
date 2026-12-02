@@ -69,11 +69,12 @@ public class BaselineResource implements AdditionalDataHolder, BackedModel, Pars
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
         deserializerMap.put("displayName", (n) -> { this.setDisplayName(n.getStringValue()); });
         deserializerMap.put("@odata.type", (n) -> { this.setOdataType(n.getStringValue()); });
         deserializerMap.put("properties", (n) -> { this.setProperties(n.getObjectValue(OpenComplexDictionaryType::createFromDiscriminatorValue)); });
         deserializerMap.put("resourceType", (n) -> { this.setResourceType(n.getStringValue()); });
+        deserializerMap.put("resourceVersion", (n) -> { this.setResourceVersion(n.getIntegerValue()); });
         return deserializerMap;
     }
     /**
@@ -101,6 +102,14 @@ public class BaselineResource implements AdditionalDataHolder, BackedModel, Pars
         return this.backingStore.get("resourceType");
     }
     /**
+     * Gets the resourceVersion property value. The processing framework for this resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource. Set this property to 1 for resources that require the V2 framework.
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getResourceVersion() {
+        return this.backingStore.get("resourceVersion");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -110,6 +119,7 @@ public class BaselineResource implements AdditionalDataHolder, BackedModel, Pars
         writer.writeStringValue("@odata.type", this.getOdataType());
         writer.writeObjectValue("properties", this.getProperties());
         writer.writeStringValue("resourceType", this.getResourceType());
+        writer.writeIntegerValue("resourceVersion", this.getResourceVersion());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -154,5 +164,12 @@ public class BaselineResource implements AdditionalDataHolder, BackedModel, Pars
      */
     public void setResourceType(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("resourceType", value);
+    }
+    /**
+     * Sets the resourceVersion property value. The processing framework for this resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource. Set this property to 1 for resources that require the V2 framework.
+     * @param value Value to set for the resourceVersion property.
+     */
+    public void setResourceVersion(@jakarta.annotation.Nullable final Integer value) {
+        this.backingStore.set("resourceVersion", value);
     }
 }

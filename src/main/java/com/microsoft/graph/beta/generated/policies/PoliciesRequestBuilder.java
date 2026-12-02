@@ -6,6 +6,7 @@ import com.microsoft.graph.beta.policies.accessreviewpolicy.AccessReviewPolicyRe
 import com.microsoft.graph.beta.policies.activitybasedtimeoutpolicies.ActivityBasedTimeoutPoliciesRequestBuilder;
 import com.microsoft.graph.beta.policies.adminconsentrequestpolicy.AdminConsentRequestPolicyRequestBuilder;
 import com.microsoft.graph.beta.policies.appmanagementpolicies.AppManagementPoliciesRequestBuilder;
+import com.microsoft.graph.beta.policies.authenticationfeaturetogglepolicy.AuthenticationFeatureTogglePolicyRequestBuilder;
 import com.microsoft.graph.beta.policies.authenticationflowspolicy.AuthenticationFlowsPolicyRequestBuilder;
 import com.microsoft.graph.beta.policies.authenticationmethodspolicy.AuthenticationMethodsPolicyRequestBuilder;
 import com.microsoft.graph.beta.policies.authenticationstrengthpolicies.AuthenticationStrengthPoliciesRequestBuilder;
@@ -84,6 +85,14 @@ public class PoliciesRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public AppManagementPoliciesRequestBuilder appManagementPolicies() {
         return new AppManagementPoliciesRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the authenticationFeatureTogglePolicy property of the microsoft.graph.policyRoot entity.
+     * @return a {@link AuthenticationFeatureTogglePolicyRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public AuthenticationFeatureTogglePolicyRequestBuilder authenticationFeatureTogglePolicy() {
+        return new AuthenticationFeatureTogglePolicyRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to manage the authenticationFlowsPolicy property of the microsoft.graph.policyRoot entity.

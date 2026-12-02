@@ -64,7 +64,7 @@ public class ResourcePolicyAssignmentUniqueNameItemRequestBuilder extends BaseRe
         this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Void.class);
     }
     /**
-     * Get assignments from admin
+     * The policy assignments in the tenant.
      * @return a {@link ResourcePolicyAssignment}
      * @throws ODataError When receiving a 4XX or 5XX status code
      */
@@ -73,7 +73,7 @@ public class ResourcePolicyAssignmentUniqueNameItemRequestBuilder extends BaseRe
         return get(null);
     }
     /**
-     * Get assignments from admin
+     * The policy assignments in the tenant.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link ResourcePolicyAssignment}
      * @throws ODataError When receiving a 4XX or 5XX status code
@@ -131,7 +131,7 @@ public class ResourcePolicyAssignmentUniqueNameItemRequestBuilder extends BaseRe
         return requestInfo;
     }
     /**
-     * Get assignments from admin
+     * The policy assignments in the tenant.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -139,7 +139,7 @@ public class ResourcePolicyAssignmentUniqueNameItemRequestBuilder extends BaseRe
         return toGetRequestInformation(null);
     }
     /**
-     * Get assignments from admin
+     * The policy assignments in the tenant.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -191,7 +191,7 @@ public class ResourcePolicyAssignmentUniqueNameItemRequestBuilder extends BaseRe
     public class DeleteRequestConfiguration extends BaseRequestConfiguration {
     }
     /**
-     * Get assignments from admin
+     * The policy assignments in the tenant.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

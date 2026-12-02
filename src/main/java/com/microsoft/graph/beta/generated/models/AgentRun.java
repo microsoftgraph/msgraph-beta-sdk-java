@@ -82,7 +82,6 @@ public class AgentRun extends Entity implements Parsable {
         deserializerMap.put("failureInfo", (n) -> { this.setFailureInfo(n.getObjectValue(AgentRunFailureInfo::createFromDiscriminatorValue)); });
         deserializerMap.put("initiatedBy", (n) -> { this.setInitiatedBy(n.getObjectValue(InvestigationIdentitySet::createFromDiscriminatorValue)); });
         deserializerMap.put("lastModifiedDateTime", (n) -> { this.setLastModifiedDateTime(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("messages", (n) -> { this.setMessages(n.getCollectionOfObjectValues(InvestigationMessage::createFromDiscriminatorValue)); });
         deserializerMap.put("startedDateTime", (n) -> { this.setStartedDateTime(n.getOffsetDateTimeValue()); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(LongRunningOperationStatus::forValue)); });
         deserializerMap.put("statusDetail", (n) -> { this.setStatusDetail(n.getStringValue()); });
@@ -103,14 +102,6 @@ public class AgentRun extends Entity implements Parsable {
     @jakarta.annotation.Nullable
     public OffsetDateTime getLastModifiedDateTime() {
         return this.backingStore.get("lastModifiedDateTime");
-    }
-    /**
-     * Gets the messages property value. Read-only investigation messages contained by this run; id maps backend messageId. Supports collection and keyed reads. Message creation is not supported. Collection overflow requires an @odata.nextLink preserving tenant, caller, parent and query context; this schema requirement does not attest runtime implementation.
-     * @return a {@link java.util.List<InvestigationMessage>}
-     */
-    @jakarta.annotation.Nullable
-    public java.util.List<InvestigationMessage> getMessages() {
-        return this.backingStore.get("messages");
     }
     /**
      * Gets the startedDateTime property value. The UTC start timestamp, in ISO 8601 format. Currently reflects creation time, not a distinct execution-start measurement. Read-only.
@@ -144,7 +135,6 @@ public class AgentRun extends Entity implements Parsable {
         Objects.requireNonNull(writer);
         super.serialize(writer);
         writer.writeObjectValue("agent", this.getAgent());
-        writer.writeCollectionOfObjectValues("messages", this.getMessages());
         writer.writeEnumValue("status", this.getStatus());
     }
     /**
@@ -195,13 +185,6 @@ public class AgentRun extends Entity implements Parsable {
      */
     public void setLastModifiedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("lastModifiedDateTime", value);
-    }
-    /**
-     * Sets the messages property value. Read-only investigation messages contained by this run; id maps backend messageId. Supports collection and keyed reads. Message creation is not supported. Collection overflow requires an @odata.nextLink preserving tenant, caller, parent and query context; this schema requirement does not attest runtime implementation.
-     * @param value Value to set for the messages property.
-     */
-    public void setMessages(@jakarta.annotation.Nullable final java.util.List<InvestigationMessage> value) {
-        this.backingStore.set("messages", value);
     }
     /**
      * Sets the startedDateTime property value. The UTC start timestamp, in ISO 8601 format. Currently reflects creation time, not a distinct execution-start measurement. Read-only.

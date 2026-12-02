@@ -72,7 +72,7 @@ public class ResourcePolicyDefinitionVersion implements AdditionalDataHolder, Ba
         return deserializerMap;
     }
     /**
-     * Gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Gets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -88,7 +88,7 @@ public class ResourcePolicyDefinitionVersion implements AdditionalDataHolder, Ba
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the paramsSchema property value. The paramsSchema property
+     * Gets the paramsSchema property value. The JSON parameter schema extracted from this version&apos;s Rego metadata, or null if none was declared. Supports $select. Read-only.
      * @return a {@link UntypedNode}
      */
     @jakarta.annotation.Nullable
@@ -96,7 +96,7 @@ public class ResourcePolicyDefinitionVersion implements AdditionalDataHolder, Ba
         return this.backingStore.get("paramsSchema");
     }
     /**
-     * Gets the policy property value. The policy property
+     * Gets the policy property value. The Rego policy for this version, represented as a JSON-escaped string in JSON responses. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -104,7 +104,7 @@ public class ResourcePolicyDefinitionVersion implements AdditionalDataHolder, Ba
         return this.backingStore.get("policy");
     }
     /**
-     * Gets the version property value. The version property
+     * Gets the version property value. The three-part semantic version extracted from this version&apos;s Rego package name and its primary key. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -136,7 +136,7 @@ public class ResourcePolicyDefinitionVersion implements AdditionalDataHolder, Ba
         this.backingStore = value;
     }
     /**
-     * Sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Sets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.
      * @param value Value to set for the lastModifiedDateTime property.
      */
     public void setLastModifiedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
@@ -150,21 +150,21 @@ public class ResourcePolicyDefinitionVersion implements AdditionalDataHolder, Ba
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the paramsSchema property value. The paramsSchema property
+     * Sets the paramsSchema property value. The JSON parameter schema extracted from this version&apos;s Rego metadata, or null if none was declared. Supports $select. Read-only.
      * @param value Value to set for the paramsSchema property.
      */
     public void setParamsSchema(@jakarta.annotation.Nullable final UntypedNode value) {
         this.backingStore.set("paramsSchema", value);
     }
     /**
-     * Sets the policy property value. The policy property
+     * Sets the policy property value. The Rego policy for this version, represented as a JSON-escaped string in JSON responses. Read-only.
      * @param value Value to set for the policy property.
      */
     public void setPolicy(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("policy", value);
     }
     /**
-     * Sets the version property value. The version property
+     * Sets the version property value. The three-part semantic version extracted from this version&apos;s Rego package name and its primary key. Read-only.
      * @param value Value to set for the version property.
      */
     public void setVersion(@jakarta.annotation.Nullable final String value) {

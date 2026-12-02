@@ -90,7 +90,7 @@ public class CloudPCUserSettingsPersistenceProfile implements AdditionalDataHold
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the profileDiskEncryptionType property value. The profileDiskEncryptionType property
+     * Gets the profileDiskEncryptionType property value. The cloud profile disk encryption type of this cloud profile. Possible values: platformManagedKey, customerManagedKey. Default: platformManagedKey. Read-Only.
      * @return a {@link CloudPcDiskEncryptionType}
      */
     @jakarta.annotation.Nullable
@@ -122,7 +122,7 @@ public class CloudPCUserSettingsPersistenceProfile implements AdditionalDataHold
         return this.backingStore.get("status");
     }
     /**
-     * Gets the usageDetail property value. The usageDetail property
+     * Gets the usageDetail property value. The usage detail of the cloud profile for a specific user, including the current used size and the last sync time. Read-Only.
      * @return a {@link CloudPCUserSettingsPersistenceProfileUsageDetail}
      */
     @jakarta.annotation.Nullable
@@ -183,7 +183,7 @@ public class CloudPCUserSettingsPersistenceProfile implements AdditionalDataHold
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the profileDiskEncryptionType property value. The profileDiskEncryptionType property
+     * Sets the profileDiskEncryptionType property value. The cloud profile disk encryption type of this cloud profile. Possible values: platformManagedKey, customerManagedKey. Default: platformManagedKey. Read-Only.
      * @param value Value to set for the profileDiskEncryptionType property.
      */
     public void setProfileDiskEncryptionType(@jakarta.annotation.Nullable final CloudPcDiskEncryptionType value) {
@@ -211,7 +211,7 @@ public class CloudPCUserSettingsPersistenceProfile implements AdditionalDataHold
         this.backingStore.set("status", value);
     }
     /**
-     * Sets the usageDetail property value. The usageDetail property
+     * Sets the usageDetail property value. The usage detail of the cloud profile for a specific user, including the current used size and the last sync time. Read-Only.
      * @param value Value to set for the usageDetail property.
      */
     public void setUsageDetail(@jakarta.annotation.Nullable final CloudPCUserSettingsPersistenceProfileUsageDetail value) {

@@ -26,7 +26,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return new ResourcePolicyEvaluationEvent();
     }
     /**
-     * Gets the apiVersion property value. The apiVersion property
+     * Gets the apiVersion property value. The Microsoft Graph API version of the request: v1.0 or beta. Supports $filter (eq).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -34,7 +34,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("apiVersion");
     }
     /**
-     * Gets the appDisplayName property value. The appDisplayName property
+     * Gets the appDisplayName property value. The display name of the calling application, resolved when the event is read rather than stored in the raw event.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -42,7 +42,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("appDisplayName");
     }
     /**
-     * Gets the appId property value. The appId property
+     * Gets the appId property value. The application (client) ID of the caller. Supports $filter (eq).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -50,7 +50,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("appId");
     }
     /**
-     * Gets the applicablePoliciesCount property value. The applicablePoliciesCount property
+     * Gets the applicablePoliciesCount property value. The number of policies that applied to the request.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -58,7 +58,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("applicablePoliciesCount");
     }
     /**
-     * Gets the auditPoliciesCount property value. The auditPoliciesCount property
+     * Gets the auditPoliciesCount property value. The number of policies that triggered an audit.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -66,7 +66,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("auditPoliciesCount");
     }
     /**
-     * Gets the clientRequestId property value. The clientRequestId property
+     * Gets the clientRequestId property value. The optional client-provided correlation ID from the client-request-id header, expressed as a GUID. Supports $filter (eq).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -74,7 +74,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("clientRequestId");
     }
     /**
-     * Gets the denyPoliciesCount property value. The denyPoliciesCount property
+     * Gets the denyPoliciesCount property value. The number of policies that triggered a deny decision.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -82,7 +82,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("denyPoliciesCount");
     }
     /**
-     * Gets the durationMs property value. The durationMs property
+     * Gets the durationMs property value. The total request duration, in milliseconds.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -90,7 +90,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("durationMs");
     }
     /**
-     * Gets the errorPoliciesCount property value. The errorPoliciesCount property
+     * Gets the errorPoliciesCount property value. The number of policies with evaluation, applicability, or loading errors.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -98,7 +98,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("errorPoliciesCount");
     }
     /**
-     * Gets the evaluatedDateTime property value. The evaluatedDateTime property
+     * Gets the evaluatedDateTime property value. The date and time of policy evaluation, in UTC. Supports $filter (eq, ge, le) and $orderby. The default sort order is descending.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -106,7 +106,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("evaluatedDateTime");
     }
     /**
-     * Gets the evaluatedPoliciesCount property value. The evaluatedPoliciesCount property
+     * Gets the evaluatedPoliciesCount property value. The number of policies evaluated.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -148,7 +148,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the location property value. The location property
+     * Gets the location property value. The Azure region or datacenter of the Microsoft Graph instance that served the request.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -156,7 +156,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("location");
     }
     /**
-     * Gets the operationId property value. The operationId property
+     * Gets the operationId property value. The parent operation ID for request correlation, expressed as a GUID. Shared across all child operations of a $batch request. Supports $filter (eq).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -172,7 +172,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("policyDecision");
     }
     /**
-     * Gets the policyDetails property value. The policyDetails property
+     * Gets the policyDetails property value. The per-policy evaluation results. Not returned by default; request with $select=policyDetails or include policyDetails with other selected properties.
      * @return a {@link java.util.List<PolicyEvaluationDetail>}
      */
     @jakarta.annotation.Nullable
@@ -180,7 +180,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("policyDetails");
     }
     /**
-     * Gets the requestId property value. The requestId property
+     * Gets the requestId property value. The server-generated Microsoft Graph request ID, expressed as a GUID, for correlation with directory audit logs and support logs. Supports $filter (eq).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -188,7 +188,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("requestId");
     }
     /**
-     * Gets the requestMethod property value. The requestMethod property
+     * Gets the requestMethod property value. The HTTP method of the request, such as GET, POST, PATCH, or DELETE. Supports $filter (eq).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -196,7 +196,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("requestMethod");
     }
     /**
-     * Gets the requestUri property value. The requestUri property
+     * Gets the requestUri property value. The Microsoft Graph request URI with personal data redacted. User identifiers, email addresses, and query parameter values are replaced with {redacted}.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -204,7 +204,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("requestUri");
     }
     /**
-     * Gets the servicePrincipalId property value. The servicePrincipalId property
+     * Gets the servicePrincipalId property value. The service principal object ID for an app-only request. Supports $filter (eq).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -212,7 +212,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("servicePrincipalId");
     }
     /**
-     * Gets the targetResourceId property value. The targetResourceId property
+     * Gets the targetResourceId property value. The target resource identifier from the request URI key segment, expressed as a GUID or key=value for an alternate key. Not set when targetResourceName identifies an OData action. Supports $filter (eq).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -220,7 +220,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("targetResourceId");
     }
     /**
-     * Gets the targetResourceName property value. The targetResourceName property
+     * Gets the targetResourceName property value. The resource type short name for a CRUD operation, such as user or application, or the binding type and action name for a bound action, such as application/addKey. Supports $filter (eq).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -228,7 +228,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("targetResourceName");
     }
     /**
-     * Gets the tenantId property value. The tenantId property
+     * Gets the tenantId property value. The Microsoft Entra tenant ID of the organization that owns the resource, expressed as a GUID.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -236,7 +236,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("tenantId");
     }
     /**
-     * Gets the totalFetchDurationMs property value. The totalFetchDurationMs property
+     * Gets the totalFetchDurationMs property value. The time spent on side-channel Microsoft Graph reads during evaluation, in milliseconds. This metric isn&apos;t currently populated.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -244,7 +244,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("totalFetchDurationMs");
     }
     /**
-     * Gets the totalPolicyEvaluationDurationMs property value. The totalPolicyEvaluationDurationMs property
+     * Gets the totalPolicyEvaluationDurationMs property value. The end-to-end policy evaluation time, including side-channel reads, in milliseconds.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -252,7 +252,7 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         return this.backingStore.get("totalPolicyEvaluationDurationMs");
     }
     /**
-     * Gets the userId property value. The userId property
+     * Gets the userId property value. The user object ID for a delegated request. Supports $filter (eq).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -293,91 +293,91 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         writer.writeStringValue("userId", this.getUserId());
     }
     /**
-     * Sets the apiVersion property value. The apiVersion property
+     * Sets the apiVersion property value. The Microsoft Graph API version of the request: v1.0 or beta. Supports $filter (eq).
      * @param value Value to set for the apiVersion property.
      */
     public void setApiVersion(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("apiVersion", value);
     }
     /**
-     * Sets the appDisplayName property value. The appDisplayName property
+     * Sets the appDisplayName property value. The display name of the calling application, resolved when the event is read rather than stored in the raw event.
      * @param value Value to set for the appDisplayName property.
      */
     public void setAppDisplayName(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("appDisplayName", value);
     }
     /**
-     * Sets the appId property value. The appId property
+     * Sets the appId property value. The application (client) ID of the caller. Supports $filter (eq).
      * @param value Value to set for the appId property.
      */
     public void setAppId(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("appId", value);
     }
     /**
-     * Sets the applicablePoliciesCount property value. The applicablePoliciesCount property
+     * Sets the applicablePoliciesCount property value. The number of policies that applied to the request.
      * @param value Value to set for the applicablePoliciesCount property.
      */
     public void setApplicablePoliciesCount(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("applicablePoliciesCount", value);
     }
     /**
-     * Sets the auditPoliciesCount property value. The auditPoliciesCount property
+     * Sets the auditPoliciesCount property value. The number of policies that triggered an audit.
      * @param value Value to set for the auditPoliciesCount property.
      */
     public void setAuditPoliciesCount(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("auditPoliciesCount", value);
     }
     /**
-     * Sets the clientRequestId property value. The clientRequestId property
+     * Sets the clientRequestId property value. The optional client-provided correlation ID from the client-request-id header, expressed as a GUID. Supports $filter (eq).
      * @param value Value to set for the clientRequestId property.
      */
     public void setClientRequestId(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("clientRequestId", value);
     }
     /**
-     * Sets the denyPoliciesCount property value. The denyPoliciesCount property
+     * Sets the denyPoliciesCount property value. The number of policies that triggered a deny decision.
      * @param value Value to set for the denyPoliciesCount property.
      */
     public void setDenyPoliciesCount(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("denyPoliciesCount", value);
     }
     /**
-     * Sets the durationMs property value. The durationMs property
+     * Sets the durationMs property value. The total request duration, in milliseconds.
      * @param value Value to set for the durationMs property.
      */
     public void setDurationMs(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("durationMs", value);
     }
     /**
-     * Sets the errorPoliciesCount property value. The errorPoliciesCount property
+     * Sets the errorPoliciesCount property value. The number of policies with evaluation, applicability, or loading errors.
      * @param value Value to set for the errorPoliciesCount property.
      */
     public void setErrorPoliciesCount(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("errorPoliciesCount", value);
     }
     /**
-     * Sets the evaluatedDateTime property value. The evaluatedDateTime property
+     * Sets the evaluatedDateTime property value. The date and time of policy evaluation, in UTC. Supports $filter (eq, ge, le) and $orderby. The default sort order is descending.
      * @param value Value to set for the evaluatedDateTime property.
      */
     public void setEvaluatedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("evaluatedDateTime", value);
     }
     /**
-     * Sets the evaluatedPoliciesCount property value. The evaluatedPoliciesCount property
+     * Sets the evaluatedPoliciesCount property value. The number of policies evaluated.
      * @param value Value to set for the evaluatedPoliciesCount property.
      */
     public void setEvaluatedPoliciesCount(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("evaluatedPoliciesCount", value);
     }
     /**
-     * Sets the location property value. The location property
+     * Sets the location property value. The Azure region or datacenter of the Microsoft Graph instance that served the request.
      * @param value Value to set for the location property.
      */
     public void setLocation(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("location", value);
     }
     /**
-     * Sets the operationId property value. The operationId property
+     * Sets the operationId property value. The parent operation ID for request correlation, expressed as a GUID. Shared across all child operations of a $batch request. Supports $filter (eq).
      * @param value Value to set for the operationId property.
      */
     public void setOperationId(@jakarta.annotation.Nullable final String value) {
@@ -391,77 +391,77 @@ public class ResourcePolicyEvaluationEvent extends Entity implements Parsable {
         this.backingStore.set("policyDecision", value);
     }
     /**
-     * Sets the policyDetails property value. The policyDetails property
+     * Sets the policyDetails property value. The per-policy evaluation results. Not returned by default; request with $select=policyDetails or include policyDetails with other selected properties.
      * @param value Value to set for the policyDetails property.
      */
     public void setPolicyDetails(@jakarta.annotation.Nullable final java.util.List<PolicyEvaluationDetail> value) {
         this.backingStore.set("policyDetails", value);
     }
     /**
-     * Sets the requestId property value. The requestId property
+     * Sets the requestId property value. The server-generated Microsoft Graph request ID, expressed as a GUID, for correlation with directory audit logs and support logs. Supports $filter (eq).
      * @param value Value to set for the requestId property.
      */
     public void setRequestId(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("requestId", value);
     }
     /**
-     * Sets the requestMethod property value. The requestMethod property
+     * Sets the requestMethod property value. The HTTP method of the request, such as GET, POST, PATCH, or DELETE. Supports $filter (eq).
      * @param value Value to set for the requestMethod property.
      */
     public void setRequestMethod(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("requestMethod", value);
     }
     /**
-     * Sets the requestUri property value. The requestUri property
+     * Sets the requestUri property value. The Microsoft Graph request URI with personal data redacted. User identifiers, email addresses, and query parameter values are replaced with {redacted}.
      * @param value Value to set for the requestUri property.
      */
     public void setRequestUri(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("requestUri", value);
     }
     /**
-     * Sets the servicePrincipalId property value. The servicePrincipalId property
+     * Sets the servicePrincipalId property value. The service principal object ID for an app-only request. Supports $filter (eq).
      * @param value Value to set for the servicePrincipalId property.
      */
     public void setServicePrincipalId(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("servicePrincipalId", value);
     }
     /**
-     * Sets the targetResourceId property value. The targetResourceId property
+     * Sets the targetResourceId property value. The target resource identifier from the request URI key segment, expressed as a GUID or key=value for an alternate key. Not set when targetResourceName identifies an OData action. Supports $filter (eq).
      * @param value Value to set for the targetResourceId property.
      */
     public void setTargetResourceId(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("targetResourceId", value);
     }
     /**
-     * Sets the targetResourceName property value. The targetResourceName property
+     * Sets the targetResourceName property value. The resource type short name for a CRUD operation, such as user or application, or the binding type and action name for a bound action, such as application/addKey. Supports $filter (eq).
      * @param value Value to set for the targetResourceName property.
      */
     public void setTargetResourceName(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("targetResourceName", value);
     }
     /**
-     * Sets the tenantId property value. The tenantId property
+     * Sets the tenantId property value. The Microsoft Entra tenant ID of the organization that owns the resource, expressed as a GUID.
      * @param value Value to set for the tenantId property.
      */
     public void setTenantId(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("tenantId", value);
     }
     /**
-     * Sets the totalFetchDurationMs property value. The totalFetchDurationMs property
+     * Sets the totalFetchDurationMs property value. The time spent on side-channel Microsoft Graph reads during evaluation, in milliseconds. This metric isn&apos;t currently populated.
      * @param value Value to set for the totalFetchDurationMs property.
      */
     public void setTotalFetchDurationMs(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("totalFetchDurationMs", value);
     }
     /**
-     * Sets the totalPolicyEvaluationDurationMs property value. The totalPolicyEvaluationDurationMs property
+     * Sets the totalPolicyEvaluationDurationMs property value. The end-to-end policy evaluation time, including side-channel reads, in milliseconds.
      * @param value Value to set for the totalPolicyEvaluationDurationMs property.
      */
     public void setTotalPolicyEvaluationDurationMs(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("totalPolicyEvaluationDurationMs", value);
     }
     /**
-     * Sets the userId property value. The userId property
+     * Sets the userId property value. The user object ID for a delegated request. Supports $filter (eq).
      * @param value Value to set for the userId property.
      */
     public void setUserId(@jakarta.annotation.Nullable final String value) {

@@ -59,6 +59,22 @@ public class AssignmentFilterSupportedProperty implements AdditionalDataHolder, 
         return this.backingStore;
     }
     /**
+     * Gets the dataSourceEntity property value. The data platform entity used to source the property.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getDataSourceEntity() {
+        return this.backingStore.get("dataSourceEntity");
+    }
+    /**
+     * Gets the dataSourceProperty property value. The data platform property or expression used to source the property.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getDataSourceProperty() {
+        return this.backingStore.get("dataSourceProperty");
+    }
+    /**
      * Gets the dataType property value. The data type of the property.
      * @return a {@link String}
      */
@@ -80,7 +96,9 @@ public class AssignmentFilterSupportedProperty implements AdditionalDataHolder, 
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
+        deserializerMap.put("dataSourceEntity", (n) -> { this.setDataSourceEntity(n.getStringValue()); });
+        deserializerMap.put("dataSourceProperty", (n) -> { this.setDataSourceProperty(n.getStringValue()); });
         deserializerMap.put("dataType", (n) -> { this.setDataType(n.getStringValue()); });
         deserializerMap.put("evaluationSource", (n) -> { this.setEvaluationSource(n.getEnumValue(AssignmentFilterPropertyEvaluationSource::forValue)); });
         deserializerMap.put("isCollection", (n) -> { this.setIsCollection(n.getBooleanValue()); });
@@ -169,6 +187,20 @@ public class AssignmentFilterSupportedProperty implements AdditionalDataHolder, 
     public void setBackingStore(@jakarta.annotation.Nonnull final BackingStore value) {
         Objects.requireNonNull(value);
         this.backingStore = value;
+    }
+    /**
+     * Sets the dataSourceEntity property value. The data platform entity used to source the property.
+     * @param value Value to set for the dataSourceEntity property.
+     */
+    public void setDataSourceEntity(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("dataSourceEntity", value);
+    }
+    /**
+     * Sets the dataSourceProperty property value. The data platform property or expression used to source the property.
+     * @param value Value to set for the dataSourceProperty property.
+     */
+    public void setDataSourceProperty(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("dataSourceProperty", value);
     }
     /**
      * Sets the dataType property value. The data type of the property.

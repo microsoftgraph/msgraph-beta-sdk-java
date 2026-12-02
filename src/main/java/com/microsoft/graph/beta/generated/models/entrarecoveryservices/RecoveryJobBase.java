@@ -44,6 +44,7 @@ public class RecoveryJobBase extends Entity implements Parsable {
         deserializerMap.put("filteringCriteria", (n) -> { this.setFilteringCriteria(n.getObjectValue(RecoveryJobFilteringCriteriaBase::createFromDiscriminatorValue)); });
         deserializerMap.put("jobCompletionDateTime", (n) -> { this.setJobCompletionDateTime(n.getOffsetDateTimeValue()); });
         deserializerMap.put("jobStartDateTime", (n) -> { this.setJobStartDateTime(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("servicePlan", (n) -> { this.setServicePlan(n.getEnumValue(SnapshotTier::forValue)); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(RecoveryStatus::forValue)); });
         deserializerMap.put("targetStateDateTime", (n) -> { this.setTargetStateDateTime(n.getOffsetDateTimeValue()); });
         deserializerMap.put("totalChangedLinksCalculated", (n) -> { this.setTotalChangedLinksCalculated(n.getIntegerValue()); });
@@ -73,6 +74,14 @@ public class RecoveryJobBase extends Entity implements Parsable {
     @jakarta.annotation.Nullable
     public OffsetDateTime getJobStartDateTime() {
         return this.backingStore.get("jobStartDateTime");
+    }
+    /**
+     * Gets the servicePlan property value. The servicePlan property
+     * @return a {@link SnapshotTier}
+     */
+    @jakarta.annotation.Nullable
+    public SnapshotTier getServicePlan() {
+        return this.backingStore.get("servicePlan");
     }
     /**
      * Gets the status property value. The status property
@@ -116,6 +125,7 @@ public class RecoveryJobBase extends Entity implements Parsable {
         writer.writeObjectValue("filteringCriteria", this.getFilteringCriteria());
         writer.writeOffsetDateTimeValue("jobCompletionDateTime", this.getJobCompletionDateTime());
         writer.writeOffsetDateTimeValue("jobStartDateTime", this.getJobStartDateTime());
+        writer.writeEnumValue("servicePlan", this.getServicePlan());
         writer.writeEnumValue("status", this.getStatus());
         writer.writeOffsetDateTimeValue("targetStateDateTime", this.getTargetStateDateTime());
         writer.writeIntegerValue("totalChangedLinksCalculated", this.getTotalChangedLinksCalculated());
@@ -141,6 +151,13 @@ public class RecoveryJobBase extends Entity implements Parsable {
      */
     public void setJobStartDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("jobStartDateTime", value);
+    }
+    /**
+     * Sets the servicePlan property value. The servicePlan property
+     * @param value Value to set for the servicePlan property.
+     */
+    public void setServicePlan(@jakarta.annotation.Nullable final SnapshotTier value) {
+        this.backingStore.set("servicePlan", value);
     }
     /**
      * Sets the status property value. The status property

@@ -37,19 +37,21 @@ public class ResourcePolicyEvaluationEventItemRequestBuilder extends BaseRequest
         super(requestAdapter, "{+baseurl}/auditLogs/resourcePolicy/{resourcePolicyEvaluationEvent%2Did}{?%24expand,%24select}", rawUrl);
     }
     /**
-     * Get resourcePolicy from auditLogs
+     * Get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
      * @return a {@link ResourcePolicyEvaluationEvent}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/resourcepolicyevaluationevent-get?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public ResourcePolicyEvaluationEvent get() {
         return get(null);
     }
     /**
-     * Get resourcePolicy from auditLogs
+     * Get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link ResourcePolicyEvaluationEvent}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/resourcepolicyevaluationevent-get?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public ResourcePolicyEvaluationEvent get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
@@ -59,7 +61,7 @@ public class ResourcePolicyEvaluationEventItemRequestBuilder extends BaseRequest
         return this.requestAdapter.send(requestInfo, errorMapping, ResourcePolicyEvaluationEvent::createFromDiscriminatorValue);
     }
     /**
-     * Get resourcePolicy from auditLogs
+     * Get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -67,7 +69,7 @@ public class ResourcePolicyEvaluationEventItemRequestBuilder extends BaseRequest
         return toGetRequestInformation(null);
     }
     /**
-     * Get resourcePolicy from auditLogs
+     * Get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -89,7 +91,7 @@ public class ResourcePolicyEvaluationEventItemRequestBuilder extends BaseRequest
         return new ResourcePolicyEvaluationEventItemRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Get resourcePolicy from auditLogs
+     * Get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

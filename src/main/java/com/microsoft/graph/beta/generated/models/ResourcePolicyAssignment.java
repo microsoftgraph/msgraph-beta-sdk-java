@@ -50,7 +50,7 @@ public class ResourcePolicyAssignment implements AdditionalDataHolder, BackedMod
         return value;
     }
     /**
-     * Gets the assignedPolicy property value. The assignedPolicy property
+     * Gets the assignedPolicy property value. The reference to the policy definition and version to assign. Supply a policyDefinitionReference and its @odata.type discriminator.
      * @return a {@link AssignedPolicyReference}
      */
     @jakarta.annotation.Nullable
@@ -66,7 +66,7 @@ public class ResourcePolicyAssignment implements AdditionalDataHolder, BackedMod
         return this.backingStore;
     }
     /**
-     * Gets the createdDateTime property value. The createdDateTime property
+     * Gets the createdDateTime property value. The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -74,7 +74,7 @@ public class ResourcePolicyAssignment implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("createdDateTime");
     }
     /**
-     * Gets the deletedDateTime property value. The deletedDateTime property
+     * Gets the deletedDateTime property value. The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -109,7 +109,7 @@ public class ResourcePolicyAssignment implements AdditionalDataHolder, BackedMod
         return deserializerMap;
     }
     /**
-     * Gets the isEnabled property value. The isEnabled property
+     * Gets the isEnabled property value. Indicates whether the assignment is evaluated. The default is true. Supports $filter (eq).
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -117,7 +117,7 @@ public class ResourcePolicyAssignment implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("isEnabled");
     }
     /**
-     * Gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Gets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -133,7 +133,7 @@ public class ResourcePolicyAssignment implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the params property value. The params property
+     * Gets the params property value. The JSON parameter values for the assignment. Values are validated against the referenced definition&apos;s paramsSchema; declared defaults are applied.
      * @return a {@link UntypedNode}
      */
     @jakarta.annotation.Nullable
@@ -141,7 +141,7 @@ public class ResourcePolicyAssignment implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("params");
     }
     /**
-     * Gets the scope property value. The scope property
+     * Gets the scope property value. The scope of the assignment. Currently, only tenant-wide scope (/) is supported. The default is /.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -149,7 +149,7 @@ public class ResourcePolicyAssignment implements AdditionalDataHolder, BackedMod
         return this.backingStore.get("scope");
     }
     /**
-     * Gets the uniqueName property value. The uniqueName property
+     * Gets the uniqueName property value. The user-supplied, immutable unique name and primary key. Required on creation. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) are reserved, regardless of case. This is the assignment&apos;s name, not the referenced definition&apos;s name.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -179,7 +179,7 @@ public class ResourcePolicyAssignment implements AdditionalDataHolder, BackedMod
         this.backingStore.set("additionalData", value);
     }
     /**
-     * Sets the assignedPolicy property value. The assignedPolicy property
+     * Sets the assignedPolicy property value. The reference to the policy definition and version to assign. Supply a policyDefinitionReference and its @odata.type discriminator.
      * @param value Value to set for the assignedPolicy property.
      */
     public void setAssignedPolicy(@jakarta.annotation.Nullable final AssignedPolicyReference value) {
@@ -194,14 +194,14 @@ public class ResourcePolicyAssignment implements AdditionalDataHolder, BackedMod
         this.backingStore = value;
     }
     /**
-     * Sets the createdDateTime property value. The createdDateTime property
+     * Sets the createdDateTime property value. The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @param value Value to set for the createdDateTime property.
      */
     public void setCreatedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("createdDateTime", value);
     }
     /**
-     * Sets the deletedDateTime property value. The deletedDateTime property
+     * Sets the deletedDateTime property value. The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.
      * @param value Value to set for the deletedDateTime property.
      */
     public void setDeletedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
@@ -215,14 +215,14 @@ public class ResourcePolicyAssignment implements AdditionalDataHolder, BackedMod
         this.backingStore.set("enforcementMode", value);
     }
     /**
-     * Sets the isEnabled property value. The isEnabled property
+     * Sets the isEnabled property value. Indicates whether the assignment is evaluated. The default is true. Supports $filter (eq).
      * @param value Value to set for the isEnabled property.
      */
     public void setIsEnabled(@jakarta.annotation.Nullable final Boolean value) {
         this.backingStore.set("isEnabled", value);
     }
     /**
-     * Sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Sets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @param value Value to set for the lastModifiedDateTime property.
      */
     public void setLastModifiedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
@@ -236,21 +236,21 @@ public class ResourcePolicyAssignment implements AdditionalDataHolder, BackedMod
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the params property value. The params property
+     * Sets the params property value. The JSON parameter values for the assignment. Values are validated against the referenced definition&apos;s paramsSchema; declared defaults are applied.
      * @param value Value to set for the params property.
      */
     public void setParams(@jakarta.annotation.Nullable final UntypedNode value) {
         this.backingStore.set("params", value);
     }
     /**
-     * Sets the scope property value. The scope property
+     * Sets the scope property value. The scope of the assignment. Currently, only tenant-wide scope (/) is supported. The default is /.
      * @param value Value to set for the scope property.
      */
     public void setScope(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("scope", value);
     }
     /**
-     * Sets the uniqueName property value. The uniqueName property
+     * Sets the uniqueName property value. The user-supplied, immutable unique name and primary key. Required on creation. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) are reserved, regardless of case. This is the assignment&apos;s name, not the referenced definition&apos;s name.
      * @param value Value to set for the uniqueName property.
      */
     public void setUniqueName(@jakarta.annotation.Nullable final String value) {

@@ -64,7 +64,7 @@ public class ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends BaseRe
         super(requestAdapter, "{+baseurl}/admin/resourcePolicy/builtInDefinitions/{resourcePolicyDefinition%2DuniqueName}{?%24expand,%24select}", rawUrl);
     }
     /**
-     * Get builtInDefinitions from admin
+     * The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can&apos;t be created, updated, or deleted by callers.
      * @return a {@link ResourcePolicyDefinition}
      * @throws ODataError When receiving a 4XX or 5XX status code
      */
@@ -73,7 +73,7 @@ public class ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends BaseRe
         return get(null);
     }
     /**
-     * Get builtInDefinitions from admin
+     * The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can&apos;t be created, updated, or deleted by callers.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link ResourcePolicyDefinition}
      * @throws ODataError When receiving a 4XX or 5XX status code
@@ -86,7 +86,7 @@ public class ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends BaseRe
         return this.requestAdapter.send(requestInfo, errorMapping, ResourcePolicyDefinition::createFromDiscriminatorValue);
     }
     /**
-     * Get builtInDefinitions from admin
+     * The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can&apos;t be created, updated, or deleted by callers.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -94,7 +94,7 @@ public class ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends BaseRe
         return toGetRequestInformation(null);
     }
     /**
-     * Get builtInDefinitions from admin
+     * The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can&apos;t be created, updated, or deleted by callers.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -116,7 +116,7 @@ public class ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends BaseRe
         return new ResourcePolicyDefinitionUniqueNameItemRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Get builtInDefinitions from admin
+     * The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can&apos;t be created, updated, or deleted by callers.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

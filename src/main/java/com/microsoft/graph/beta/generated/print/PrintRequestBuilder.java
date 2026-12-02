@@ -6,6 +6,7 @@ import com.microsoft.graph.beta.print.connectors.ConnectorsRequestBuilder;
 import com.microsoft.graph.beta.print.operations.OperationsRequestBuilder;
 import com.microsoft.graph.beta.print.printers.PrintersRequestBuilder;
 import com.microsoft.graph.beta.print.printershares.PrinterSharesRequestBuilder;
+import com.microsoft.graph.beta.print.pullprintprinters.PullPrintPrintersRequestBuilder;
 import com.microsoft.graph.beta.print.services.ServicesRequestBuilder;
 import com.microsoft.graph.beta.print.shares.SharesRequestBuilder;
 import com.microsoft.graph.beta.print.taskdefinitions.TaskDefinitionsRequestBuilder;
@@ -61,6 +62,14 @@ public class PrintRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public PrinterSharesRequestBuilder printerShares() {
         return new PrinterSharesRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the pullPrintPrinters property of the microsoft.graph.print entity.
+     * @return a {@link PullPrintPrintersRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public PullPrintPrintersRequestBuilder pullPrintPrinters() {
+        return new PullPrintPrintersRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to manage the services property of the microsoft.graph.print entity.

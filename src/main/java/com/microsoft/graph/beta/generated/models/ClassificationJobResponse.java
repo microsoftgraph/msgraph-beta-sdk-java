@@ -22,6 +22,13 @@ public class ClassificationJobResponse extends JobResponseBase implements Parsab
     @jakarta.annotation.Nonnull
     public static ClassificationJobResponse createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
         Objects.requireNonNull(parseNode);
+        final ParseNode mappingValueNode = parseNode.getChildNode("@odata.type");
+        if (mappingValueNode != null) {
+            final String mappingValue = mappingValueNode.getStringValue();
+            switch (mappingValue) {
+                case "#microsoft.graph.classificationGradingJobResponse": return new ClassificationGradingJobResponse();
+            }
+        }
         return new ClassificationJobResponse();
     }
     /**

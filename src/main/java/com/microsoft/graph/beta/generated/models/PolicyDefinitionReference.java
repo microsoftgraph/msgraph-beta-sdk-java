@@ -46,7 +46,7 @@ public class PolicyDefinitionReference extends AssignedPolicyReference implement
         return this.backingStore.get("policyDefinition");
     }
     /**
-     * Gets the policyUniqueName property value. The policyUniqueName property
+     * Gets the policyUniqueName property value. The unique name of the referenced policy definition.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -54,7 +54,7 @@ public class PolicyDefinitionReference extends AssignedPolicyReference implement
         return this.backingStore.get("policyUniqueName");
     }
     /**
-     * Gets the version property value. The version property
+     * Gets the version property value. The semantic version of the policy definition to assign.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -80,14 +80,14 @@ public class PolicyDefinitionReference extends AssignedPolicyReference implement
         this.backingStore.set("policyDefinition", value);
     }
     /**
-     * Sets the policyUniqueName property value. The policyUniqueName property
+     * Sets the policyUniqueName property value. The unique name of the referenced policy definition.
      * @param value Value to set for the policyUniqueName property.
      */
     public void setPolicyUniqueName(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("policyUniqueName", value);
     }
     /**
-     * Sets the version property value. The version property
+     * Sets the version property value. The semantic version of the policy definition to assign.
      * @param value Value to set for the version property.
      */
     public void setVersion(@jakarta.annotation.Nullable final String value) {

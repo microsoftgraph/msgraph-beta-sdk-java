@@ -15,7 +15,9 @@ public enum AndroidDeviceOwnerWiFiSecurityType implements ValuedEnum {
     /** WPA-Personal/WPA2-Personal. */
     WpaPersonal("wpaPersonal"),
     /** WPA-Enterprise/WPA2-Enterprise. Must use AndroidDeviceOwnerEnterpriseWifiConfiguration type to configure enterprise options. */
-    WpaEnterprise("wpaEnterprise");
+    WpaEnterprise("wpaEnterprise"),
+    /** Indicates the Wi-Fi Security Type is set to WPA3-Enterprise 192-bit mode. Must use AndroidDeviceOwnerEnterpriseWifiConfiguration type to configure enterprise options. */
+    Wpa3Enterprise192Bit("wpa3Enterprise192Bit");
     public final String value;
     AndroidDeviceOwnerWiFiSecurityType(final String value) {
         this.value = value;
@@ -30,6 +32,7 @@ public enum AndroidDeviceOwnerWiFiSecurityType implements ValuedEnum {
             case "wep": return Wep;
             case "wpaPersonal": return WpaPersonal;
             case "wpaEnterprise": return WpaEnterprise;
+            case "wpa3Enterprise192Bit": return Wpa3Enterprise192Bit;
             default: return null;
         }
     }

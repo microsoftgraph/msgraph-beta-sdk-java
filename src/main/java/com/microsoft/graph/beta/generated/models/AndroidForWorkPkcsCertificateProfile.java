@@ -62,9 +62,18 @@ public class AndroidForWorkPkcsCertificateProfile extends AndroidForWorkCertific
         deserializerMap.put("certificateTemplateName", (n) -> { this.setCertificateTemplateName(n.getStringValue()); });
         deserializerMap.put("certificationAuthority", (n) -> { this.setCertificationAuthority(n.getStringValue()); });
         deserializerMap.put("certificationAuthorityName", (n) -> { this.setCertificationAuthorityName(n.getStringValue()); });
+        deserializerMap.put("keyAlgorithm", (n) -> { this.setKeyAlgorithm(n.getEnumValue(CertificateProfileKeyAlgorithm::forValue)); });
         deserializerMap.put("managedDeviceCertificateStates", (n) -> { this.setManagedDeviceCertificateStates(n.getCollectionOfObjectValues(ManagedDeviceCertificateState::createFromDiscriminatorValue)); });
         deserializerMap.put("subjectAlternativeNameFormatString", (n) -> { this.setSubjectAlternativeNameFormatString(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+     * @return a {@link CertificateProfileKeyAlgorithm}
+     */
+    @jakarta.annotation.Nullable
+    public CertificateProfileKeyAlgorithm getKeyAlgorithm() {
+        return this.backingStore.get("keyAlgorithm");
     }
     /**
      * Gets the managedDeviceCertificateStates property value. Certificate state for devices. This collection can contain a maximum of 2147483647 elements.
@@ -92,6 +101,7 @@ public class AndroidForWorkPkcsCertificateProfile extends AndroidForWorkCertific
         writer.writeStringValue("certificateTemplateName", this.getCertificateTemplateName());
         writer.writeStringValue("certificationAuthority", this.getCertificationAuthority());
         writer.writeStringValue("certificationAuthorityName", this.getCertificationAuthorityName());
+        writer.writeEnumValue("keyAlgorithm", this.getKeyAlgorithm());
         writer.writeCollectionOfObjectValues("managedDeviceCertificateStates", this.getManagedDeviceCertificateStates());
         writer.writeStringValue("subjectAlternativeNameFormatString", this.getSubjectAlternativeNameFormatString());
     }
@@ -115,6 +125,13 @@ public class AndroidForWorkPkcsCertificateProfile extends AndroidForWorkCertific
      */
     public void setCertificationAuthorityName(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("certificationAuthorityName", value);
+    }
+    /**
+     * Sets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+     * @param value Value to set for the keyAlgorithm property.
+     */
+    public void setKeyAlgorithm(@jakarta.annotation.Nullable final CertificateProfileKeyAlgorithm value) {
+        this.backingStore.set("keyAlgorithm", value);
     }
     /**
      * Sets the managedDeviceCertificateStates property value. Certificate state for devices. This collection can contain a maximum of 2147483647 elements.

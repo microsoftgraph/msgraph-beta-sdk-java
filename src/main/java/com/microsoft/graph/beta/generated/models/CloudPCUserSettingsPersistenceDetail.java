@@ -26,7 +26,7 @@ public class CloudPCUserSettingsPersistenceDetail extends Entity implements Pars
         return new CloudPCUserSettingsPersistenceDetail();
     }
     /**
-     * Gets the autoCleanupDetail property value. The autoCleanupDetail property
+     * Gets the autoCleanupDetail property value. The specific settings which enables auto cleanup inactive detached profiles for user settings persistence. The default value is null
      * @return a {@link CloudPCUserSettingsPersistenceAutoCleanupDetail}
      */
     @jakarta.annotation.Nullable
@@ -56,7 +56,7 @@ public class CloudPCUserSettingsPersistenceDetail extends Entity implements Pars
         return this.backingStore.get("gracePeriodEndDateTime");
     }
     /**
-     * Gets the snapshotConfiguration property value. The snapshotConfiguration property
+     * Gets the snapshotConfiguration property value. The specific settings for automatic snapshots of user settings persistence profiles. The default value is null.
      * @return a {@link CloudPcUserSettingsPersistenceSnapshotConfiguration}
      */
     @jakarta.annotation.Nullable
@@ -64,7 +64,7 @@ public class CloudPCUserSettingsPersistenceDetail extends Entity implements Pars
         return this.backingStore.get("snapshotConfiguration");
     }
     /**
-     * Gets the storageConfiguration property value. The storageConfiguration property
+     * Gets the storageConfiguration property value. Configures the storage behavior for persisted user settings. When storageSizingType is fixed, allocatedStorageSizeCategory determines the hard storage cap. When dynamic, allocatedStorageSizeCategory represents the maximum the profile can grow to based on usage. Only applicable for sharedByEntraGroup provisioning policies.
      * @return a {@link CloudPcStorageConfiguration}
      */
     @jakarta.annotation.Nullable
@@ -72,7 +72,7 @@ public class CloudPCUserSettingsPersistenceDetail extends Entity implements Pars
         return this.backingStore.get("storageConfiguration");
     }
     /**
-     * Gets the userProfileSnapshots property value. The userProfileSnapshots property
+     * Gets the userProfileSnapshots property value. The collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.
      * @return a {@link java.util.List<CloudPcUserProfileSnapshot>}
      */
     @jakarta.annotation.Nullable
@@ -93,7 +93,7 @@ public class CloudPCUserSettingsPersistenceDetail extends Entity implements Pars
         writer.writeCollectionOfObjectValues("userProfileSnapshots", this.getUserProfileSnapshots());
     }
     /**
-     * Sets the autoCleanupDetail property value. The autoCleanupDetail property
+     * Sets the autoCleanupDetail property value. The specific settings which enables auto cleanup inactive detached profiles for user settings persistence. The default value is null
      * @param value Value to set for the autoCleanupDetail property.
      */
     public void setAutoCleanupDetail(@jakarta.annotation.Nullable final CloudPCUserSettingsPersistenceAutoCleanupDetail value) {
@@ -107,21 +107,21 @@ public class CloudPCUserSettingsPersistenceDetail extends Entity implements Pars
         this.backingStore.set("gracePeriodEndDateTime", value);
     }
     /**
-     * Sets the snapshotConfiguration property value. The snapshotConfiguration property
+     * Sets the snapshotConfiguration property value. The specific settings for automatic snapshots of user settings persistence profiles. The default value is null.
      * @param value Value to set for the snapshotConfiguration property.
      */
     public void setSnapshotConfiguration(@jakarta.annotation.Nullable final CloudPcUserSettingsPersistenceSnapshotConfiguration value) {
         this.backingStore.set("snapshotConfiguration", value);
     }
     /**
-     * Sets the storageConfiguration property value. The storageConfiguration property
+     * Sets the storageConfiguration property value. Configures the storage behavior for persisted user settings. When storageSizingType is fixed, allocatedStorageSizeCategory determines the hard storage cap. When dynamic, allocatedStorageSizeCategory represents the maximum the profile can grow to based on usage. Only applicable for sharedByEntraGroup provisioning policies.
      * @param value Value to set for the storageConfiguration property.
      */
     public void setStorageConfiguration(@jakarta.annotation.Nullable final CloudPcStorageConfiguration value) {
         this.backingStore.set("storageConfiguration", value);
     }
     /**
-     * Sets the userProfileSnapshots property value. The userProfileSnapshots property
+     * Sets the userProfileSnapshots property value. The collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.
      * @param value Value to set for the userProfileSnapshots property.
      */
     public void setUserProfileSnapshots(@jakarta.annotation.Nullable final java.util.List<CloudPcUserProfileSnapshot> value) {

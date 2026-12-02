@@ -37,19 +37,21 @@ public class GetFederatedIdentityCredentialSubjectWithAppIdRequestBuilder extend
         super(requestAdapter, "{+baseurl}/admin/resourcePolicy/configuration/getFederatedIdentityCredentialSubject(appId='{appId}')", rawUrl);
     }
     /**
-     * Invoke function getFederatedIdentityCredentialSubject
+     * Compute the federated identity credential subject for a candidate application. This function is side-effect-free. It doesn&apos;t set the configured application ID, activate privileged reads, or persist or enumerate applications. Configure the application&apos;s federated identity credential with the returned subject, then update privilegedReadSetting.appId separately to activate it.
      * @return a {@link GetFederatedIdentityCredentialSubjectWithAppIdGetResponse}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-getfederatedidentitycredentialsubject?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public GetFederatedIdentityCredentialSubjectWithAppIdGetResponse get() {
         return get(null);
     }
     /**
-     * Invoke function getFederatedIdentityCredentialSubject
+     * Compute the federated identity credential subject for a candidate application. This function is side-effect-free. It doesn&apos;t set the configured application ID, activate privileged reads, or persist or enumerate applications. Configure the application&apos;s federated identity credential with the returned subject, then update privilegedReadSetting.appId separately to activate it.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link GetFederatedIdentityCredentialSubjectWithAppIdGetResponse}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-getfederatedidentitycredentialsubject?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public GetFederatedIdentityCredentialSubjectWithAppIdGetResponse get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
@@ -59,7 +61,7 @@ public class GetFederatedIdentityCredentialSubjectWithAppIdRequestBuilder extend
         return this.requestAdapter.send(requestInfo, errorMapping, GetFederatedIdentityCredentialSubjectWithAppIdGetResponse::createFromDiscriminatorValue);
     }
     /**
-     * Invoke function getFederatedIdentityCredentialSubject
+     * Compute the federated identity credential subject for a candidate application. This function is side-effect-free. It doesn&apos;t set the configured application ID, activate privileged reads, or persist or enumerate applications. Configure the application&apos;s federated identity credential with the returned subject, then update privilegedReadSetting.appId separately to activate it.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -67,7 +69,7 @@ public class GetFederatedIdentityCredentialSubjectWithAppIdRequestBuilder extend
         return toGetRequestInformation(null);
     }
     /**
-     * Invoke function getFederatedIdentityCredentialSubject
+     * Compute the federated identity credential subject for a candidate application. This function is side-effect-free. It doesn&apos;t set the configured application ID, activate privileged reads, or persist or enumerate applications. Configure the application&apos;s federated identity credential with the returned subject, then update privilegedReadSetting.appId separately to activate it.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

@@ -48,7 +48,7 @@ public class CloudPcStorageConfiguration implements AdditionalDataHolder, Backed
         return value;
     }
     /**
-     * Gets the allocatedStorageSizeCategory property value. The allocatedStorageSizeCategory property
+     * Gets the allocatedStorageSizeCategory property value. Specifies the allocated storage size category for user settings persistence. The possible values are: fourGB, eightGB, sixteenGB, thirtyTwoGB, sixtyFourGB, unknownFutureValue. The default value is fourGB.
      * @return a {@link CloudPcUserSettingsPersistenceStorageSizeCategory}
      */
     @jakarta.annotation.Nullable
@@ -84,7 +84,7 @@ public class CloudPcStorageConfiguration implements AdditionalDataHolder, Backed
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the storageSizingType property value. The storageSizingType property
+     * Gets the storageSizingType property value. Indicates the storage sizing type for user settings persistence. Specifies how per-profile storage is assigned. The possible values are: dynamic, fixed, unknownFutureValue. The default value is fixed.
      * @return a {@link CloudPcStorageSizingType}
      */
     @jakarta.annotation.Nullable
@@ -110,7 +110,7 @@ public class CloudPcStorageConfiguration implements AdditionalDataHolder, Backed
         this.backingStore.set("additionalData", value);
     }
     /**
-     * Sets the allocatedStorageSizeCategory property value. The allocatedStorageSizeCategory property
+     * Sets the allocatedStorageSizeCategory property value. Specifies the allocated storage size category for user settings persistence. The possible values are: fourGB, eightGB, sixteenGB, thirtyTwoGB, sixtyFourGB, unknownFutureValue. The default value is fourGB.
      * @param value Value to set for the allocatedStorageSizeCategory property.
      */
     public void setAllocatedStorageSizeCategory(@jakarta.annotation.Nullable final CloudPcUserSettingsPersistenceStorageSizeCategory value) {
@@ -132,7 +132,7 @@ public class CloudPcStorageConfiguration implements AdditionalDataHolder, Backed
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the storageSizingType property value. The storageSizingType property
+     * Sets the storageSizingType property value. Indicates the storage sizing type for user settings persistence. Specifies how per-profile storage is assigned. The possible values are: dynamic, fixed, unknownFutureValue. The default value is fixed.
      * @param value Value to set for the storageSizingType property.
      */
     public void setStorageSizingType(@jakarta.annotation.Nullable final CloudPcStorageSizingType value) {

@@ -67,6 +67,7 @@ public class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfigur
         deserializerMap.put("securityRequireVerifyApps", (n) -> { this.setSecurityRequireVerifyApps(n.getBooleanValue()); });
         deserializerMap.put("vpnAlwaysOnPackageIdentifier", (n) -> { this.setVpnAlwaysOnPackageIdentifier(n.getStringValue()); });
         deserializerMap.put("vpnEnableAlwaysOnLockdownMode", (n) -> { this.setVpnEnableAlwaysOnLockdownMode(n.getBooleanValue()); });
+        deserializerMap.put("workAccountSetupConfigAuthenticationType", (n) -> { this.setWorkAccountSetupConfigAuthenticationType(n.getEnumValue(AndroidWorkProfileWorkAccountSetupConfigAuthenticationType::forValue)); });
         deserializerMap.put("workProfileAccountUse", (n) -> { this.setWorkProfileAccountUse(n.getEnumValue(AndroidWorkProfileAccountUse::forValue)); });
         deserializerMap.put("workProfileAllowAppInstallsFromUnknownSources", (n) -> { this.setWorkProfileAllowAppInstallsFromUnknownSources(n.getBooleanValue()); });
         deserializerMap.put("workProfileAllowWidgets", (n) -> { this.setWorkProfileAllowWidgets(n.getBooleanValue()); });
@@ -212,6 +213,14 @@ public class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfigur
     @jakarta.annotation.Nullable
     public Boolean getVpnEnableAlwaysOnLockdownMode() {
         return this.backingStore.get("vpnEnableAlwaysOnLockdownMode");
+    }
+    /**
+     * Gets the workAccountSetupConfigAuthenticationType property value. Indicates the authentication requirement for the user&apos;s Google Workspace account on an Android Work Profile device.
+     * @return a {@link AndroidWorkProfileWorkAccountSetupConfigAuthenticationType}
+     */
+    @jakarta.annotation.Nullable
+    public AndroidWorkProfileWorkAccountSetupConfigAuthenticationType getWorkAccountSetupConfigAuthenticationType() {
+        return this.backingStore.get("workAccountSetupConfigAuthenticationType");
     }
     /**
      * Gets the workProfileAccountUse property value. An enum representing possible values for account use in work profile.
@@ -492,6 +501,7 @@ public class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfigur
         writer.writeBooleanValue("securityRequireVerifyApps", this.getSecurityRequireVerifyApps());
         writer.writeStringValue("vpnAlwaysOnPackageIdentifier", this.getVpnAlwaysOnPackageIdentifier());
         writer.writeBooleanValue("vpnEnableAlwaysOnLockdownMode", this.getVpnEnableAlwaysOnLockdownMode());
+        writer.writeEnumValue("workAccountSetupConfigAuthenticationType", this.getWorkAccountSetupConfigAuthenticationType());
         writer.writeEnumValue("workProfileAccountUse", this.getWorkProfileAccountUse());
         writer.writeBooleanValue("workProfileAllowAppInstallsFromUnknownSources", this.getWorkProfileAllowAppInstallsFromUnknownSources());
         writer.writeBooleanValue("workProfileAllowWidgets", this.getWorkProfileAllowWidgets());
@@ -636,6 +646,13 @@ public class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfigur
      */
     public void setVpnEnableAlwaysOnLockdownMode(@jakarta.annotation.Nullable final Boolean value) {
         this.backingStore.set("vpnEnableAlwaysOnLockdownMode", value);
+    }
+    /**
+     * Sets the workAccountSetupConfigAuthenticationType property value. Indicates the authentication requirement for the user&apos;s Google Workspace account on an Android Work Profile device.
+     * @param value Value to set for the workAccountSetupConfigAuthenticationType property.
+     */
+    public void setWorkAccountSetupConfigAuthenticationType(@jakarta.annotation.Nullable final AndroidWorkProfileWorkAccountSetupConfigAuthenticationType value) {
+        this.backingStore.set("workAccountSetupConfigAuthenticationType", value);
     }
     /**
      * Sets the workProfileAccountUse property value. An enum representing possible values for account use in work profile.

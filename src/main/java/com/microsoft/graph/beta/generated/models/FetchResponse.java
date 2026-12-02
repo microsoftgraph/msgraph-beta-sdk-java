@@ -57,7 +57,7 @@ public class FetchResponse implements AdditionalDataHolder, BackedModel, Parsabl
         return this.backingStore;
     }
     /**
-     * Gets the code property value. The code property
+     * Gets the code property value. The HTTP status code returned by the simulated fetch.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -65,7 +65,7 @@ public class FetchResponse implements AdditionalDataHolder, BackedModel, Parsabl
         return this.backingStore.get("code");
     }
     /**
-     * Gets the data property value. The data property
+     * Gets the data property value. The simulated JSON response data. If omitted, the simulated response data is null.
      * @return a {@link UntypedNode}
      */
     @jakarta.annotation.Nullable
@@ -94,7 +94,7 @@ public class FetchResponse implements AdditionalDataHolder, BackedModel, Parsabl
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the relativePathUri property value. The relativePathUri property
+     * Gets the relativePathUri property value. The exact relative URI used to match a simulated fetch call.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -129,14 +129,14 @@ public class FetchResponse implements AdditionalDataHolder, BackedModel, Parsabl
         this.backingStore = value;
     }
     /**
-     * Sets the code property value. The code property
+     * Sets the code property value. The HTTP status code returned by the simulated fetch.
      * @param value Value to set for the code property.
      */
     public void setCode(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("code", value);
     }
     /**
-     * Sets the data property value. The data property
+     * Sets the data property value. The simulated JSON response data. If omitted, the simulated response data is null.
      * @param value Value to set for the data property.
      */
     public void setData(@jakarta.annotation.Nullable final UntypedNode value) {
@@ -150,7 +150,7 @@ public class FetchResponse implements AdditionalDataHolder, BackedModel, Parsabl
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the relativePathUri property value. The relativePathUri property
+     * Sets the relativePathUri property value. The exact relative URI used to match a simulated fetch call.
      * @param value Value to set for the relativePathUri property.
      */
     public void setRelativePathUri(@jakarta.annotation.Nullable final String value) {

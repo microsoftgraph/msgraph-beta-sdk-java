@@ -23,7 +23,9 @@ public enum WiFiSecurityType implements ValuedEnum {
     /** Evolvable enumeration sentinel value. Do not use. */
     UnknownFutureValue("unknownFutureValue"),
     /** Indicates Wi-Fi security type is associated with WPA3-Personal. Provides stronger encryption using Simultaneous Authentication of Equals (SAE). */
-    Wpa3Personal("wpa3Personal");
+    Wpa3Personal("wpa3Personal"),
+    /** Indicates the Wi-Fi Security Type is set to WPA3-Enterprise 192-bit mode. Must use an enterprise Wi-Fi configuration type with EAP-TLS. */
+    Wpa3Enterprise192Bit("wpa3Enterprise192Bit");
     public final String value;
     WiFiSecurityType(final String value) {
         this.value = value;
@@ -42,6 +44,7 @@ public enum WiFiSecurityType implements ValuedEnum {
             case "wpa2Enterprise": return Wpa2Enterprise;
             case "unknownFutureValue": return UnknownFutureValue;
             case "wpa3Personal": return Wpa3Personal;
+            case "wpa3Enterprise192Bit": return Wpa3Enterprise192Bit;
             default: return null;
         }
     }

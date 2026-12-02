@@ -43,7 +43,7 @@ public class AgentIdentityBlueprintPrincipal extends ServicePrincipal implements
         return deserializerMap;
     }
     /**
-     * Gets the lifecyclePolicyComplianceState property value. The lifecyclePolicyComplianceState property
+     * Gets the lifecyclePolicyComplianceState property value. The current lifecycle policy compliance state of the agent identity blueprint principal. Read-only. Returned only on $select.
      * @return a {@link LifecyclePolicyComplianceState}
      */
     @jakarta.annotation.Nullable
@@ -51,7 +51,7 @@ public class AgentIdentityBlueprintPrincipal extends ServicePrincipal implements
         return this.backingStore.get("lifecyclePolicyComplianceState");
     }
     /**
-     * Gets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The lifecyclePolicyComplianceStateLastModifiedDateTime property
+     * Gets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The date and time when the lifecycle policy compliance state was last updated. Read-only. Returned only on $select.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -59,7 +59,7 @@ public class AgentIdentityBlueprintPrincipal extends ServicePrincipal implements
         return this.backingStore.get("lifecyclePolicyComplianceStateLastModifiedDateTime");
     }
     /**
-     * Gets the lifecyclePolicyComplianceStateReason property value. The lifecyclePolicyComplianceStateReason property
+     * Gets the lifecyclePolicyComplianceStateReason property value. The reason for the current lifecycle policy compliance state. Read-only. Returned only on $select.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -67,7 +67,7 @@ public class AgentIdentityBlueprintPrincipal extends ServicePrincipal implements
         return this.backingStore.get("lifecyclePolicyComplianceStateReason");
     }
     /**
-     * Gets the lifecyclePolicyNonComplianceDisablementDateTime property value. The lifecyclePolicyNonComplianceDisablementDateTime property
+     * Gets the lifecyclePolicyNonComplianceDisablementDateTime property value. The date and time when the agent identity blueprint principal was disabled because it was noncompliant with a lifecycle policy. Nullable. Read-only. Returned only on $select.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -104,28 +104,28 @@ public class AgentIdentityBlueprintPrincipal extends ServicePrincipal implements
         writer.writeCollectionOfObjectValues("sponsors", this.getSponsors());
     }
     /**
-     * Sets the lifecyclePolicyComplianceState property value. The lifecyclePolicyComplianceState property
+     * Sets the lifecyclePolicyComplianceState property value. The current lifecycle policy compliance state of the agent identity blueprint principal. Read-only. Returned only on $select.
      * @param value Value to set for the lifecyclePolicyComplianceState property.
      */
     public void setLifecyclePolicyComplianceState(@jakarta.annotation.Nullable final LifecyclePolicyComplianceState value) {
         this.backingStore.set("lifecyclePolicyComplianceState", value);
     }
     /**
-     * Sets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The lifecyclePolicyComplianceStateLastModifiedDateTime property
+     * Sets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The date and time when the lifecycle policy compliance state was last updated. Read-only. Returned only on $select.
      * @param value Value to set for the lifecyclePolicyComplianceStateLastModifiedDateTime property.
      */
     public void setLifecyclePolicyComplianceStateLastModifiedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("lifecyclePolicyComplianceStateLastModifiedDateTime", value);
     }
     /**
-     * Sets the lifecyclePolicyComplianceStateReason property value. The lifecyclePolicyComplianceStateReason property
+     * Sets the lifecyclePolicyComplianceStateReason property value. The reason for the current lifecycle policy compliance state. Read-only. Returned only on $select.
      * @param value Value to set for the lifecyclePolicyComplianceStateReason property.
      */
     public void setLifecyclePolicyComplianceStateReason(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("lifecyclePolicyComplianceStateReason", value);
     }
     /**
-     * Sets the lifecyclePolicyNonComplianceDisablementDateTime property value. The lifecyclePolicyNonComplianceDisablementDateTime property
+     * Sets the lifecyclePolicyNonComplianceDisablementDateTime property value. The date and time when the agent identity blueprint principal was disabled because it was noncompliant with a lifecycle policy. Nullable. Read-only. Returned only on $select.
      * @param value Value to set for the lifecyclePolicyNonComplianceDisablementDateTime property.
      */
     public void setLifecyclePolicyNonComplianceDisablementDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {

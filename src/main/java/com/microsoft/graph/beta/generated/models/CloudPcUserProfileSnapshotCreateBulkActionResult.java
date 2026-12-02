@@ -26,7 +26,7 @@ public class CloudPcUserProfileSnapshotCreateBulkActionResult extends CloudPcUse
         return new CloudPcUserProfileSnapshotCreateBulkActionResult();
     }
     /**
-     * Gets the failedCloudProfileIds property value. The failedCloudProfileIds property
+     * Gets the failedCloudProfileIds property value. Indicates the cloud profile IDs that were rejected by the backend service due to input validation and did not launch. The collection is always present but is empty when no cloud profile IDs failed. Read-Only.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -53,7 +53,7 @@ public class CloudPcUserProfileSnapshotCreateBulkActionResult extends CloudPcUse
         writer.writeCollectionOfPrimitiveValues("failedCloudProfileIds", this.getFailedCloudProfileIds());
     }
     /**
-     * Sets the failedCloudProfileIds property value. The failedCloudProfileIds property
+     * Sets the failedCloudProfileIds property value. Indicates the cloud profile IDs that were rejected by the backend service due to input validation and did not launch. The collection is always present but is empty when no cloud profile IDs failed. Read-Only.
      * @param value Value to set for the failedCloudProfileIds property.
      */
     public void setFailedCloudProfileIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
