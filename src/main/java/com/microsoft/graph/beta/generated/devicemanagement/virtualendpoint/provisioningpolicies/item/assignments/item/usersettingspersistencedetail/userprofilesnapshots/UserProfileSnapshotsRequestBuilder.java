@@ -60,19 +60,21 @@ public class UserProfileSnapshotsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/deviceManagement/virtualEndpoint/provisioningPolicies/{cloudPcProvisioningPolicy%2Did}/assignments/{cloudPcProvisioningPolicyAssignment%2Did}/userSettingsPersistenceDetail/userProfileSnapshots{?%24count,%24expand,%24filter,%24orderby,%24search,%24select,%24skip,%24top}", rawUrl);
     }
     /**
-     * Get userProfileSnapshots from deviceManagement
+     * List all snapshots for a cloudPCUserSettingsPersistenceDetail resource through the userProfileSnapshots navigation property.
      * @return a {@link CloudPcUserProfileSnapshotCollectionResponse}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-list-userprofilesnapshots?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public CloudPcUserProfileSnapshotCollectionResponse get() {
         return get(null);
     }
     /**
-     * Get userProfileSnapshots from deviceManagement
+     * List all snapshots for a cloudPCUserSettingsPersistenceDetail resource through the userProfileSnapshots navigation property.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link CloudPcUserProfileSnapshotCollectionResponse}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-list-userprofilesnapshots?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public CloudPcUserProfileSnapshotCollectionResponse get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
@@ -107,7 +109,7 @@ public class UserProfileSnapshotsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, CloudPcUserProfileSnapshot::createFromDiscriminatorValue);
     }
     /**
-     * Get userProfileSnapshots from deviceManagement
+     * List all snapshots for a cloudPCUserSettingsPersistenceDetail resource through the userProfileSnapshots navigation property.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -115,7 +117,7 @@ public class UserProfileSnapshotsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Get userProfileSnapshots from deviceManagement
+     * List all snapshots for a cloudPCUserSettingsPersistenceDetail resource through the userProfileSnapshots navigation property.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -161,7 +163,7 @@ public class UserProfileSnapshotsRequestBuilder extends BaseRequestBuilder {
         return new UserProfileSnapshotsRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Get userProfileSnapshots from deviceManagement
+     * List all snapshots for a cloudPCUserSettingsPersistenceDetail resource through the userProfileSnapshots navigation property.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

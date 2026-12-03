@@ -57,6 +57,14 @@ public class PolicyRoot extends Entity implements Parsable {
         return this.backingStore.get("appManagementPolicies");
     }
     /**
+     * Gets the authenticationFeatureTogglePolicy property value. The singleton policy for tenant-wide authentication feature settings, including Kerberos channel-binding enforcement.
+     * @return a {@link AuthenticationFeatureTogglePolicy}
+     */
+    @jakarta.annotation.Nullable
+    public AuthenticationFeatureTogglePolicy getAuthenticationFeatureTogglePolicy() {
+        return this.backingStore.get("authenticationFeatureTogglePolicy");
+    }
+    /**
      * Gets the authenticationFlowsPolicy property value. The policy configuration of the self-service sign-up experience of guests.
      * @return a {@link AuthenticationFlowsPolicy}
      */
@@ -195,6 +203,7 @@ public class PolicyRoot extends Entity implements Parsable {
         deserializerMap.put("activityBasedTimeoutPolicies", (n) -> { this.setActivityBasedTimeoutPolicies(n.getCollectionOfObjectValues(ActivityBasedTimeoutPolicy::createFromDiscriminatorValue)); });
         deserializerMap.put("adminConsentRequestPolicy", (n) -> { this.setAdminConsentRequestPolicy(n.getObjectValue(AdminConsentRequestPolicy::createFromDiscriminatorValue)); });
         deserializerMap.put("appManagementPolicies", (n) -> { this.setAppManagementPolicies(n.getCollectionOfObjectValues(AppManagementPolicy::createFromDiscriminatorValue)); });
+        deserializerMap.put("authenticationFeatureTogglePolicy", (n) -> { this.setAuthenticationFeatureTogglePolicy(n.getObjectValue(AuthenticationFeatureTogglePolicy::createFromDiscriminatorValue)); });
         deserializerMap.put("authenticationFlowsPolicy", (n) -> { this.setAuthenticationFlowsPolicy(n.getObjectValue(AuthenticationFlowsPolicy::createFromDiscriminatorValue)); });
         deserializerMap.put("authenticationMethodsPolicy", (n) -> { this.setAuthenticationMethodsPolicy(n.getObjectValue(AuthenticationMethodsPolicy::createFromDiscriminatorValue)); });
         deserializerMap.put("authenticationStrengthPolicies", (n) -> { this.setAuthenticationStrengthPolicies(n.getCollectionOfObjectValues(AuthenticationStrengthPolicy::createFromDiscriminatorValue)); });
@@ -341,6 +350,7 @@ public class PolicyRoot extends Entity implements Parsable {
         writer.writeCollectionOfObjectValues("activityBasedTimeoutPolicies", this.getActivityBasedTimeoutPolicies());
         writer.writeObjectValue("adminConsentRequestPolicy", this.getAdminConsentRequestPolicy());
         writer.writeCollectionOfObjectValues("appManagementPolicies", this.getAppManagementPolicies());
+        writer.writeObjectValue("authenticationFeatureTogglePolicy", this.getAuthenticationFeatureTogglePolicy());
         writer.writeObjectValue("authenticationFlowsPolicy", this.getAuthenticationFlowsPolicy());
         writer.writeObjectValue("authenticationMethodsPolicy", this.getAuthenticationMethodsPolicy());
         writer.writeCollectionOfObjectValues("authenticationStrengthPolicies", this.getAuthenticationStrengthPolicies());
@@ -398,6 +408,13 @@ public class PolicyRoot extends Entity implements Parsable {
      */
     public void setAppManagementPolicies(@jakarta.annotation.Nullable final java.util.List<AppManagementPolicy> value) {
         this.backingStore.set("appManagementPolicies", value);
+    }
+    /**
+     * Sets the authenticationFeatureTogglePolicy property value. The singleton policy for tenant-wide authentication feature settings, including Kerberos channel-binding enforcement.
+     * @param value Value to set for the authenticationFeatureTogglePolicy property.
+     */
+    public void setAuthenticationFeatureTogglePolicy(@jakarta.annotation.Nullable final AuthenticationFeatureTogglePolicy value) {
+        this.backingStore.set("authenticationFeatureTogglePolicy", value);
     }
     /**
      * Sets the authenticationFlowsPolicy property value. The policy configuration of the self-service sign-up experience of guests.

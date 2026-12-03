@@ -26,7 +26,7 @@ public class CloudPcUserProfileSnapshotExportBulkActionResult extends CloudPcUse
         return new CloudPcUserProfileSnapshotExportBulkActionResult();
     }
     /**
-     * Gets the failedSnapshotIds property value. The failedSnapshotIds property
+     * Gets the failedSnapshotIds property value. Indicates the snapshot IDs that were rejected by the backend service due to input validation and didn&apos;t launch. The collection is always present but is empty when no snapshot IDs failed. Read-Only.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -53,7 +53,7 @@ public class CloudPcUserProfileSnapshotExportBulkActionResult extends CloudPcUse
         writer.writeCollectionOfPrimitiveValues("failedSnapshotIds", this.getFailedSnapshotIds());
     }
     /**
-     * Sets the failedSnapshotIds property value. The failedSnapshotIds property
+     * Sets the failedSnapshotIds property value. Indicates the snapshot IDs that were rejected by the backend service due to input validation and didn&apos;t launch. The collection is always present but is empty when no snapshot IDs failed. Read-Only.
      * @param value Value to set for the failedSnapshotIds property.
      */
     public void setFailedSnapshotIds(@jakarta.annotation.Nullable final java.util.List<String> value) {

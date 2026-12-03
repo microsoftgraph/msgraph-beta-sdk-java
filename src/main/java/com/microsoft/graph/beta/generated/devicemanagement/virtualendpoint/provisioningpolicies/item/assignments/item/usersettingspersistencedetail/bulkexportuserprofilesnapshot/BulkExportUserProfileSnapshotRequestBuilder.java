@@ -36,21 +36,23 @@ public class BulkExportUserProfileSnapshotRequestBuilder extends BaseRequestBuil
         super(requestAdapter, "{+baseurl}/deviceManagement/virtualEndpoint/provisioningPolicies/{cloudPcProvisioningPolicy%2Did}/assignments/{cloudPcProvisioningPolicyAssignment%2Did}/userSettingsPersistenceDetail/bulkExportUserProfileSnapshot", rawUrl);
     }
     /**
-     * Invoke action bulkExportUserProfileSnapshot
+     * Export selected snapshots to a customer-managed Azure storage account as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. Use Get subscriptions and Get storage accounts to discover available storage accounts before you export the snapshots.
      * @param body The request body
      * @return a {@link CloudPcUserProfileBulkActionResult}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-bulkexportuserprofilesnapshot?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public CloudPcUserProfileBulkActionResult post(@jakarta.annotation.Nonnull final BulkExportUserProfileSnapshotPostRequestBody body) {
         return post(body, null);
     }
     /**
-     * Invoke action bulkExportUserProfileSnapshot
+     * Export selected snapshots to a customer-managed Azure storage account as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. Use Get subscriptions and Get storage accounts to discover available storage accounts before you export the snapshots.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link CloudPcUserProfileBulkActionResult}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-bulkexportuserprofilesnapshot?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public CloudPcUserProfileBulkActionResult post(@jakarta.annotation.Nonnull final BulkExportUserProfileSnapshotPostRequestBody body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
@@ -61,7 +63,7 @@ public class BulkExportUserProfileSnapshotRequestBuilder extends BaseRequestBuil
         return this.requestAdapter.send(requestInfo, errorMapping, CloudPcUserProfileBulkActionResult::createFromDiscriminatorValue);
     }
     /**
-     * Invoke action bulkExportUserProfileSnapshot
+     * Export selected snapshots to a customer-managed Azure storage account as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. Use Get subscriptions and Get storage accounts to discover available storage accounts before you export the snapshots.
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -70,7 +72,7 @@ public class BulkExportUserProfileSnapshotRequestBuilder extends BaseRequestBuil
         return toPostRequestInformation(body, null);
     }
     /**
-     * Invoke action bulkExportUserProfileSnapshot
+     * Export selected snapshots to a customer-managed Azure storage account as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. Use Get subscriptions and Get storage accounts to discover available storage accounts before you export the snapshots.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

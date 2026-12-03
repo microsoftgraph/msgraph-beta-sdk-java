@@ -48,7 +48,7 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         return value;
     }
     /**
-     * Gets the applicabilityEvaluationError property value. The applicabilityEvaluationError property
+     * Gets the applicabilityEvaluationError property value. The applicability check error, if any, truncated to 256 characters.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -64,7 +64,7 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         return this.backingStore.get("appliedPolicyEffects");
     }
     /**
-     * Gets the assignedPolicyDisplayName property value. The assignedPolicyDisplayName property
+     * Gets the assignedPolicyDisplayName property value. The display name of the assigned policy.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -72,7 +72,7 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         return this.backingStore.get("assignedPolicyDisplayName");
     }
     /**
-     * Gets the assignmentUniqueName property value. The assignmentUniqueName property
+     * Gets the assignmentUniqueName property value. The unique name of the policy assignment.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -88,7 +88,7 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         return this.backingStore;
     }
     /**
-     * Gets the evaluationError property value. The evaluationError property
+     * Gets the evaluationError property value. The effect evaluation error, if any, truncated to 256 characters.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -96,7 +96,7 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         return this.backingStore.get("evaluationError");
     }
     /**
-     * Gets the fetchDetails property value. The fetchDetails property
+     * Gets the fetchDetails property value. The details of side-channel Microsoft Graph reads performed during evaluation. Currently emitted as an empty collection.
      * @return a {@link java.util.List<FetchDetail>}
      */
     @jakarta.annotation.Nullable
@@ -126,7 +126,7 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         return deserializerMap;
     }
     /**
-     * Gets the isApplicable property value. The isApplicable property
+     * Gets the isApplicable property value. When true, the policy applies to the request. Not nullable.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -134,7 +134,7 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         return this.backingStore.get("isApplicable");
     }
     /**
-     * Gets the isCompliant property value. The isCompliant property
+     * Gets the isCompliant property value. When true, the request complies with the policy. Not nullable.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -142,7 +142,7 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         return this.backingStore.get("isCompliant");
     }
     /**
-     * Gets the isEnforced property value. The isEnforced property
+     * Gets the isEnforced property value. When true, the policy assignment uses the Enforce enforcement mode. This value doesn&apos;t indicate whether the request was denied. Not nullable.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -158,7 +158,7 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the policyLoadingError property value. The policyLoadingError property
+     * Gets the policyLoadingError property value. The policy loading error, if any, truncated to 256 characters.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -166,7 +166,7 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         return this.backingStore.get("policyLoadingError");
     }
     /**
-     * Gets the policyMessage property value. The policyMessage property
+     * Gets the policyMessage property value. The policy message, such as a deny reason, truncated to 256 characters.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -174,7 +174,7 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         return this.backingStore.get("policyMessage");
     }
     /**
-     * Gets the policyVersion property value. The policyVersion property
+     * Gets the policyVersion property value. The version of the policy, in major.minor.patch format.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -210,7 +210,7 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         this.backingStore.set("additionalData", value);
     }
     /**
-     * Sets the applicabilityEvaluationError property value. The applicabilityEvaluationError property
+     * Sets the applicabilityEvaluationError property value. The applicability check error, if any, truncated to 256 characters.
      * @param value Value to set for the applicabilityEvaluationError property.
      */
     public void setApplicabilityEvaluationError(@jakarta.annotation.Nullable final String value) {
@@ -224,14 +224,14 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         this.backingStore.set("appliedPolicyEffects", value);
     }
     /**
-     * Sets the assignedPolicyDisplayName property value. The assignedPolicyDisplayName property
+     * Sets the assignedPolicyDisplayName property value. The display name of the assigned policy.
      * @param value Value to set for the assignedPolicyDisplayName property.
      */
     public void setAssignedPolicyDisplayName(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("assignedPolicyDisplayName", value);
     }
     /**
-     * Sets the assignmentUniqueName property value. The assignmentUniqueName property
+     * Sets the assignmentUniqueName property value. The unique name of the policy assignment.
      * @param value Value to set for the assignmentUniqueName property.
      */
     public void setAssignmentUniqueName(@jakarta.annotation.Nullable final String value) {
@@ -246,35 +246,35 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         this.backingStore = value;
     }
     /**
-     * Sets the evaluationError property value. The evaluationError property
+     * Sets the evaluationError property value. The effect evaluation error, if any, truncated to 256 characters.
      * @param value Value to set for the evaluationError property.
      */
     public void setEvaluationError(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("evaluationError", value);
     }
     /**
-     * Sets the fetchDetails property value. The fetchDetails property
+     * Sets the fetchDetails property value. The details of side-channel Microsoft Graph reads performed during evaluation. Currently emitted as an empty collection.
      * @param value Value to set for the fetchDetails property.
      */
     public void setFetchDetails(@jakarta.annotation.Nullable final java.util.List<FetchDetail> value) {
         this.backingStore.set("fetchDetails", value);
     }
     /**
-     * Sets the isApplicable property value. The isApplicable property
+     * Sets the isApplicable property value. When true, the policy applies to the request. Not nullable.
      * @param value Value to set for the isApplicable property.
      */
     public void setIsApplicable(@jakarta.annotation.Nullable final Boolean value) {
         this.backingStore.set("isApplicable", value);
     }
     /**
-     * Sets the isCompliant property value. The isCompliant property
+     * Sets the isCompliant property value. When true, the request complies with the policy. Not nullable.
      * @param value Value to set for the isCompliant property.
      */
     public void setIsCompliant(@jakarta.annotation.Nullable final Boolean value) {
         this.backingStore.set("isCompliant", value);
     }
     /**
-     * Sets the isEnforced property value. The isEnforced property
+     * Sets the isEnforced property value. When true, the policy assignment uses the Enforce enforcement mode. This value doesn&apos;t indicate whether the request was denied. Not nullable.
      * @param value Value to set for the isEnforced property.
      */
     public void setIsEnforced(@jakarta.annotation.Nullable final Boolean value) {
@@ -288,21 +288,21 @@ public class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the policyLoadingError property value. The policyLoadingError property
+     * Sets the policyLoadingError property value. The policy loading error, if any, truncated to 256 characters.
      * @param value Value to set for the policyLoadingError property.
      */
     public void setPolicyLoadingError(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("policyLoadingError", value);
     }
     /**
-     * Sets the policyMessage property value. The policyMessage property
+     * Sets the policyMessage property value. The policy message, such as a deny reason, truncated to 256 characters.
      * @param value Value to set for the policyMessage property.
      */
     public void setPolicyMessage(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("policyMessage", value);
     }
     /**
-     * Sets the policyVersion property value. The policyVersion property
+     * Sets the policyVersion property value. The version of the policy, in major.minor.patch format.
      * @param value Value to set for the policyVersion property.
      */
     public void setPolicyVersion(@jakarta.annotation.Nullable final String value) {

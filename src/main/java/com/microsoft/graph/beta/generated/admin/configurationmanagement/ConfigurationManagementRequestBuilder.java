@@ -5,6 +5,7 @@ import com.microsoft.graph.beta.admin.configurationmanagement.configurationmonit
 import com.microsoft.graph.beta.admin.configurationmanagement.configurationmonitors.ConfigurationMonitorsRequestBuilder;
 import com.microsoft.graph.beta.admin.configurationmanagement.configurationsnapshotjobs.ConfigurationSnapshotJobsRequestBuilder;
 import com.microsoft.graph.beta.admin.configurationmanagement.configurationsnapshots.ConfigurationSnapshotsRequestBuilder;
+import com.microsoft.graph.beta.admin.configurationmanagement.configurationtemplates.ConfigurationTemplatesRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.RequestAdapter;
 import java.util.HashMap;
@@ -53,6 +54,14 @@ public class ConfigurationManagementRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public ConfigurationSnapshotsRequestBuilder configurationSnapshots() {
         return new ConfigurationSnapshotsRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the configurationTemplates property of the microsoft.graph.configurationManagement entity.
+     * @return a {@link ConfigurationTemplatesRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public ConfigurationTemplatesRequestBuilder configurationTemplates() {
+        return new ConfigurationTemplatesRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Instantiates a new {@link ConfigurationManagementRequestBuilder} and sets the default values.

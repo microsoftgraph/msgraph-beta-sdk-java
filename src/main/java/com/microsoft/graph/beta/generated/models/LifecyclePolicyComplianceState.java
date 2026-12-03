@@ -8,7 +8,8 @@ public enum LifecyclePolicyComplianceState implements ValuedEnum {
     Compliant("compliant"),
     Warning("warning"),
     WarningNotify("warningNotify"),
-    NonCompliant("nonCompliant");
+    NonCompliant("nonCompliant"),
+    UnknownFutureValue("unknownFutureValue");
     public final String value;
     LifecyclePolicyComplianceState(final String value) {
         this.value = value;
@@ -23,6 +24,7 @@ public enum LifecyclePolicyComplianceState implements ValuedEnum {
             case "warning": return Warning;
             case "warningNotify": return WarningNotify;
             case "nonCompliant": return NonCompliant;
+            case "unknownFutureValue": return UnknownFutureValue;
             default: return null;
         }
     }

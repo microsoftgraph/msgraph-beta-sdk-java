@@ -34,6 +34,14 @@ public class ConfigurationMonitoringResult extends Entity implements Parsable {
         return this.backingStore.get("driftsCount");
     }
     /**
+     * Gets the driftsFixed property value. The number of drifts fixed during a monitor run. Read-only.
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getDriftsFixed() {
+        return this.backingStore.get("driftsFixed");
+    }
+    /**
      * Gets the errorDetails property value. All the error details that prevent the monitor from running successfully. The error details are a contained entity. Requires $select to retrieve.
      * @return a {@link java.util.List<ErrorDetail>}
      */
@@ -49,6 +57,7 @@ public class ConfigurationMonitoringResult extends Entity implements Parsable {
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(super.getFieldDeserializers());
         deserializerMap.put("driftsCount", (n) -> { this.setDriftsCount(n.getIntegerValue()); });
+        deserializerMap.put("driftsFixed", (n) -> { this.setDriftsFixed(n.getIntegerValue()); });
         deserializerMap.put("errorDetails", (n) -> { this.setErrorDetails(n.getCollectionOfObjectValues(ErrorDetail::createFromDiscriminatorValue)); });
         deserializerMap.put("monitorId", (n) -> { this.setMonitorId(n.getStringValue()); });
         deserializerMap.put("runCompletionDateTime", (n) -> { this.setRunCompletionDateTime(n.getOffsetDateTimeValue()); });
@@ -112,6 +121,13 @@ public class ConfigurationMonitoringResult extends Entity implements Parsable {
      */
     public void setDriftsCount(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("driftsCount", value);
+    }
+    /**
+     * Sets the driftsFixed property value. The number of drifts fixed during a monitor run. Read-only.
+     * @param value Value to set for the driftsFixed property.
+     */
+    public void setDriftsFixed(@jakarta.annotation.Nullable final Integer value) {
+        this.backingStore.set("driftsFixed", value);
     }
     /**
      * Sets the errorDetails property value. All the error details that prevent the monitor from running successfully. The error details are a contained entity. Requires $select to retrieve.

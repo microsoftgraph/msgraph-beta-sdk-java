@@ -38,6 +38,14 @@ public class SpendingPolicy extends Entity implements Parsable {
         return new SpendingPolicy();
     }
     /**
+     * Gets the billingInstrument property value. The complete provisioning target for pay-as-you-go billing. Optional at creation; omissionpreserves the existing billing behavior. A supplied object must contain all three billingcoordinates. Null, empty, and partial objects do not select defaults or clear the instrument.Applies only when the resulting billingMethods includes payAsYouGo; otherwise the coordinatesare ignored after schema validation. Required when PATCH changes stored funding fromnon-pay-as-you-go to pay-as-you-go, including combined prepaid and pay-as-you-go funding.Supplying this object does not define a partial-update or already-pay-as-you-go replacement API.
+     * @return a {@link CostManagementBillingInstrument}
+     */
+    @jakarta.annotation.Nullable
+    public CostManagementBillingInstrument getBillingInstrument() {
+        return this.backingStore.get("billingInstrument");
+    }
+    /**
      * Gets the billingMethods property value. How Copilot consumption is billed when more than one method may apply. This is a flags enum,so combined values such as prepaidCredits,payAsYouGo are valid.
      * @return a {@link EnumSet<CostManagementBillingMethods>}
      */
@@ -84,6 +92,7 @@ public class SpendingPolicy extends Entity implements Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(super.getFieldDeserializers());
+        deserializerMap.put("billingInstrument", (n) -> { this.setBillingInstrument(n.getObjectValue(CostManagementBillingInstrument::createFromDiscriminatorValue)); });
         deserializerMap.put("billingMethods", (n) -> { this.setBillingMethods(n.getEnumSetValue(CostManagementBillingMethods::forValue)); });
         deserializerMap.put("createdBy", (n) -> { this.setCreatedBy(n.getObjectValue(IdentitySet::createFromDiscriminatorValue)); });
         deserializerMap.put("createdDateTime", (n) -> { this.setCreatedDateTime(n.getOffsetDateTimeValue()); });
@@ -152,6 +161,7 @@ public class SpendingPolicy extends Entity implements Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         super.serialize(writer);
+        writer.writeObjectValue("billingInstrument", this.getBillingInstrument());
         writer.writeEnumSetValue("billingMethods", this.getBillingMethods());
         writer.writeObjectValue("createdBy", this.getCreatedBy());
         writer.writeStringValue("displayName", this.getDisplayName());
@@ -161,6 +171,13 @@ public class SpendingPolicy extends Entity implements Parsable {
         writer.writeObjectValue("perUserLimit", this.getPerUserLimit());
         writer.writeCollectionOfObjectValues("serviceSettings", this.getServiceSettings());
         writer.writeEnumValue("status", this.getStatus());
+    }
+    /**
+     * Sets the billingInstrument property value. The complete provisioning target for pay-as-you-go billing. Optional at creation; omissionpreserves the existing billing behavior. A supplied object must contain all three billingcoordinates. Null, empty, and partial objects do not select defaults or clear the instrument.Applies only when the resulting billingMethods includes payAsYouGo; otherwise the coordinatesare ignored after schema validation. Required when PATCH changes stored funding fromnon-pay-as-you-go to pay-as-you-go, including combined prepaid and pay-as-you-go funding.Supplying this object does not define a partial-update or already-pay-as-you-go replacement API.
+     * @param value Value to set for the billingInstrument property.
+     */
+    public void setBillingInstrument(@jakarta.annotation.Nullable final CostManagementBillingInstrument value) {
+        this.backingStore.set("billingInstrument", value);
     }
     /**
      * Sets the billingMethods property value. How Copilot consumption is billed when more than one method may apply. This is a flags enum,so combined values such as prepaidCredits,payAsYouGo are valid.

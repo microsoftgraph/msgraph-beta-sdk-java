@@ -118,7 +118,7 @@ public class ResourcePolicyRequestBuilder extends BaseRequestBuilder {
         this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Void.class);
     }
     /**
-     * Get resourcePolicy from admin
+     * The resource policy definitions, assignments, configuration, and evaluation functionality.
      * @return a {@link ResourcePolicyRoot}
      * @throws ODataError When receiving a 4XX or 5XX status code
      */
@@ -127,7 +127,7 @@ public class ResourcePolicyRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Get resourcePolicy from admin
+     * The resource policy definitions, assignments, configuration, and evaluation functionality.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link ResourcePolicyRoot}
      * @throws ODataError When receiving a 4XX or 5XX status code
@@ -185,7 +185,7 @@ public class ResourcePolicyRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Get resourcePolicy from admin
+     * The resource policy definitions, assignments, configuration, and evaluation functionality.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -193,7 +193,7 @@ public class ResourcePolicyRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Get resourcePolicy from admin
+     * The resource policy definitions, assignments, configuration, and evaluation functionality.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -245,7 +245,7 @@ public class ResourcePolicyRequestBuilder extends BaseRequestBuilder {
     public class DeleteRequestConfiguration extends BaseRequestConfiguration {
     }
     /**
-     * Get resourcePolicy from admin
+     * The resource policy definitions, assignments, configuration, and evaluation functionality.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

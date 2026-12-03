@@ -95,6 +95,7 @@ public class DeviceManagementConfigurationPolicyTemplate extends Entity implemen
         deserializerMap.put("settingTemplates", (n) -> { this.setSettingTemplates(n.getCollectionOfObjectValues(DeviceManagementConfigurationSettingTemplate::createFromDiscriminatorValue)); });
         deserializerMap.put("technologies", (n) -> { this.setTechnologies(n.getEnumSetValue(DeviceManagementConfigurationTechnologies::forValue)); });
         deserializerMap.put("templateFamily", (n) -> { this.setTemplateFamily(n.getEnumValue(DeviceManagementConfigurationTemplateFamily::forValue)); });
+        deserializerMap.put("templatePublisher", (n) -> { this.setTemplatePublisher(n.getStringValue()); });
         deserializerMap.put("version", (n) -> { this.setVersion(n.getIntegerValue()); });
         return deserializerMap;
     }
@@ -147,6 +148,14 @@ public class DeviceManagementConfigurationPolicyTemplate extends Entity implemen
         return this.backingStore.get("templateFamily");
     }
     /**
+     * Gets the templatePublisher property value. Indicates the publisher of the template.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getTemplatePublisher() {
+        return this.backingStore.get("templatePublisher");
+    }
+    /**
      * Gets the version property value. Template version. Valid values 1 to 2147483647. This property is read-only.
      * @return a {@link Integer}
      */
@@ -172,6 +181,7 @@ public class DeviceManagementConfigurationPolicyTemplate extends Entity implemen
         writer.writeCollectionOfObjectValues("settingTemplates", this.getSettingTemplates());
         writer.writeEnumSetValue("technologies", this.getTechnologies());
         writer.writeEnumValue("templateFamily", this.getTemplateFamily());
+        writer.writeStringValue("templatePublisher", this.getTemplatePublisher());
     }
     /**
      * Sets the allowUnmanagedSettings property value. Allow unmanaged setting templates
@@ -256,6 +266,13 @@ public class DeviceManagementConfigurationPolicyTemplate extends Entity implemen
      */
     public void setTemplateFamily(@jakarta.annotation.Nullable final DeviceManagementConfigurationTemplateFamily value) {
         this.backingStore.set("templateFamily", value);
+    }
+    /**
+     * Sets the templatePublisher property value. Indicates the publisher of the template.
+     * @param value Value to set for the templatePublisher property.
+     */
+    public void setTemplatePublisher(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("templatePublisher", value);
     }
     /**
      * Sets the version property value. Template version. Valid values 1 to 2147483647. This property is read-only.

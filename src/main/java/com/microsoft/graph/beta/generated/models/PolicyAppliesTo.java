@@ -70,7 +70,7 @@ public class PolicyAppliesTo implements AdditionalDataHolder, BackedModel, Parsa
         return deserializerMap;
     }
     /**
-     * Gets the includeDerivedTypes property value. The includeDerivedTypes property
+     * Gets the includeDerivedTypes property value. Indicates whether applicability includes derived resource types. The default is true for resource targets. Action targets use exact matching; omit includeDerivedTypes from the metadata selector for action targets. Read-only.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -94,7 +94,7 @@ public class PolicyAppliesTo implements AdditionalDataHolder, BackedModel, Parsa
         return this.backingStore.get("operations");
     }
     /**
-     * Gets the resourceName property value. The resourceName property
+     * Gets the resourceName property value. The entity type name or fully qualified action name extracted from metadata.selector.resourceName, such as microsoft.graph.application or microsoft.graph.application/microsoft.graph.addPassword. Supports $filter (eq) through rule/appliesTo/resourceName on policy definitions. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -129,7 +129,7 @@ public class PolicyAppliesTo implements AdditionalDataHolder, BackedModel, Parsa
         this.backingStore = value;
     }
     /**
-     * Sets the includeDerivedTypes property value. The includeDerivedTypes property
+     * Sets the includeDerivedTypes property value. Indicates whether applicability includes derived resource types. The default is true for resource targets. Action targets use exact matching; omit includeDerivedTypes from the metadata selector for action targets. Read-only.
      * @param value Value to set for the includeDerivedTypes property.
      */
     public void setIncludeDerivedTypes(@jakarta.annotation.Nullable final Boolean value) {
@@ -150,7 +150,7 @@ public class PolicyAppliesTo implements AdditionalDataHolder, BackedModel, Parsa
         this.backingStore.set("operations", value);
     }
     /**
-     * Sets the resourceName property value. The resourceName property
+     * Sets the resourceName property value. The entity type name or fully qualified action name extracted from metadata.selector.resourceName, such as microsoft.graph.application or microsoft.graph.application/microsoft.graph.addPassword. Supports $filter (eq) through rule/appliesTo/resourceName on policy definitions. Read-only.
      * @param value Value to set for the resourceName property.
      */
     public void setResourceName(@jakarta.annotation.Nullable final String value) {

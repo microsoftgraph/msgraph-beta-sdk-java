@@ -5,7 +5,6 @@ import com.microsoft.graph.beta.models.odataerrors.ODataError;
 import com.microsoft.graph.beta.security.agenticsecurity.sessions.item.agentruns.AgentRunsRequestBuilder;
 import com.microsoft.graph.beta.security.agenticsecurity.sessions.item.cancel.CancelRequestBuilder;
 import com.microsoft.graph.beta.security.agenticsecurity.sessions.item.inputs.InputsRequestBuilder;
-import com.microsoft.graph.beta.security.agenticsecurity.sessions.item.messages.MessagesRequestBuilder;
 import com.microsoft.graph.beta.security.agenticsecurity.sessions.item.outputs.OutputsRequestBuilder;
 import com.microsoft.graph.beta.security.agenticsecurity.sessions.item.playbookdefinition.PlaybookDefinitionRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
@@ -49,14 +48,6 @@ public class InvestigationSessionItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public InputsRequestBuilder inputs() {
         return new InputsRequestBuilder(pathParameters, requestAdapter);
-    }
-    /**
-     * Provides operations to manage the messages property of the microsoft.graph.investigationSession entity.
-     * @return a {@link MessagesRequestBuilder}
-     */
-    @jakarta.annotation.Nonnull
-    public MessagesRequestBuilder messages() {
-        return new MessagesRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to manage the outputs property of the microsoft.graph.investigationSession entity.

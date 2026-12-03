@@ -16,7 +16,8 @@ public enum AppliedConditionalAccessPolicyResult implements ValuedEnum {
     ReportOnlyNotApplied("reportOnlyNotApplied"),
     ReportOnlyInterrupted("reportOnlyInterrupted"),
     NotAppliedAllAppsExclusion("notAppliedAllAppsExclusion"),
-    ReportOnlyNotAppliedAllAppsExclusion("reportOnlyNotAppliedAllAppsExclusion");
+    ReportOnlyNotAppliedAllAppsExclusion("reportOnlyNotAppliedAllAppsExclusion"),
+    NotEnoughInformation("notEnoughInformation");
     public final String value;
     AppliedConditionalAccessPolicyResult(final String value) {
         this.value = value;
@@ -39,6 +40,7 @@ public enum AppliedConditionalAccessPolicyResult implements ValuedEnum {
             case "reportOnlyInterrupted": return ReportOnlyInterrupted;
             case "notAppliedAllAppsExclusion": return NotAppliedAllAppsExclusion;
             case "reportOnlyNotAppliedAllAppsExclusion": return ReportOnlyNotAppliedAllAppsExclusion;
+            case "notEnoughInformation": return NotEnoughInformation;
             default: return null;
         }
     }

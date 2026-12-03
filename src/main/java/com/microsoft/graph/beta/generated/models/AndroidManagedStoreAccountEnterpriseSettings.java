@@ -80,6 +80,7 @@ public class AndroidManagedStoreAccountEnterpriseSettings extends Entity impleme
         deserializerMap.put("companyCodes", (n) -> { this.setCompanyCodes(n.getCollectionOfObjectValues(AndroidEnrollmentCompanyCode::createFromDiscriminatorValue)); });
         deserializerMap.put("deviceOwnerManagementEnabled", (n) -> { this.setDeviceOwnerManagementEnabled(n.getBooleanValue()); });
         deserializerMap.put("enrollmentTarget", (n) -> { this.setEnrollmentTarget(n.getEnumValue(AndroidManagedStoreAccountEnrollmentTarget::forValue)); });
+        deserializerMap.put("googleEnterpriseId", (n) -> { this.setGoogleEnterpriseId(n.getStringValue()); });
         deserializerMap.put("lastAppSyncDateTime", (n) -> { this.setLastAppSyncDateTime(n.getOffsetDateTimeValue()); });
         deserializerMap.put("lastAppSyncStatus", (n) -> { this.setLastAppSyncStatus(n.getEnumValue(AndroidManagedStoreAccountAppSyncStatus::forValue)); });
         deserializerMap.put("lastModifiedDateTime", (n) -> { this.setLastModifiedDateTime(n.getOffsetDateTimeValue()); });
@@ -89,6 +90,14 @@ public class AndroidManagedStoreAccountEnterpriseSettings extends Entity impleme
         deserializerMap.put("ownerUserPrincipalName", (n) -> { this.setOwnerUserPrincipalName(n.getStringValue()); });
         deserializerMap.put("targetGroupIds", (n) -> { this.setTargetGroupIds(n.getCollectionOfPrimitiveValues(String.class)); });
         return deserializerMap;
+    }
+    /**
+     * Gets the googleEnterpriseId property value. The Google enterprise identifier associated with the tenant&apos;s Managed Google Play binding. Read-only.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getGoogleEnterpriseId() {
+        return this.backingStore.get("googleEnterpriseId");
     }
     /**
      * Gets the lastAppSyncDateTime property value. Last completion time for app sync
@@ -209,6 +218,13 @@ public class AndroidManagedStoreAccountEnterpriseSettings extends Entity impleme
      */
     public void setEnrollmentTarget(@jakarta.annotation.Nullable final AndroidManagedStoreAccountEnrollmentTarget value) {
         this.backingStore.set("enrollmentTarget", value);
+    }
+    /**
+     * Sets the googleEnterpriseId property value. The Google enterprise identifier associated with the tenant&apos;s Managed Google Play binding. Read-only.
+     * @param value Value to set for the googleEnterpriseId property.
+     */
+    public void setGoogleEnterpriseId(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("googleEnterpriseId", value);
     }
     /**
      * Sets the lastAppSyncDateTime property value. Last completion time for app sync

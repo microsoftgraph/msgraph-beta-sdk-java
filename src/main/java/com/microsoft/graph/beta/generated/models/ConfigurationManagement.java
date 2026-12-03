@@ -65,6 +65,14 @@ public class ConfigurationManagement extends Entity implements Parsable {
         return this.backingStore.get("configurationSnapshots");
     }
     /**
+     * Gets the configurationTemplates property value. A container for reusable, versioned configuration templates.
+     * @return a {@link java.util.List<ConfigurationTemplate>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<ConfigurationTemplate> getConfigurationTemplates() {
+        return this.backingStore.get("configurationTemplates");
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
@@ -76,6 +84,7 @@ public class ConfigurationManagement extends Entity implements Parsable {
         deserializerMap.put("configurationMonitors", (n) -> { this.setConfigurationMonitors(n.getCollectionOfObjectValues(ConfigurationMonitor::createFromDiscriminatorValue)); });
         deserializerMap.put("configurationSnapshotJobs", (n) -> { this.setConfigurationSnapshotJobs(n.getCollectionOfObjectValues(ConfigurationSnapshotJob::createFromDiscriminatorValue)); });
         deserializerMap.put("configurationSnapshots", (n) -> { this.setConfigurationSnapshots(n.getCollectionOfObjectValues(ConfigurationBaseline::createFromDiscriminatorValue)); });
+        deserializerMap.put("configurationTemplates", (n) -> { this.setConfigurationTemplates(n.getCollectionOfObjectValues(ConfigurationTemplate::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
@@ -90,6 +99,7 @@ public class ConfigurationManagement extends Entity implements Parsable {
         writer.writeCollectionOfObjectValues("configurationMonitors", this.getConfigurationMonitors());
         writer.writeCollectionOfObjectValues("configurationSnapshotJobs", this.getConfigurationSnapshotJobs());
         writer.writeCollectionOfObjectValues("configurationSnapshots", this.getConfigurationSnapshots());
+        writer.writeCollectionOfObjectValues("configurationTemplates", this.getConfigurationTemplates());
     }
     /**
      * Sets the configurationDrifts property value. A container for configuration drift resources.
@@ -125,5 +135,12 @@ public class ConfigurationManagement extends Entity implements Parsable {
      */
     public void setConfigurationSnapshots(@jakarta.annotation.Nullable final java.util.List<ConfigurationBaseline> value) {
         this.backingStore.set("configurationSnapshots", value);
+    }
+    /**
+     * Sets the configurationTemplates property value. A container for reusable, versioned configuration templates.
+     * @param value Value to set for the configurationTemplates property.
+     */
+    public void setConfigurationTemplates(@jakarta.annotation.Nullable final java.util.List<ConfigurationTemplate> value) {
+        this.backingStore.set("configurationTemplates", value);
     }
 }

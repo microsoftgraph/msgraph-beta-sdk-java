@@ -48,7 +48,7 @@ public class ResourcePolicyRule implements AdditionalDataHolder, BackedModel, Pa
         return value;
     }
     /**
-     * Gets the appliesTo property value. The appliesTo property
+     * Gets the appliesTo property value. The resource or action and operations that the policy applies to, extracted from the Rego policy&apos;s metadata.selector. Read-only.
      * @return a {@link PolicyAppliesTo}
      */
     @jakarta.annotation.Nullable
@@ -84,7 +84,7 @@ public class ResourcePolicyRule implements AdditionalDataHolder, BackedModel, Pa
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the policy property value. The policy property
+     * Gets the policy property value. The Rego policy, represented as a JSON-escaped string in JSON requests and responses. Its package name supplies the definition&apos;s unique name and version.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -109,7 +109,7 @@ public class ResourcePolicyRule implements AdditionalDataHolder, BackedModel, Pa
         this.backingStore.set("additionalData", value);
     }
     /**
-     * Sets the appliesTo property value. The appliesTo property
+     * Sets the appliesTo property value. The resource or action and operations that the policy applies to, extracted from the Rego policy&apos;s metadata.selector. Read-only.
      * @param value Value to set for the appliesTo property.
      */
     public void setAppliesTo(@jakarta.annotation.Nullable final PolicyAppliesTo value) {
@@ -131,7 +131,7 @@ public class ResourcePolicyRule implements AdditionalDataHolder, BackedModel, Pa
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the policy property value. The policy property
+     * Sets the policy property value. The Rego policy, represented as a JSON-escaped string in JSON requests and responses. Its package name supplies the definition&apos;s unique name and version.
      * @param value Value to set for the policy property.
      */
     public void setPolicy(@jakarta.annotation.Nullable final String value) {

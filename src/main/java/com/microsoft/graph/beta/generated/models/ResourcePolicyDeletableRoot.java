@@ -25,7 +25,7 @@ public class ResourcePolicyDeletableRoot extends Entity implements Parsable {
         return new ResourcePolicyDeletableRoot();
     }
     /**
-     * Gets the assignments property value. The assignments property
+     * Gets the assignments property value. The deleted assignments retained for 30 days, during which they can be restored.
      * @return a {@link java.util.List<ResourcePolicyAssignment>}
      */
     @jakarta.annotation.Nullable
@@ -33,7 +33,7 @@ public class ResourcePolicyDeletableRoot extends Entity implements Parsable {
         return this.backingStore.get("assignments");
     }
     /**
-     * Gets the definitions property value. The definitions property
+     * Gets the definitions property value. The deleted definitions retained for 30 days, during which they can be restored.
      * @return a {@link java.util.List<ResourcePolicyDefinition>}
      */
     @jakarta.annotation.Nullable
@@ -62,14 +62,14 @@ public class ResourcePolicyDeletableRoot extends Entity implements Parsable {
         writer.writeCollectionOfObjectValues("definitions", this.getDefinitions());
     }
     /**
-     * Sets the assignments property value. The assignments property
+     * Sets the assignments property value. The deleted assignments retained for 30 days, during which they can be restored.
      * @param value Value to set for the assignments property.
      */
     public void setAssignments(@jakarta.annotation.Nullable final java.util.List<ResourcePolicyAssignment> value) {
         this.backingStore.set("assignments", value);
     }
     /**
-     * Sets the definitions property value. The definitions property
+     * Sets the definitions property value. The deleted definitions retained for 30 days, during which they can be restored.
      * @param value Value to set for the definitions property.
      */
     public void setDefinitions(@jakarta.annotation.Nullable final java.util.List<ResourcePolicyDefinition> value) {

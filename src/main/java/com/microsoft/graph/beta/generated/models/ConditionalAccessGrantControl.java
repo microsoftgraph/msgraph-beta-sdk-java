@@ -13,7 +13,8 @@ public enum ConditionalAccessGrantControl implements ValuedEnum {
     CompliantApplication("compliantApplication"),
     PasswordChange("passwordChange"),
     UnknownFutureValue("unknownFutureValue"),
-    RiskRemediation("riskRemediation");
+    RiskRemediation("riskRemediation"),
+    VerifiedID("verifiedID");
     public final String value;
     ConditionalAccessGrantControl(final String value) {
         this.value = value;
@@ -33,6 +34,7 @@ public enum ConditionalAccessGrantControl implements ValuedEnum {
             case "passwordChange": return PasswordChange;
             case "unknownFutureValue": return UnknownFutureValue;
             case "riskRemediation": return RiskRemediation;
+            case "verifiedID": return VerifiedID;
             default: return null;
         }
     }

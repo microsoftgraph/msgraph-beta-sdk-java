@@ -65,7 +65,6 @@ public class InvestigationSession extends Entity implements Parsable {
         deserializerMap.put("initiatedBy", (n) -> { this.setInitiatedBy(n.getObjectValue(InvestigationIdentitySet::createFromDiscriminatorValue)); });
         deserializerMap.put("inputs", (n) -> { this.setInputs(n.getCollectionOfObjectValues(InvestigationInput::createFromDiscriminatorValue)); });
         deserializerMap.put("lastModifiedDateTime", (n) -> { this.setLastModifiedDateTime(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("messages", (n) -> { this.setMessages(n.getCollectionOfObjectValues(InvestigationMessage::createFromDiscriminatorValue)); });
         deserializerMap.put("outputs", (n) -> { this.setOutputs(n.getCollectionOfObjectValues(InvestigationOutput::createFromDiscriminatorValue)); });
         deserializerMap.put("playbookDefinition", (n) -> { this.setPlaybookDefinition(n.getObjectValue(PlaybookDefinition::createFromDiscriminatorValue)); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(LongRunningOperationStatus::forValue)); });
@@ -96,14 +95,6 @@ public class InvestigationSession extends Entity implements Parsable {
     @jakarta.annotation.Nullable
     public OffsetDateTime getLastModifiedDateTime() {
         return this.backingStore.get("lastModifiedDateTime");
-    }
-    /**
-     * Gets the messages property value. Read-only aggregate references to the same investigation messages contained by this session&apos;s agent runs. id maps backend messageId and is unique across the session; the canonical identity belongs to the owning run. The provider preserves owning-run authorization, list/keyed GET with $select and server-driven paging. No direct or deep insert; this schema requirement does not attest runtime implementation.
-     * @return a {@link java.util.List<InvestigationMessage>}
-     */
-    @jakarta.annotation.Nullable
-    public java.util.List<InvestigationMessage> getMessages() {
-        return this.backingStore.get("messages");
     }
     /**
      * Gets the outputs property value. The read-only stored-file outputs owned by this session. Supports list and keyed GET with $select, server-driven paging, and authenticated content downloads.
@@ -154,7 +145,6 @@ public class InvestigationSession extends Entity implements Parsable {
         super.serialize(writer);
         writer.writeCollectionOfObjectValues("agentRuns", this.getAgentRuns());
         writer.writeCollectionOfObjectValues("inputs", this.getInputs());
-        writer.writeCollectionOfObjectValues("messages", this.getMessages());
         writer.writeCollectionOfObjectValues("outputs", this.getOutputs());
         writer.writeObjectValue("playbookDefinition", this.getPlaybookDefinition());
         writer.writeEnumValue("status", this.getStatus());
@@ -200,13 +190,6 @@ public class InvestigationSession extends Entity implements Parsable {
      */
     public void setLastModifiedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("lastModifiedDateTime", value);
-    }
-    /**
-     * Sets the messages property value. Read-only aggregate references to the same investigation messages contained by this session&apos;s agent runs. id maps backend messageId and is unique across the session; the canonical identity belongs to the owning run. The provider preserves owning-run authorization, list/keyed GET with $select and server-driven paging. No direct or deep insert; this schema requirement does not attest runtime implementation.
-     * @param value Value to set for the messages property.
-     */
-    public void setMessages(@jakarta.annotation.Nullable final java.util.List<InvestigationMessage> value) {
-        this.backingStore.set("messages", value);
     }
     /**
      * Sets the outputs property value. The read-only stored-file outputs owned by this session. Supports list and keyed GET with $select, server-driven paging, and authenticated content downloads.

@@ -80,6 +80,22 @@ public class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration i
         return this.backingStore.get("deadlineForQualityUpdatesInDays");
     }
     /**
+     * Gets the deadlineGracePeriodForFeatureUpdatesInDays property value. Number of days after the feature update deadline until restarts occur automatically, with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getDeadlineGracePeriodForFeatureUpdatesInDays() {
+        return this.backingStore.get("deadlineGracePeriodForFeatureUpdatesInDays");
+    }
+    /**
+     * Gets the deadlineGracePeriodForQualityUpdatesInDays property value. Number of days after the quality update deadline until restarts occur automatically, with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getDeadlineGracePeriodForQualityUpdatesInDays() {
+        return this.backingStore.get("deadlineGracePeriodForQualityUpdatesInDays");
+    }
+    /**
      * Gets the deadlineGracePeriodInDays property value. Number of days after deadline until restarts occur automatically with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
      * @return a {@link Integer}
      */
@@ -196,6 +212,8 @@ public class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration i
         deserializerMap.put("businessReadyUpdatesOnly", (n) -> { this.setBusinessReadyUpdatesOnly(n.getEnumValue(WindowsUpdateType::forValue)); });
         deserializerMap.put("deadlineForFeatureUpdatesInDays", (n) -> { this.setDeadlineForFeatureUpdatesInDays(n.getIntegerValue()); });
         deserializerMap.put("deadlineForQualityUpdatesInDays", (n) -> { this.setDeadlineForQualityUpdatesInDays(n.getIntegerValue()); });
+        deserializerMap.put("deadlineGracePeriodForFeatureUpdatesInDays", (n) -> { this.setDeadlineGracePeriodForFeatureUpdatesInDays(n.getIntegerValue()); });
+        deserializerMap.put("deadlineGracePeriodForQualityUpdatesInDays", (n) -> { this.setDeadlineGracePeriodForQualityUpdatesInDays(n.getIntegerValue()); });
         deserializerMap.put("deadlineGracePeriodInDays", (n) -> { this.setDeadlineGracePeriodInDays(n.getIntegerValue()); });
         deserializerMap.put("deliveryOptimizationMode", (n) -> { this.setDeliveryOptimizationMode(n.getEnumValue(WindowsDeliveryOptimizationMode::forValue)); });
         deserializerMap.put("driversExcluded", (n) -> { this.setDriversExcluded(n.getBooleanValue()); });
@@ -212,6 +230,8 @@ public class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration i
         deserializerMap.put("installationSchedule", (n) -> { this.setInstallationSchedule(n.getObjectValue(WindowsUpdateInstallScheduleType::createFromDiscriminatorValue)); });
         deserializerMap.put("microsoftUpdateServiceAllowed", (n) -> { this.setMicrosoftUpdateServiceAllowed(n.getBooleanValue()); });
         deserializerMap.put("postponeRebootUntilAfterDeadline", (n) -> { this.setPostponeRebootUntilAfterDeadline(n.getBooleanValue()); });
+        deserializerMap.put("postponeRebootUntilAfterDeadlineForFeatureUpdates", (n) -> { this.setPostponeRebootUntilAfterDeadlineForFeatureUpdates(n.getEnumValue(Enablement::forValue)); });
+        deserializerMap.put("postponeRebootUntilAfterDeadlineForQualityUpdates", (n) -> { this.setPostponeRebootUntilAfterDeadlineForQualityUpdates(n.getEnumValue(Enablement::forValue)); });
         deserializerMap.put("prereleaseFeatures", (n) -> { this.setPrereleaseFeatures(n.getEnumValue(PrereleaseFeatures::forValue)); });
         deserializerMap.put("qualityUpdatesDeferralPeriodInDays", (n) -> { this.setQualityUpdatesDeferralPeriodInDays(n.getIntegerValue()); });
         deserializerMap.put("qualityUpdatesPaused", (n) -> { this.setQualityUpdatesPaused(n.getBooleanValue()); });
@@ -251,6 +271,22 @@ public class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration i
     @jakarta.annotation.Nullable
     public Boolean getPostponeRebootUntilAfterDeadline() {
         return this.backingStore.get("postponeRebootUntilAfterDeadline");
+    }
+    /**
+     * Gets the postponeRebootUntilAfterDeadlineForFeatureUpdates property value. Possible values of a property
+     * @return a {@link Enablement}
+     */
+    @jakarta.annotation.Nullable
+    public Enablement getPostponeRebootUntilAfterDeadlineForFeatureUpdates() {
+        return this.backingStore.get("postponeRebootUntilAfterDeadlineForFeatureUpdates");
+    }
+    /**
+     * Gets the postponeRebootUntilAfterDeadlineForQualityUpdates property value. Possible values of a property
+     * @return a {@link Enablement}
+     */
+    @jakarta.annotation.Nullable
+    public Enablement getPostponeRebootUntilAfterDeadlineForQualityUpdates() {
+        return this.backingStore.get("postponeRebootUntilAfterDeadlineForQualityUpdates");
     }
     /**
      * Gets the prereleaseFeatures property value. Possible values for pre-release features.
@@ -377,6 +413,8 @@ public class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration i
         writer.writeEnumValue("businessReadyUpdatesOnly", this.getBusinessReadyUpdatesOnly());
         writer.writeIntegerValue("deadlineForFeatureUpdatesInDays", this.getDeadlineForFeatureUpdatesInDays());
         writer.writeIntegerValue("deadlineForQualityUpdatesInDays", this.getDeadlineForQualityUpdatesInDays());
+        writer.writeIntegerValue("deadlineGracePeriodForFeatureUpdatesInDays", this.getDeadlineGracePeriodForFeatureUpdatesInDays());
+        writer.writeIntegerValue("deadlineGracePeriodForQualityUpdatesInDays", this.getDeadlineGracePeriodForQualityUpdatesInDays());
         writer.writeIntegerValue("deadlineGracePeriodInDays", this.getDeadlineGracePeriodInDays());
         writer.writeEnumValue("deliveryOptimizationMode", this.getDeliveryOptimizationMode());
         writer.writeBooleanValue("driversExcluded", this.getDriversExcluded());
@@ -392,6 +430,8 @@ public class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration i
         writer.writeObjectValue("installationSchedule", this.getInstallationSchedule());
         writer.writeBooleanValue("microsoftUpdateServiceAllowed", this.getMicrosoftUpdateServiceAllowed());
         writer.writeBooleanValue("postponeRebootUntilAfterDeadline", this.getPostponeRebootUntilAfterDeadline());
+        writer.writeEnumValue("postponeRebootUntilAfterDeadlineForFeatureUpdates", this.getPostponeRebootUntilAfterDeadlineForFeatureUpdates());
+        writer.writeEnumValue("postponeRebootUntilAfterDeadlineForQualityUpdates", this.getPostponeRebootUntilAfterDeadlineForQualityUpdates());
         writer.writeEnumValue("prereleaseFeatures", this.getPrereleaseFeatures());
         writer.writeIntegerValue("qualityUpdatesDeferralPeriodInDays", this.getQualityUpdatesDeferralPeriodInDays());
         writer.writeBooleanValue("qualityUpdatesPaused", this.getQualityUpdatesPaused());
@@ -447,6 +487,20 @@ public class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration i
      */
     public void setDeadlineForQualityUpdatesInDays(@jakarta.annotation.Nullable final Integer value) {
         this.backingStore.set("deadlineForQualityUpdatesInDays", value);
+    }
+    /**
+     * Sets the deadlineGracePeriodForFeatureUpdatesInDays property value. Number of days after the feature update deadline until restarts occur automatically, with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
+     * @param value Value to set for the deadlineGracePeriodForFeatureUpdatesInDays property.
+     */
+    public void setDeadlineGracePeriodForFeatureUpdatesInDays(@jakarta.annotation.Nullable final Integer value) {
+        this.backingStore.set("deadlineGracePeriodForFeatureUpdatesInDays", value);
+    }
+    /**
+     * Sets the deadlineGracePeriodForQualityUpdatesInDays property value. Number of days after the quality update deadline until restarts occur automatically, with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
+     * @param value Value to set for the deadlineGracePeriodForQualityUpdatesInDays property.
+     */
+    public void setDeadlineGracePeriodForQualityUpdatesInDays(@jakarta.annotation.Nullable final Integer value) {
+        this.backingStore.set("deadlineGracePeriodForQualityUpdatesInDays", value);
     }
     /**
      * Sets the deadlineGracePeriodInDays property value. Number of days after deadline until restarts occur automatically with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
@@ -559,6 +613,20 @@ public class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration i
      */
     public void setPostponeRebootUntilAfterDeadline(@jakarta.annotation.Nullable final Boolean value) {
         this.backingStore.set("postponeRebootUntilAfterDeadline", value);
+    }
+    /**
+     * Sets the postponeRebootUntilAfterDeadlineForFeatureUpdates property value. Possible values of a property
+     * @param value Value to set for the postponeRebootUntilAfterDeadlineForFeatureUpdates property.
+     */
+    public void setPostponeRebootUntilAfterDeadlineForFeatureUpdates(@jakarta.annotation.Nullable final Enablement value) {
+        this.backingStore.set("postponeRebootUntilAfterDeadlineForFeatureUpdates", value);
+    }
+    /**
+     * Sets the postponeRebootUntilAfterDeadlineForQualityUpdates property value. Possible values of a property
+     * @param value Value to set for the postponeRebootUntilAfterDeadlineForQualityUpdates property.
+     */
+    public void setPostponeRebootUntilAfterDeadlineForQualityUpdates(@jakarta.annotation.Nullable final Enablement value) {
+        this.backingStore.set("postponeRebootUntilAfterDeadlineForQualityUpdates", value);
     }
     /**
      * Sets the prereleaseFeatures property value. Possible values for pre-release features.

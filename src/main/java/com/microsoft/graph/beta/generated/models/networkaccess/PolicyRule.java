@@ -38,6 +38,7 @@ public class PolicyRule extends Entity implements Parsable {
                 case "#microsoft.graph.networkaccess.tlsInspectionRule": return new TlsInspectionRule();
                 case "#microsoft.graph.networkaccess.urlDestinationFilteringRule": return new UrlDestinationFilteringRule();
                 case "#microsoft.graph.networkaccess.webCategoryFilteringRule": return new WebCategoryFilteringRule();
+                case "#microsoft.graph.networkaccess.webFilteringRule": return new WebFilteringRule();
             }
         }
         return new PolicyRule();

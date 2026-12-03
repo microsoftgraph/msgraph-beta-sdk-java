@@ -139,6 +139,7 @@ public class Calendar extends Entity implements Parsable {
         deserializerMap.put("multiValueExtendedProperties", (n) -> { this.setMultiValueExtendedProperties(n.getCollectionOfObjectValues(MultiValueLegacyExtendedProperty::createFromDiscriminatorValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("owner", (n) -> { this.setOwner(n.getObjectValue(EmailAddress::createFromDiscriminatorValue)); });
+        deserializerMap.put("sharingLevel", (n) -> { this.setSharingLevel(n.getEnumValue(SharingLevelOfDetails::forValue)); });
         deserializerMap.put("singleValueExtendedProperties", (n) -> { this.setSingleValueExtendedProperties(n.getCollectionOfObjectValues(SingleValueLegacyExtendedProperty::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
@@ -215,6 +216,14 @@ public class Calendar extends Entity implements Parsable {
         return this.backingStore.get("owner");
     }
     /**
+     * Gets the sharingLevel property value. The effective level of calendar event information visible to the current share recipient. This value doesn&apos;t indicate edit or delegate rights. The canViewPrivateItems property controls visibility of private event details separately. Read-only.
+     * @return a {@link SharingLevelOfDetails}
+     */
+    @jakarta.annotation.Nullable
+    public SharingLevelOfDetails getSharingLevel() {
+        return this.backingStore.get("sharingLevel");
+    }
+    /**
      * Gets the singleValueExtendedProperties property value. The collection of single-value extended properties defined for the calendar. Read-only. Nullable.
      * @return a {@link java.util.List<SingleValueLegacyExtendedProperty>}
      */
@@ -249,6 +258,7 @@ public class Calendar extends Entity implements Parsable {
         writer.writeCollectionOfObjectValues("multiValueExtendedProperties", this.getMultiValueExtendedProperties());
         writer.writeStringValue("name", this.getName());
         writer.writeObjectValue("owner", this.getOwner());
+        writer.writeEnumValue("sharingLevel", this.getSharingLevel());
         writer.writeCollectionOfObjectValues("singleValueExtendedProperties", this.getSingleValueExtendedProperties());
     }
     /**
@@ -390,6 +400,13 @@ public class Calendar extends Entity implements Parsable {
      */
     public void setOwner(@jakarta.annotation.Nullable final EmailAddress value) {
         this.backingStore.set("owner", value);
+    }
+    /**
+     * Sets the sharingLevel property value. The effective level of calendar event information visible to the current share recipient. This value doesn&apos;t indicate edit or delegate rights. The canViewPrivateItems property controls visibility of private event details separately. Read-only.
+     * @param value Value to set for the sharingLevel property.
+     */
+    public void setSharingLevel(@jakarta.annotation.Nullable final SharingLevelOfDetails value) {
+        this.backingStore.set("sharingLevel", value);
     }
     /**
      * Sets the singleValueExtendedProperties property value. The collection of single-value extended properties defined for the calendar. Read-only. Nullable.

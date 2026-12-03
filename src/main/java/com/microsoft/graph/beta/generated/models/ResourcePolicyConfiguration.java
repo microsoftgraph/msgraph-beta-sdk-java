@@ -37,7 +37,7 @@ public class ResourcePolicyConfiguration extends Entity implements Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Gets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -45,7 +45,7 @@ public class ResourcePolicyConfiguration extends Entity implements Parsable {
         return this.backingStore.get("lastModifiedDateTime");
     }
     /**
-     * Gets the privilegedReadSetting property value. The privilegedReadSetting property
+     * Gets the privilegedReadSetting property value. The customer-owned application configuration for fetchAsPolicy().
      * @return a {@link PrivilegedReadSetting}
      */
     @jakarta.annotation.Nullable
@@ -62,14 +62,14 @@ public class ResourcePolicyConfiguration extends Entity implements Parsable {
         writer.writeObjectValue("privilegedReadSetting", this.getPrivilegedReadSetting());
     }
     /**
-     * Sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Sets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.
      * @param value Value to set for the lastModifiedDateTime property.
      */
     public void setLastModifiedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("lastModifiedDateTime", value);
     }
     /**
-     * Sets the privilegedReadSetting property value. The privilegedReadSetting property
+     * Sets the privilegedReadSetting property value. The customer-owned application configuration for fetchAsPolicy().
      * @param value Value to set for the privilegedReadSetting property.
      */
     public void setPrivilegedReadSetting(@jakarta.annotation.Nullable final PrivilegedReadSetting value) {

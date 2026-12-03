@@ -1,6 +1,7 @@
 package com.microsoft.graph.beta.admin.configurationmanagement.configurationmonitors.item;
 
 import com.microsoft.graph.beta.admin.configurationmanagement.configurationmonitors.item.baseline.BaselineRequestBuilder;
+import com.microsoft.graph.beta.admin.configurationmanagement.configurationmonitors.item.template.TemplateRequestBuilder;
 import com.microsoft.graph.beta.models.ConfigurationMonitor;
 import com.microsoft.graph.beta.models.odataerrors.ODataError;
 import com.microsoft.kiota.BaseRequestBuilder;
@@ -28,6 +29,14 @@ public class ConfigurationMonitorItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public BaselineRequestBuilder baseline() {
         return new BaselineRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the template property of the microsoft.graph.configurationMonitor entity.
+     * @return a {@link TemplateRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public TemplateRequestBuilder template() {
+        return new TemplateRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Instantiates a new {@link ConfigurationMonitorItemRequestBuilder} and sets the default values.

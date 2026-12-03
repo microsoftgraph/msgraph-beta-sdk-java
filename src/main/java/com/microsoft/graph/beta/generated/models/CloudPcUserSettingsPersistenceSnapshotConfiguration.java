@@ -48,7 +48,7 @@ public class CloudPcUserSettingsPersistenceSnapshotConfiguration implements Addi
         return value;
     }
     /**
-     * Gets the autoSnapshotFrequencyInDays property value. The autoSnapshotFrequencyInDays property
+     * Gets the autoSnapshotFrequencyInDays property value. Indicates how often automatic snapshots are taken, in days. Allowed range is 7 to 30. Default value is 30. Nullable.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -100,7 +100,7 @@ public class CloudPcUserSettingsPersistenceSnapshotConfiguration implements Addi
         this.backingStore.set("additionalData", value);
     }
     /**
-     * Sets the autoSnapshotFrequencyInDays property value. The autoSnapshotFrequencyInDays property
+     * Sets the autoSnapshotFrequencyInDays property value. Indicates how often automatic snapshots are taken, in days. Allowed range is 7 to 30. Default value is 30. Nullable.
      * @param value Value to set for the autoSnapshotFrequencyInDays property.
      */
     public void setAutoSnapshotFrequencyInDays(@jakarta.annotation.Nullable final Integer value) {

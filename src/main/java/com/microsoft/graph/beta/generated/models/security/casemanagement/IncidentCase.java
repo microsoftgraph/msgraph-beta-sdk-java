@@ -107,6 +107,14 @@ public class IncidentCase extends CaseEscaped implements Parsable {
         return this.backingStore.get("dataStreams");
     }
     /**
+     * Gets the description property value. The description of the incident case. Nullable. Separate from summary.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getDescription() {
+        return this.backingStore.get("description");
+    }
+    /**
      * Gets the detectionSources property value. The detection sources that identified the incident. Supports $filter.
      * @return a {@link java.util.List<String>}
      */
@@ -155,6 +163,7 @@ public class IncidentCase extends CaseEscaped implements Parsable {
         deserializerMap.put("cloudScopes", (n) -> { this.setCloudScopes(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("dataSensitivityLabels", (n) -> { this.setDataSensitivityLabels(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("dataStreams", (n) -> { this.setDataStreams(n.getCollectionOfPrimitiveValues(String.class)); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("detectionSources", (n) -> { this.setDetectionSources(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("determination", (n) -> { this.setDetermination(n.getEnumValue(IncidentDetermination::forValue)); });
         deserializerMap.put("dueDateTime", (n) -> { this.setDueDateTime(n.getOffsetDateTimeValue()); });
@@ -367,6 +376,7 @@ public class IncidentCase extends CaseEscaped implements Parsable {
         writer.writeCollectionOfPrimitiveValues("cloudScopes", this.getCloudScopes());
         writer.writeCollectionOfPrimitiveValues("dataSensitivityLabels", this.getDataSensitivityLabels());
         writer.writeCollectionOfPrimitiveValues("dataStreams", this.getDataStreams());
+        writer.writeStringValue("description", this.getDescription());
         writer.writeCollectionOfPrimitiveValues("detectionSources", this.getDetectionSources());
         writer.writeEnumValue("determination", this.getDetermination());
         writer.writeOffsetDateTimeValue("dueDateTime", this.getDueDateTime());
@@ -462,6 +472,13 @@ public class IncidentCase extends CaseEscaped implements Parsable {
      */
     public void setDataStreams(@jakarta.annotation.Nullable final java.util.List<String> value) {
         this.backingStore.set("dataStreams", value);
+    }
+    /**
+     * Sets the description property value. The description of the incident case. Nullable. Separate from summary.
+     * @param value Value to set for the description property.
+     */
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("description", value);
     }
     /**
      * Sets the detectionSources property value. The detection sources that identified the incident. Supports $filter.

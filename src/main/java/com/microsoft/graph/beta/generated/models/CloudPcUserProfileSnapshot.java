@@ -26,7 +26,7 @@ public class CloudPcUserProfileSnapshot extends Entity implements Parsable {
         return new CloudPcUserProfileSnapshot();
     }
     /**
-     * Gets the cloudProfileId property value. The cloudProfileId property
+     * Gets the cloudProfileId property value. Indicates the unique identifier of the user settings persistence profile that this snapshot belongs to. Used to associate a snapshot with its parent profile. Read-only. Not nullable.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -34,7 +34,7 @@ public class CloudPcUserProfileSnapshot extends Entity implements Parsable {
         return this.backingStore.get("cloudProfileId");
     }
     /**
-     * Gets the createdDateTime property value. The createdDateTime property
+     * Gets the createdDateTime property value. Indicates the date and time at which the snapshot was taken. The value can&apos;t be modified and is automatically populated when the snapshot is created. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Not nullable.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -42,7 +42,7 @@ public class CloudPcUserProfileSnapshot extends Entity implements Parsable {
         return this.backingStore.get("createdDateTime");
     }
     /**
-     * Gets the expirationDateTime property value. The expirationDateTime property
+     * Gets the expirationDateTime property value. Indicates the date and time when the snapshot expires and is no longer available for restore or export. The value is automatically calculated by the system. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Nullable.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -66,7 +66,7 @@ public class CloudPcUserProfileSnapshot extends Entity implements Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the lastRestoredDateTime property value. The lastRestoredDateTime property
+     * Gets the lastRestoredDateTime property value. Indicates the date and time when this snapshot was last used for a restore operation. The value is null if the snapshot was never restored. The timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Nullable.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -74,7 +74,7 @@ public class CloudPcUserProfileSnapshot extends Entity implements Parsable {
         return this.backingStore.get("lastRestoredDateTime");
     }
     /**
-     * Gets the snapshotSizeInGB property value. The snapshotSizeInGB property
+     * Gets the snapshotSizeInGB property value. Indicates the size of the snapshot in gigabytes (GB). Read-only. Nullable.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -90,7 +90,7 @@ public class CloudPcUserProfileSnapshot extends Entity implements Parsable {
         return this.backingStore.get("snapshotType");
     }
     /**
-     * Gets the userPrincipalName property value. The userPrincipalName property
+     * Gets the userPrincipalName property value. Indicates the user principal name (UPN) of the user who owns the profile. Example: json@contoso.com. Read-only. Not nullable.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -113,35 +113,35 @@ public class CloudPcUserProfileSnapshot extends Entity implements Parsable {
         writer.writeStringValue("userPrincipalName", this.getUserPrincipalName());
     }
     /**
-     * Sets the cloudProfileId property value. The cloudProfileId property
+     * Sets the cloudProfileId property value. Indicates the unique identifier of the user settings persistence profile that this snapshot belongs to. Used to associate a snapshot with its parent profile. Read-only. Not nullable.
      * @param value Value to set for the cloudProfileId property.
      */
     public void setCloudProfileId(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("cloudProfileId", value);
     }
     /**
-     * Sets the createdDateTime property value. The createdDateTime property
+     * Sets the createdDateTime property value. Indicates the date and time at which the snapshot was taken. The value can&apos;t be modified and is automatically populated when the snapshot is created. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Not nullable.
      * @param value Value to set for the createdDateTime property.
      */
     public void setCreatedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("createdDateTime", value);
     }
     /**
-     * Sets the expirationDateTime property value. The expirationDateTime property
+     * Sets the expirationDateTime property value. Indicates the date and time when the snapshot expires and is no longer available for restore or export. The value is automatically calculated by the system. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Nullable.
      * @param value Value to set for the expirationDateTime property.
      */
     public void setExpirationDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("expirationDateTime", value);
     }
     /**
-     * Sets the lastRestoredDateTime property value. The lastRestoredDateTime property
+     * Sets the lastRestoredDateTime property value. Indicates the date and time when this snapshot was last used for a restore operation. The value is null if the snapshot was never restored. The timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Nullable.
      * @param value Value to set for the lastRestoredDateTime property.
      */
     public void setLastRestoredDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("lastRestoredDateTime", value);
     }
     /**
-     * Sets the snapshotSizeInGB property value. The snapshotSizeInGB property
+     * Sets the snapshotSizeInGB property value. Indicates the size of the snapshot in gigabytes (GB). Read-only. Nullable.
      * @param value Value to set for the snapshotSizeInGB property.
      */
     public void setSnapshotSizeInGB(@jakarta.annotation.Nullable final Integer value) {
@@ -155,7 +155,7 @@ public class CloudPcUserProfileSnapshot extends Entity implements Parsable {
         this.backingStore.set("snapshotType", value);
     }
     /**
-     * Sets the userPrincipalName property value. The userPrincipalName property
+     * Sets the userPrincipalName property value. Indicates the user principal name (UPN) of the user who owns the profile. Example: json@contoso.com. Read-only. Not nullable.
      * @param value Value to set for the userPrincipalName property.
      */
     public void setUserPrincipalName(@jakarta.annotation.Nullable final String value) {

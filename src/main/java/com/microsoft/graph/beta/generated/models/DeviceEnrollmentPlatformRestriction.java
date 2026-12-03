@@ -80,15 +80,24 @@ public class DeviceEnrollmentPlatformRestriction implements AdditionalDataHolder
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
         deserializerMap.put("blockedManufacturers", (n) -> { this.setBlockedManufacturers(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("blockedSkus", (n) -> { this.setBlockedSkus(n.getCollectionOfPrimitiveValues(String.class)); });
+        deserializerMap.put("isServerEnrollmentBlocked", (n) -> { this.setIsServerEnrollmentBlocked(n.getBooleanValue()); });
         deserializerMap.put("@odata.type", (n) -> { this.setOdataType(n.getStringValue()); });
         deserializerMap.put("osMaximumVersion", (n) -> { this.setOsMaximumVersion(n.getStringValue()); });
         deserializerMap.put("osMinimumVersion", (n) -> { this.setOsMinimumVersion(n.getStringValue()); });
         deserializerMap.put("personalDeviceEnrollmentBlocked", (n) -> { this.setPersonalDeviceEnrollmentBlocked(n.getBooleanValue()); });
         deserializerMap.put("platformBlocked", (n) -> { this.setPlatformBlocked(n.getBooleanValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the isServerEnrollmentBlocked property value. Block servers from enrolling
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getIsServerEnrollmentBlocked() {
+        return this.backingStore.get("isServerEnrollmentBlocked");
     }
     /**
      * Gets the @odata.type property value. The OdataType property
@@ -138,6 +147,7 @@ public class DeviceEnrollmentPlatformRestriction implements AdditionalDataHolder
         Objects.requireNonNull(writer);
         writer.writeCollectionOfPrimitiveValues("blockedManufacturers", this.getBlockedManufacturers());
         writer.writeCollectionOfPrimitiveValues("blockedSkus", this.getBlockedSkus());
+        writer.writeBooleanValue("isServerEnrollmentBlocked", this.getIsServerEnrollmentBlocked());
         writer.writeStringValue("@odata.type", this.getOdataType());
         writer.writeStringValue("osMaximumVersion", this.getOsMaximumVersion());
         writer.writeStringValue("osMinimumVersion", this.getOsMinimumVersion());
@@ -173,6 +183,13 @@ public class DeviceEnrollmentPlatformRestriction implements AdditionalDataHolder
      */
     public void setBlockedSkus(@jakarta.annotation.Nullable final java.util.List<String> value) {
         this.backingStore.set("blockedSkus", value);
+    }
+    /**
+     * Sets the isServerEnrollmentBlocked property value. Block servers from enrolling
+     * @param value Value to set for the isServerEnrollmentBlocked property.
+     */
+    public void setIsServerEnrollmentBlocked(@jakarta.annotation.Nullable final Boolean value) {
+        this.backingStore.set("isServerEnrollmentBlocked", value);
     }
     /**
      * Sets the @odata.type property value. The OdataType property

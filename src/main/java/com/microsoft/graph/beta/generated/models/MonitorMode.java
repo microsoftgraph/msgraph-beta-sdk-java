@@ -6,6 +6,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum MonitorMode implements ValuedEnum {
     MonitorOnly("monitorOnly"),
+    ApplyOnce("applyOnce"),
     /** A marker value for members added after the release of this API. */
     UnknownFutureValue("unknownFutureValue");
     public final String value;
@@ -19,6 +20,7 @@ public enum MonitorMode implements ValuedEnum {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
             case "monitorOnly": return MonitorOnly;
+            case "applyOnce": return ApplyOnce;
             case "unknownFutureValue": return UnknownFutureValue;
             default: return null;
         }
