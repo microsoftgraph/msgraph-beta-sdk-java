@@ -156,7 +156,7 @@ public class Group extends DirectoryObject implements Parsable {
         return this.backingStore.get("description");
     }
     /**
-     * Gets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can&apos;t be added as members. You can set this property only for security groups that have isAssignableToRole set to false. The property is read-only for Microsoft 365 groups and groups that have isAssignableToRole set to true. Not nullable. Requires $select to retrieve. Supports $filter (eq). The least privileged permission to read or write this property is Group-NestingSupport.ReadWrite.All.
+     * Gets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can&apos;t be added as members. You can set this property only when you create a security group that has isAssignableToRole set to false. After the group is created, this property is read-only. Not nullable. Requires $select to retrieve. Supports $filter (eq).
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -1027,7 +1027,7 @@ public class Group extends DirectoryObject implements Parsable {
         this.backingStore.set("description", value);
     }
     /**
-     * Sets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can&apos;t be added as members. You can set this property only for security groups that have isAssignableToRole set to false. The property is read-only for Microsoft 365 groups and groups that have isAssignableToRole set to true. Not nullable. Requires $select to retrieve. Supports $filter (eq). The least privileged permission to read or write this property is Group-NestingSupport.ReadWrite.All.
+     * Sets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can&apos;t be added as members. You can set this property only when you create a security group that has isAssignableToRole set to false. After the group is created, this property is read-only. Not nullable. Requires $select to retrieve. Supports $filter (eq).
      * @param value Value to set for the disableNesting property.
      */
     public void setDisableNesting(@jakarta.annotation.Nullable final Boolean value) {

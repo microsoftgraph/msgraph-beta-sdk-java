@@ -244,7 +244,7 @@ public class Security implements AdditionalDataHolder, BackedModel, Parsable {
         return this.backingStore.get("hostSecurityProfiles");
     }
     /**
-     * Gets the huntingSavedFunctions property value. The huntingSavedFunctions property
+     * Gets the huntingSavedFunctions property value. Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
      * @return a {@link java.util.List<HuntingSavedFunction>}
      */
     @jakarta.annotation.Nullable
@@ -603,7 +603,7 @@ public class Security implements AdditionalDataHolder, BackedModel, Parsable {
         this.backingStore.set("hostSecurityProfiles", value);
     }
     /**
-     * Sets the huntingSavedFunctions property value. The huntingSavedFunctions property
+     * Sets the huntingSavedFunctions property value. Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
      * @param value Value to set for the huntingSavedFunctions property.
      */
     public void setHuntingSavedFunctions(@jakarta.annotation.Nullable final java.util.List<HuntingSavedFunction> value) {

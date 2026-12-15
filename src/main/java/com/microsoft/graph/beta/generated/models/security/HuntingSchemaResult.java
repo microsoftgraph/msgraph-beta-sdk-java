@@ -68,7 +68,7 @@ public class HuntingSchemaResult implements AdditionalDataHolder, BackedModel, P
         return deserializerMap;
     }
     /**
-     * Gets the functions property value. Object containing the built-in functions and saved functions available to the user.
+     * Gets the functions property value. Object containing the built-in functions and saved functions available to the caller.
      * @return a {@link HuntingSchemaFunctions}
      */
     @jakarta.annotation.Nullable
@@ -84,7 +84,7 @@ public class HuntingSchemaResult implements AdditionalDataHolder, BackedModel, P
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the tables property value. Collection of advanced hunting tables the user is authorized to query.
+     * Gets the tables property value. Collection of advanced hunting tables the caller is authorized to query.
      * @return a {@link java.util.List<HuntingSchemaTable>}
      */
     @jakarta.annotation.Nullable
@@ -118,7 +118,7 @@ public class HuntingSchemaResult implements AdditionalDataHolder, BackedModel, P
         this.backingStore = value;
     }
     /**
-     * Sets the functions property value. Object containing the built-in functions and saved functions available to the user.
+     * Sets the functions property value. Object containing the built-in functions and saved functions available to the caller.
      * @param value Value to set for the functions property.
      */
     public void setFunctions(@jakarta.annotation.Nullable final HuntingSchemaFunctions value) {
@@ -132,7 +132,7 @@ public class HuntingSchemaResult implements AdditionalDataHolder, BackedModel, P
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the tables property value. Collection of advanced hunting tables the user is authorized to query.
+     * Sets the tables property value. Collection of advanced hunting tables the caller is authorized to query.
      * @param value Value to set for the tables property.
      */
     public void setTables(@jakarta.annotation.Nullable final java.util.List<HuntingSchemaTable> value) {

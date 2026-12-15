@@ -27,7 +27,7 @@ public class HuntingSavedFunction extends Entity implements Parsable {
         return new HuntingSavedFunction();
     }
     /**
-     * Gets the body property value. The body property
+     * Gets the body property value. KQL definition of the function. Omitted from collection responses; use Get to retrieve it.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -35,7 +35,7 @@ public class HuntingSavedFunction extends Entity implements Parsable {
         return this.backingStore.get("body");
     }
     /**
-     * Gets the createdBy property value. The createdBy property
+     * Gets the createdBy property value. Identity of the function&apos;s creator. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -43,7 +43,7 @@ public class HuntingSavedFunction extends Entity implements Parsable {
         return this.backingStore.get("createdBy");
     }
     /**
-     * Gets the description property value. The description property
+     * Gets the description property value. Description of the function.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -81,7 +81,7 @@ public class HuntingSavedFunction extends Entity implements Parsable {
         return this.backingStore.get("functionType");
     }
     /**
-     * Gets the inputParameters property value. The inputParameters property
+     * Gets the inputParameters property value. Input parameter definitions owned by the function. Updated as a collection with the parent function; parameters aren&apos;t independently addressable resources.
      * @return a {@link java.util.List<HuntingSchemaFunctionParameter>}
      */
     @jakarta.annotation.Nullable
@@ -89,7 +89,7 @@ public class HuntingSavedFunction extends Entity implements Parsable {
         return this.backingStore.get("inputParameters");
     }
     /**
-     * Gets the isReadOnly property value. The isReadOnly property
+     * Gets the isReadOnly property value. Indicates whether the function is read-only for the caller. Read-only.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -97,7 +97,7 @@ public class HuntingSavedFunction extends Entity implements Parsable {
         return this.backingStore.get("isReadOnly");
     }
     /**
-     * Gets the isShared property value. The isShared property
+     * Gets the isShared property value. Indicates whether the function is shared with the organization. Set on creation and can&apos;t be changed. Application-only callers must set this property to true when creating a function.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -105,7 +105,7 @@ public class HuntingSavedFunction extends Entity implements Parsable {
         return this.backingStore.get("isShared");
     }
     /**
-     * Gets the lastModifiedBy property value. The lastModifiedBy property
+     * Gets the lastModifiedBy property value. Identity of the last caller to modify the function. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -113,7 +113,7 @@ public class HuntingSavedFunction extends Entity implements Parsable {
         return this.backingStore.get("lastModifiedBy");
     }
     /**
-     * Gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Gets the lastModifiedDateTime property value. Date and time the function was last modified, in ISO 8601 format and UTC. Informational only; not a concurrency token. Read-only.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -121,7 +121,7 @@ public class HuntingSavedFunction extends Entity implements Parsable {
         return this.backingStore.get("lastModifiedDateTime");
     }
     /**
-     * Gets the name property value. The name property
+     * Gets the name property value. Name of the function.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -129,7 +129,7 @@ public class HuntingSavedFunction extends Entity implements Parsable {
         return this.backingStore.get("name");
     }
     /**
-     * Gets the outputColumns property value. The outputColumns property
+     * Gets the outputColumns property value. Output column definitions computed from the KQL body. Columns aren&apos;t independently addressable resources. Read-only.
      * @return a {@link java.util.List<HuntingSchemaTableColumn>}
      */
     @jakarta.annotation.Nullable
@@ -137,7 +137,7 @@ public class HuntingSavedFunction extends Entity implements Parsable {
         return this.backingStore.get("outputColumns");
     }
     /**
-     * Gets the path property value. The path property
+     * Gets the path property value. Folder path used to organize the function.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -145,7 +145,7 @@ public class HuntingSavedFunction extends Entity implements Parsable {
         return this.backingStore.get("path");
     }
     /**
-     * Gets the resourceId property value. The resourceId property
+     * Gets the resourceId property value. Service-generated resource identifier. This value is distinct from the caller-provided id. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -168,21 +168,21 @@ public class HuntingSavedFunction extends Entity implements Parsable {
         writer.writeStringValue("path", this.getPath());
     }
     /**
-     * Sets the body property value. The body property
+     * Sets the body property value. KQL definition of the function. Omitted from collection responses; use Get to retrieve it.
      * @param value Value to set for the body property.
      */
     public void setBody(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("body", value);
     }
     /**
-     * Sets the createdBy property value. The createdBy property
+     * Sets the createdBy property value. Identity of the function&apos;s creator. Read-only.
      * @param value Value to set for the createdBy property.
      */
     public void setCreatedBy(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("createdBy", value);
     }
     /**
-     * Sets the description property value. The description property
+     * Sets the description property value. Description of the function.
      * @param value Value to set for the description property.
      */
     public void setDescription(@jakarta.annotation.Nullable final String value) {
@@ -196,63 +196,63 @@ public class HuntingSavedFunction extends Entity implements Parsable {
         this.backingStore.set("functionType", value);
     }
     /**
-     * Sets the inputParameters property value. The inputParameters property
+     * Sets the inputParameters property value. Input parameter definitions owned by the function. Updated as a collection with the parent function; parameters aren&apos;t independently addressable resources.
      * @param value Value to set for the inputParameters property.
      */
     public void setInputParameters(@jakarta.annotation.Nullable final java.util.List<HuntingSchemaFunctionParameter> value) {
         this.backingStore.set("inputParameters", value);
     }
     /**
-     * Sets the isReadOnly property value. The isReadOnly property
+     * Sets the isReadOnly property value. Indicates whether the function is read-only for the caller. Read-only.
      * @param value Value to set for the isReadOnly property.
      */
     public void setIsReadOnly(@jakarta.annotation.Nullable final Boolean value) {
         this.backingStore.set("isReadOnly", value);
     }
     /**
-     * Sets the isShared property value. The isShared property
+     * Sets the isShared property value. Indicates whether the function is shared with the organization. Set on creation and can&apos;t be changed. Application-only callers must set this property to true when creating a function.
      * @param value Value to set for the isShared property.
      */
     public void setIsShared(@jakarta.annotation.Nullable final Boolean value) {
         this.backingStore.set("isShared", value);
     }
     /**
-     * Sets the lastModifiedBy property value. The lastModifiedBy property
+     * Sets the lastModifiedBy property value. Identity of the last caller to modify the function. Read-only.
      * @param value Value to set for the lastModifiedBy property.
      */
     public void setLastModifiedBy(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("lastModifiedBy", value);
     }
     /**
-     * Sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Sets the lastModifiedDateTime property value. Date and time the function was last modified, in ISO 8601 format and UTC. Informational only; not a concurrency token. Read-only.
      * @param value Value to set for the lastModifiedDateTime property.
      */
     public void setLastModifiedDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("lastModifiedDateTime", value);
     }
     /**
-     * Sets the name property value. The name property
+     * Sets the name property value. Name of the function.
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("name", value);
     }
     /**
-     * Sets the outputColumns property value. The outputColumns property
+     * Sets the outputColumns property value. Output column definitions computed from the KQL body. Columns aren&apos;t independently addressable resources. Read-only.
      * @param value Value to set for the outputColumns property.
      */
     public void setOutputColumns(@jakarta.annotation.Nullable final java.util.List<HuntingSchemaTableColumn> value) {
         this.backingStore.set("outputColumns", value);
     }
     /**
-     * Sets the path property value. The path property
+     * Sets the path property value. Folder path used to organize the function.
      * @param value Value to set for the path property.
      */
     public void setPath(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("path", value);
     }
     /**
-     * Sets the resourceId property value. The resourceId property
+     * Sets the resourceId property value. Service-generated resource identifier. This value is distinct from the caller-provided id. Read-only.
      * @param value Value to set for the resourceId property.
      */
     public void setResourceId(@jakarta.annotation.Nullable final String value) {

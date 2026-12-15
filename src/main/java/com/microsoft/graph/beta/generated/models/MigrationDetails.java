@@ -70,7 +70,7 @@ public class MigrationDetails implements AdditionalDataHolder, BackedModel, Pars
         return deserializerMap;
     }
     /**
-     * Gets the migratedAtDateTime property value. The migratedAtDateTime property
+     * Gets the migratedAtDateTime property value. Date and time of the migration, in UTC. The timestamp uses ISO 8601 format. Read-only.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -86,7 +86,7 @@ public class MigrationDetails implements AdditionalDataHolder, BackedModel, Pars
         return this.backingStore.get("migrationReason");
     }
     /**
-     * Gets the migrationSource property value. The migrationSource property
+     * Gets the migrationSource property value. The source of the migration. Read-only.
      * @return a {@link MigrationSource}
      */
     @jakarta.annotation.Nullable
@@ -129,7 +129,7 @@ public class MigrationDetails implements AdditionalDataHolder, BackedModel, Pars
         this.backingStore = value;
     }
     /**
-     * Sets the migratedAtDateTime property value. The migratedAtDateTime property
+     * Sets the migratedAtDateTime property value. Date and time of the migration, in UTC. The timestamp uses ISO 8601 format. Read-only.
      * @param value Value to set for the migratedAtDateTime property.
      */
     public void setMigratedAtDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
@@ -143,7 +143,7 @@ public class MigrationDetails implements AdditionalDataHolder, BackedModel, Pars
         this.backingStore.set("migrationReason", value);
     }
     /**
-     * Sets the migrationSource property value. The migrationSource property
+     * Sets the migrationSource property value. The source of the migration. Read-only.
      * @param value Value to set for the migrationSource property.
      */
     public void setMigrationSource(@jakarta.annotation.Nullable final MigrationSource value) {
