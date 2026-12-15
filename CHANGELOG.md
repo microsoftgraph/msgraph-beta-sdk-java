@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.69.0](https://github.com/microsoftgraph/msgraph-beta-sdk-java/compare/v6.68.0...v6.69.0) (2026-12-15)
+
+
+### Features
+
+* update beta generated models and request builders ([#1457](https://github.com/microsoftgraph/msgraph-beta-sdk-java/issues/1457)) ([06b8658](https://github.com/microsoftgraph/msgraph-beta-sdk-java/commit/06b865859986a4d9c578a9a8a5dff4d8c3ebd4ee))
+
 ## [6.68.0](https://github.com/microsoftgraph/msgraph-beta-sdk-java/compare/v6.67.1...v6.68.0) (2026-12-03)
 
 
