@@ -7,6 +7,7 @@ import com.microsoft.graph.beta.groups.item.team.primarychannel.doesuserhaveacce
 import com.microsoft.graph.beta.groups.item.team.primarychannel.enabledapps.EnabledAppsRequestBuilder;
 import com.microsoft.graph.beta.groups.item.team.primarychannel.filesfolder.FilesFolderRequestBuilder;
 import com.microsoft.graph.beta.groups.item.team.primarychannel.joinedusers.JoinedUsersRequestBuilder;
+import com.microsoft.graph.beta.groups.item.team.primarychannel.joinrequests.JoinRequestsRequestBuilder;
 import com.microsoft.graph.beta.groups.item.team.primarychannel.members.MembersRequestBuilder;
 import com.microsoft.graph.beta.groups.item.team.primarychannel.messages.MessagesRequestBuilder;
 import com.microsoft.graph.beta.groups.item.team.primarychannel.planner.PlannerRequestBuilder;
@@ -92,6 +93,14 @@ public class PrimaryChannelRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public JoinedUsersRequestBuilder joinedUsers() {
         return new JoinedUsersRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the joinRequests property of the microsoft.graph.channel entity.
+     * @return a {@link JoinRequestsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public JoinRequestsRequestBuilder joinRequests() {
+        return new JoinRequestsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to manage the members property of the microsoft.graph.channel entity.

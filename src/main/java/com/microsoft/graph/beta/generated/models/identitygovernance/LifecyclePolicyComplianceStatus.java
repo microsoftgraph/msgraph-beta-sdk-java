@@ -8,7 +8,8 @@ public enum LifecyclePolicyComplianceStatus implements ValuedEnum {
     NotEvaluated("notEvaluated"),
     Compliant("compliant"),
     NonCompliant("nonCompliant"),
-    UnknownFutureValue("unknownFutureValue");
+    UnknownFutureValue("unknownFutureValue"),
+    Warning("warning");
     public final String value;
     LifecyclePolicyComplianceStatus(final String value) {
         this.value = value;
@@ -23,6 +24,7 @@ public enum LifecyclePolicyComplianceStatus implements ValuedEnum {
             case "compliant": return Compliant;
             case "nonCompliant": return NonCompliant;
             case "unknownFutureValue": return UnknownFutureValue;
+            case "warning": return Warning;
             default: return null;
         }
     }

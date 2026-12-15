@@ -461,6 +461,14 @@ public class DeviceManagement extends Entity implements Parsable {
         return this.backingStore.get("deviceEnrollmentConfigurations");
     }
     /**
+     * Gets the deviceESimStatuses property value. The collection of eSIM statuses for managed devices.
+     * @return a {@link java.util.List<DeviceESimStatus>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<DeviceESimStatus> getDeviceESimStatuses() {
+        return this.backingStore.get("deviceESimStatuses");
+    }
+    /**
      * Gets the deviceHealthScripts property value. The list of device health scripts associated with the tenant.
      * @return a {@link java.util.List<DeviceHealthScript>}
      */
@@ -617,6 +625,7 @@ public class DeviceManagement extends Entity implements Parsable {
         deserializerMap.put("deviceConfigurationUserStateSummaries", (n) -> { this.setDeviceConfigurationUserStateSummaries(n.getObjectValue(DeviceConfigurationUserStateSummary::createFromDiscriminatorValue)); });
         deserializerMap.put("deviceCustomAttributeShellScripts", (n) -> { this.setDeviceCustomAttributeShellScripts(n.getCollectionOfObjectValues(DeviceCustomAttributeShellScript::createFromDiscriminatorValue)); });
         deserializerMap.put("deviceEnrollmentConfigurations", (n) -> { this.setDeviceEnrollmentConfigurations(n.getCollectionOfObjectValues(DeviceEnrollmentConfiguration::createFromDiscriminatorValue)); });
+        deserializerMap.put("deviceESimStatuses", (n) -> { this.setDeviceESimStatuses(n.getCollectionOfObjectValues(DeviceESimStatus::createFromDiscriminatorValue)); });
         deserializerMap.put("deviceHealthScripts", (n) -> { this.setDeviceHealthScripts(n.getCollectionOfObjectValues(DeviceHealthScript::createFromDiscriminatorValue)); });
         deserializerMap.put("deviceManagementPartners", (n) -> { this.setDeviceManagementPartners(n.getCollectionOfObjectValues(DeviceManagementPartner::createFromDiscriminatorValue)); });
         deserializerMap.put("deviceManagementScripts", (n) -> { this.setDeviceManagementScripts(n.getCollectionOfObjectValues(DeviceManagementScript::createFromDiscriminatorValue)); });
@@ -1834,6 +1843,7 @@ public class DeviceManagement extends Entity implements Parsable {
         writer.writeObjectValue("deviceConfigurationUserStateSummaries", this.getDeviceConfigurationUserStateSummaries());
         writer.writeCollectionOfObjectValues("deviceCustomAttributeShellScripts", this.getDeviceCustomAttributeShellScripts());
         writer.writeCollectionOfObjectValues("deviceEnrollmentConfigurations", this.getDeviceEnrollmentConfigurations());
+        writer.writeCollectionOfObjectValues("deviceESimStatuses", this.getDeviceESimStatuses());
         writer.writeCollectionOfObjectValues("deviceHealthScripts", this.getDeviceHealthScripts());
         writer.writeCollectionOfObjectValues("deviceManagementPartners", this.getDeviceManagementPartners());
         writer.writeCollectionOfObjectValues("deviceManagementScripts", this.getDeviceManagementScripts());
@@ -2348,6 +2358,13 @@ public class DeviceManagement extends Entity implements Parsable {
      */
     public void setDeviceEnrollmentConfigurations(@jakarta.annotation.Nullable final java.util.List<DeviceEnrollmentConfiguration> value) {
         this.backingStore.set("deviceEnrollmentConfigurations", value);
+    }
+    /**
+     * Sets the deviceESimStatuses property value. The collection of eSIM statuses for managed devices.
+     * @param value Value to set for the deviceESimStatuses property.
+     */
+    public void setDeviceESimStatuses(@jakarta.annotation.Nullable final java.util.List<DeviceESimStatus> value) {
+        this.backingStore.set("deviceESimStatuses", value);
     }
     /**
      * Sets the deviceHealthScripts property value. The list of device health scripts associated with the tenant.

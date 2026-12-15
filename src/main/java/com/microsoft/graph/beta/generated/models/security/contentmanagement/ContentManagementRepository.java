@@ -29,7 +29,7 @@ public class ContentManagementRepository extends Entity implements Parsable {
         return new ContentManagementRepository();
     }
     /**
-     * Gets the contentTypes property value. Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook. Use the Prefer: include-unknown-enum-members request header to get defenderWorkbook.
+     * Gets the contentTypes property value. Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration. Use the Prefer: include-unknown-enum-members request header to get the following value or values in this evolvable enum: defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration.
      * @return a {@link java.util.List<RepositoryContentType>}
      */
     @jakarta.annotation.Nullable
@@ -161,7 +161,7 @@ public class ContentManagementRepository extends Entity implements Parsable {
         writer.writeObjectValue("sourceLocation", this.getSourceLocation());
     }
     /**
-     * Sets the contentTypes property value. Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook. Use the Prefer: include-unknown-enum-members request header to get defenderWorkbook.
+     * Sets the contentTypes property value. Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration. Use the Prefer: include-unknown-enum-members request header to get the following value or values in this evolvable enum: defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration.
      * @param value Value to set for the contentTypes property.
      */
     public void setContentTypes(@jakarta.annotation.Nullable final java.util.List<RepositoryContentType> value) {

@@ -6,6 +6,7 @@ import com.microsoft.graph.beta.identity.conditionalaccess.authenticationstrengt
 import com.microsoft.graph.beta.identity.conditionalaccess.deleteditems.DeletedItemsRequestBuilder;
 import com.microsoft.graph.beta.identity.conditionalaccess.evaluate.EvaluateRequestBuilder;
 import com.microsoft.graph.beta.identity.conditionalaccess.namedlocations.NamedLocationsRequestBuilder;
+import com.microsoft.graph.beta.identity.conditionalaccess.plans.PlansRequestBuilder;
 import com.microsoft.graph.beta.identity.conditionalaccess.policies.PoliciesRequestBuilder;
 import com.microsoft.graph.beta.identity.conditionalaccess.settings.SettingsRequestBuilder;
 import com.microsoft.graph.beta.identity.conditionalaccess.templates.TemplatesRequestBuilder;
@@ -68,6 +69,14 @@ public class ConditionalAccessRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public NamedLocationsRequestBuilder namedLocations() {
         return new NamedLocationsRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the plans property of the microsoft.graph.conditionalAccessRoot entity.
+     * @return a {@link PlansRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public PlansRequestBuilder plans() {
+        return new PlansRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to manage the policies property of the microsoft.graph.conditionalAccessRoot entity.

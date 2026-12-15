@@ -73,6 +73,14 @@ public class ConfigurationManagement extends Entity implements Parsable {
         return this.backingStore.get("configurationTemplates");
     }
     /**
+     * Gets the externalTenants property value. The externalTenants property
+     * @return a {@link ExternalTenants}
+     */
+    @jakarta.annotation.Nullable
+    public ExternalTenants getExternalTenants() {
+        return this.backingStore.get("externalTenants");
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
@@ -85,6 +93,7 @@ public class ConfigurationManagement extends Entity implements Parsable {
         deserializerMap.put("configurationSnapshotJobs", (n) -> { this.setConfigurationSnapshotJobs(n.getCollectionOfObjectValues(ConfigurationSnapshotJob::createFromDiscriminatorValue)); });
         deserializerMap.put("configurationSnapshots", (n) -> { this.setConfigurationSnapshots(n.getCollectionOfObjectValues(ConfigurationBaseline::createFromDiscriminatorValue)); });
         deserializerMap.put("configurationTemplates", (n) -> { this.setConfigurationTemplates(n.getCollectionOfObjectValues(ConfigurationTemplate::createFromDiscriminatorValue)); });
+        deserializerMap.put("externalTenants", (n) -> { this.setExternalTenants(n.getObjectValue(ExternalTenants::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
@@ -100,6 +109,7 @@ public class ConfigurationManagement extends Entity implements Parsable {
         writer.writeCollectionOfObjectValues("configurationSnapshotJobs", this.getConfigurationSnapshotJobs());
         writer.writeCollectionOfObjectValues("configurationSnapshots", this.getConfigurationSnapshots());
         writer.writeCollectionOfObjectValues("configurationTemplates", this.getConfigurationTemplates());
+        writer.writeObjectValue("externalTenants", this.getExternalTenants());
     }
     /**
      * Sets the configurationDrifts property value. A container for configuration drift resources.
@@ -142,5 +152,12 @@ public class ConfigurationManagement extends Entity implements Parsable {
      */
     public void setConfigurationTemplates(@jakarta.annotation.Nullable final java.util.List<ConfigurationTemplate> value) {
         this.backingStore.set("configurationTemplates", value);
+    }
+    /**
+     * Sets the externalTenants property value. The externalTenants property
+     * @param value Value to set for the externalTenants property.
+     */
+    public void setExternalTenants(@jakarta.annotation.Nullable final ExternalTenants value) {
+        this.backingStore.set("externalTenants", value);
     }
 }

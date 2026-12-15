@@ -6,6 +6,7 @@ import com.microsoft.graph.beta.admin.configurationmanagement.configurationmonit
 import com.microsoft.graph.beta.admin.configurationmanagement.configurationsnapshotjobs.ConfigurationSnapshotJobsRequestBuilder;
 import com.microsoft.graph.beta.admin.configurationmanagement.configurationsnapshots.ConfigurationSnapshotsRequestBuilder;
 import com.microsoft.graph.beta.admin.configurationmanagement.configurationtemplates.ConfigurationTemplatesRequestBuilder;
+import com.microsoft.graph.beta.admin.configurationmanagement.externaltenants.ExternalTenantsRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.RequestAdapter;
 import java.util.HashMap;
@@ -62,6 +63,14 @@ public class ConfigurationManagementRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public ConfigurationTemplatesRequestBuilder configurationTemplates() {
         return new ConfigurationTemplatesRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the externalTenants property of the microsoft.graph.configurationManagement entity.
+     * @return a {@link ExternalTenantsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public ExternalTenantsRequestBuilder externalTenants() {
+        return new ExternalTenantsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Instantiates a new {@link ConfigurationManagementRequestBuilder} and sets the default values.

@@ -104,6 +104,7 @@ public class Team extends Entity implements Parsable {
         deserializerMap.put("internalId", (n) -> { this.setInternalId(n.getStringValue()); });
         deserializerMap.put("isArchived", (n) -> { this.setIsArchived(n.getBooleanValue()); });
         deserializerMap.put("isMembershipLimitedToOwners", (n) -> { this.setIsMembershipLimitedToOwners(n.getBooleanValue()); });
+        deserializerMap.put("joinRequests", (n) -> { this.setJoinRequests(n.getCollectionOfObjectValues(TeamJoinRequest::createFromDiscriminatorValue)); });
         deserializerMap.put("members", (n) -> { this.setMembers(n.getCollectionOfObjectValues(ConversationMember::createFromDiscriminatorValue)); });
         deserializerMap.put("memberSettings", (n) -> { this.setMemberSettings(n.getObjectValue(TeamMemberSettings::createFromDiscriminatorValue)); });
         deserializerMap.put("messagingSettings", (n) -> { this.setMessagingSettings(n.getObjectValue(TeamMessagingSettings::createFromDiscriminatorValue)); });
@@ -194,6 +195,14 @@ public class Team extends Entity implements Parsable {
     @jakarta.annotation.Nullable
     public Boolean getIsMembershipLimitedToOwners() {
         return this.backingStore.get("isMembershipLimitedToOwners");
+    }
+    /**
+     * Gets the joinRequests property value. The joinRequests property
+     * @return a {@link java.util.List<TeamJoinRequest>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<TeamJoinRequest> getJoinRequests() {
+        return this.backingStore.get("joinRequests");
     }
     /**
      * Gets the members property value. Members and owners of the team.
@@ -354,6 +363,7 @@ public class Team extends Entity implements Parsable {
         writer.writeStringValue("internalId", this.getInternalId());
         writer.writeBooleanValue("isArchived", this.getIsArchived());
         writer.writeBooleanValue("isMembershipLimitedToOwners", this.getIsMembershipLimitedToOwners());
+        writer.writeCollectionOfObjectValues("joinRequests", this.getJoinRequests());
         writer.writeCollectionOfObjectValues("members", this.getMembers());
         writer.writeObjectValue("memberSettings", this.getMemberSettings());
         writer.writeObjectValue("messagingSettings", this.getMessagingSettings());
@@ -483,6 +493,13 @@ public class Team extends Entity implements Parsable {
      */
     public void setIsMembershipLimitedToOwners(@jakarta.annotation.Nullable final Boolean value) {
         this.backingStore.set("isMembershipLimitedToOwners", value);
+    }
+    /**
+     * Sets the joinRequests property value. The joinRequests property
+     * @param value Value to set for the joinRequests property.
+     */
+    public void setJoinRequests(@jakarta.annotation.Nullable final java.util.List<TeamJoinRequest> value) {
+        this.backingStore.set("joinRequests", value);
     }
     /**
      * Sets the members property value. Members and owners of the team.

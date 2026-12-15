@@ -38,6 +38,8 @@ public class WinGetApp extends MobileApp implements Parsable {
         deserializerMap.put("installExperience", (n) -> { this.setInstallExperience(n.getObjectValue(WinGetAppInstallExperience::createFromDiscriminatorValue)); });
         deserializerMap.put("manifestHash", (n) -> { this.setManifestHash(n.getStringValue()); });
         deserializerMap.put("packageIdentifier", (n) -> { this.setPackageIdentifier(n.getStringValue()); });
+        deserializerMap.put("repositoryDetail", (n) -> { this.setRepositoryDetail(n.getStringValue()); });
+        deserializerMap.put("repositoryType", (n) -> { this.setRepositoryType(n.getEnumValue(WinGetRepositoryType::forValue)); });
         return deserializerMap;
     }
     /**
@@ -65,6 +67,22 @@ public class WinGetApp extends MobileApp implements Parsable {
         return this.backingStore.get("packageIdentifier");
     }
     /**
+     * Gets the repositoryDetail property value. Additional repository-specific information interpreted according to repositoryType. For microsoftStore, this is a two-character market code, such as US. For windowsPackageManagerCommunity, this property is not used and is null.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getRepositoryDetail() {
+        return this.backingStore.get("repositoryDetail");
+    }
+    /**
+     * Gets the repositoryType property value. The source repository type for a WinGet app.
+     * @return a {@link WinGetRepositoryType}
+     */
+    @jakarta.annotation.Nullable
+    public WinGetRepositoryType getRepositoryType() {
+        return this.backingStore.get("repositoryType");
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -74,6 +92,8 @@ public class WinGetApp extends MobileApp implements Parsable {
         writer.writeObjectValue("installExperience", this.getInstallExperience());
         writer.writeStringValue("manifestHash", this.getManifestHash());
         writer.writeStringValue("packageIdentifier", this.getPackageIdentifier());
+        writer.writeStringValue("repositoryDetail", this.getRepositoryDetail());
+        writer.writeEnumValue("repositoryType", this.getRepositoryType());
     }
     /**
      * Sets the installExperience property value. The install experience settings associated with this application, which are used to ensure the desired install experiences on the target device are taken into account. This includes the account type (System or User) that actions should be run as on target devices. Required at creation time.
@@ -95,5 +115,19 @@ public class WinGetApp extends MobileApp implements Parsable {
      */
     public void setPackageIdentifier(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("packageIdentifier", value);
+    }
+    /**
+     * Sets the repositoryDetail property value. Additional repository-specific information interpreted according to repositoryType. For microsoftStore, this is a two-character market code, such as US. For windowsPackageManagerCommunity, this property is not used and is null.
+     * @param value Value to set for the repositoryDetail property.
+     */
+    public void setRepositoryDetail(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("repositoryDetail", value);
+    }
+    /**
+     * Sets the repositoryType property value. The source repository type for a WinGet app.
+     * @param value Value to set for the repositoryType property.
+     */
+    public void setRepositoryType(@jakarta.annotation.Nullable final WinGetRepositoryType value) {
+        this.backingStore.set("repositoryType", value);
     }
 }

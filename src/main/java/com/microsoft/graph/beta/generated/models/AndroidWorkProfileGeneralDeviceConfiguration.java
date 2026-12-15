@@ -53,6 +53,7 @@ public class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfigur
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(super.getFieldDeserializers());
         deserializerMap.put("allowedGoogleAccountDomains", (n) -> { this.setAllowedGoogleAccountDomains(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("blockUnifiedPasswordForWorkProfile", (n) -> { this.setBlockUnifiedPasswordForWorkProfile(n.getBooleanValue()); });
+        deserializerMap.put("isAppInventoryCollectionEnabled", (n) -> { this.setIsAppInventoryCollectionEnabled(n.getBooleanValue()); });
         deserializerMap.put("passwordBlockFaceUnlock", (n) -> { this.setPasswordBlockFaceUnlock(n.getBooleanValue()); });
         deserializerMap.put("passwordBlockFingerprintUnlock", (n) -> { this.setPasswordBlockFingerprintUnlock(n.getBooleanValue()); });
         deserializerMap.put("passwordBlockIrisUnlock", (n) -> { this.setPasswordBlockIrisUnlock(n.getBooleanValue()); });
@@ -101,6 +102,14 @@ public class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfigur
         deserializerMap.put("workProfileRequiredPasswordComplexity", (n) -> { this.setWorkProfileRequiredPasswordComplexity(n.getEnumValue(AndroidRequiredPasswordComplexity::forValue)); });
         deserializerMap.put("workProfileRequirePassword", (n) -> { this.setWorkProfileRequirePassword(n.getBooleanValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the isAppInventoryCollectionEnabled property value. Indicates whether Intune collects and reports inventory for apps installed in the work profile. When true, Intune collects work profile app inventory and system or OEM-preinstalled apps exposed by Android. Apps installed in the personal profile are never collected. The default is false.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getIsAppInventoryCollectionEnabled() {
+        return this.backingStore.get("isAppInventoryCollectionEnabled");
     }
     /**
      * Gets the passwordBlockFaceUnlock property value. Indicates whether or not to block face unlock.
@@ -487,6 +496,7 @@ public class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfigur
         super.serialize(writer);
         writer.writeCollectionOfPrimitiveValues("allowedGoogleAccountDomains", this.getAllowedGoogleAccountDomains());
         writer.writeBooleanValue("blockUnifiedPasswordForWorkProfile", this.getBlockUnifiedPasswordForWorkProfile());
+        writer.writeBooleanValue("isAppInventoryCollectionEnabled", this.getIsAppInventoryCollectionEnabled());
         writer.writeBooleanValue("passwordBlockFaceUnlock", this.getPasswordBlockFaceUnlock());
         writer.writeBooleanValue("passwordBlockFingerprintUnlock", this.getPasswordBlockFingerprintUnlock());
         writer.writeBooleanValue("passwordBlockIrisUnlock", this.getPasswordBlockIrisUnlock());
@@ -548,6 +558,13 @@ public class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfigur
      */
     public void setBlockUnifiedPasswordForWorkProfile(@jakarta.annotation.Nullable final Boolean value) {
         this.backingStore.set("blockUnifiedPasswordForWorkProfile", value);
+    }
+    /**
+     * Sets the isAppInventoryCollectionEnabled property value. Indicates whether Intune collects and reports inventory for apps installed in the work profile. When true, Intune collects work profile app inventory and system or OEM-preinstalled apps exposed by Android. Apps installed in the personal profile are never collected. The default is false.
+     * @param value Value to set for the isAppInventoryCollectionEnabled property.
+     */
+    public void setIsAppInventoryCollectionEnabled(@jakarta.annotation.Nullable final Boolean value) {
+        this.backingStore.set("isAppInventoryCollectionEnabled", value);
     }
     /**
      * Sets the passwordBlockFaceUnlock property value. Indicates whether or not to block face unlock.

@@ -84,7 +84,7 @@ public class HuntingSchemaFunctions implements AdditionalDataHolder, BackedModel
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the savedFunctions property value. Custom functions created by users, including shared functions accessible to all tenant users and personal functions visible only to their creator.
+     * Gets the savedFunctions property value. Custom functions available to the caller. Delegated access includes tenant-shared functions and the signed-in user&apos;s personal functions. Application-only access includes tenant-shared functions, not private user functions.
      * @return a {@link java.util.List<HuntingSchemaSavedFunction>}
      */
     @jakarta.annotation.Nullable
@@ -132,7 +132,7 @@ public class HuntingSchemaFunctions implements AdditionalDataHolder, BackedModel
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the savedFunctions property value. Custom functions created by users, including shared functions accessible to all tenant users and personal functions visible only to their creator.
+     * Sets the savedFunctions property value. Custom functions available to the caller. Delegated access includes tenant-shared functions and the signed-in user&apos;s personal functions. Application-only access includes tenant-shared functions, not private user functions.
      * @param value Value to set for the savedFunctions property.
      */
     public void setSavedFunctions(@jakarta.annotation.Nullable final java.util.List<HuntingSchemaSavedFunction> value) {

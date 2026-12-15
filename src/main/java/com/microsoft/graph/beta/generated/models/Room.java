@@ -89,6 +89,7 @@ public class Room extends Place implements Parsable {
         deserializerMap.put("floorLabel", (n) -> { this.setFloorLabel(n.getStringValue()); });
         deserializerMap.put("floorNumber", (n) -> { this.setFloorNumber(n.getIntegerValue()); });
         deserializerMap.put("isTeamsEnabled", (n) -> { this.setIsTeamsEnabled(n.getBooleanValue()); });
+        deserializerMap.put("mode", (n) -> { this.setMode(n.getObjectValue(PlaceMode::createFromDiscriminatorValue)); });
         deserializerMap.put("nickname", (n) -> { this.setNickname(n.getStringValue()); });
         deserializerMap.put("teamsEnabledState", (n) -> { this.setTeamsEnabledState(n.getEnumValue(PlaceFeatureEnablement::forValue)); });
         deserializerMap.put("videoDeviceName", (n) -> { this.setVideoDeviceName(n.getStringValue()); });
@@ -117,6 +118,14 @@ public class Room extends Place implements Parsable {
     @jakarta.annotation.Nullable
     public Boolean getIsTeamsEnabled() {
         return this.backingStore.get("isTeamsEnabled");
+    }
+    /**
+     * Gets the mode property value. The mode property
+     * @return a {@link PlaceMode}
+     */
+    @jakarta.annotation.Nullable
+    public PlaceMode getMode() {
+        return this.backingStore.get("mode");
     }
     /**
      * Gets the nickname property value. A short, friendly name for the room, often used for easier identification or display in UI.
@@ -158,6 +167,7 @@ public class Room extends Place implements Parsable {
         writer.writeStringValue("floorLabel", this.getFloorLabel());
         writer.writeIntegerValue("floorNumber", this.getFloorNumber());
         writer.writeBooleanValue("isTeamsEnabled", this.getIsTeamsEnabled());
+        writer.writeObjectValue("mode", this.getMode());
         writer.writeStringValue("nickname", this.getNickname());
         writer.writeEnumValue("teamsEnabledState", this.getTeamsEnabledState());
         writer.writeStringValue("videoDeviceName", this.getVideoDeviceName());
@@ -224,6 +234,13 @@ public class Room extends Place implements Parsable {
      */
     public void setIsTeamsEnabled(@jakarta.annotation.Nullable final Boolean value) {
         this.backingStore.set("isTeamsEnabled", value);
+    }
+    /**
+     * Sets the mode property value. The mode property
+     * @param value Value to set for the mode property.
+     */
+    public void setMode(@jakarta.annotation.Nullable final PlaceMode value) {
+        this.backingStore.set("mode", value);
     }
     /**
      * Sets the nickname property value. A short, friendly name for the room, often used for easier identification or display in UI.

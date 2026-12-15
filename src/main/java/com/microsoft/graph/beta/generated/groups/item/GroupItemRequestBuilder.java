@@ -41,6 +41,7 @@ import com.microsoft.graph.beta.groups.item.retryserviceprovisioning.RetryServic
 import com.microsoft.graph.beta.groups.item.serviceprovisioningerrors.ServiceProvisioningErrorsRequestBuilder;
 import com.microsoft.graph.beta.groups.item.settings.SettingsRequestBuilder;
 import com.microsoft.graph.beta.groups.item.sites.SitesRequestBuilder;
+import com.microsoft.graph.beta.groups.item.sponsorof.SponsorOfRequestBuilder;
 import com.microsoft.graph.beta.groups.item.subscribebymail.SubscribeByMailRequestBuilder;
 import com.microsoft.graph.beta.groups.item.team.TeamRequestBuilder;
 import com.microsoft.graph.beta.groups.item.threads.ThreadsRequestBuilder;
@@ -395,6 +396,14 @@ public class GroupItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public SitesRequestBuilder sites() {
         return new SitesRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the sponsorOf property of the microsoft.graph.group entity.
+     * @return a {@link SponsorOfRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public SponsorOfRequestBuilder sponsorOf() {
+        return new SponsorOfRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to call the subscribeByMail method.

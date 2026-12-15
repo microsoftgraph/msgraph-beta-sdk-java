@@ -48,6 +48,7 @@ public class GovernanceRequest extends Entity implements Parsable {
         deserializerMap.put("governingTenantName", (n) -> { this.setGoverningTenantName(n.getStringValue()); });
         deserializerMap.put("policySnapshot", (n) -> { this.setPolicySnapshot(n.getObjectValue(RelationshipPolicy::createFromDiscriminatorValue)); });
         deserializerMap.put("requestDateTime", (n) -> { this.setRequestDateTime(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("requestType", (n) -> { this.setRequestType(n.getEnumValue(GovernanceRequestType::forValue)); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(RequestStatus::forValue)); });
         return deserializerMap;
     }
@@ -108,6 +109,14 @@ public class GovernanceRequest extends Entity implements Parsable {
         return this.backingStore.get("requestDateTime");
     }
     /**
+     * Gets the requestType property value. The requestType property
+     * @return a {@link GovernanceRequestType}
+     */
+    @jakarta.annotation.Nullable
+    public GovernanceRequestType getRequestType() {
+        return this.backingStore.get("requestType");
+    }
+    /**
      * Gets the status property value. The status property
      * @return a {@link RequestStatus}
      */
@@ -130,6 +139,7 @@ public class GovernanceRequest extends Entity implements Parsable {
         writer.writeStringValue("governingTenantName", this.getGoverningTenantName());
         writer.writeObjectValue("policySnapshot", this.getPolicySnapshot());
         writer.writeOffsetDateTimeValue("requestDateTime", this.getRequestDateTime());
+        writer.writeEnumValue("requestType", this.getRequestType());
         writer.writeEnumValue("status", this.getStatus());
     }
     /**
@@ -187,6 +197,13 @@ public class GovernanceRequest extends Entity implements Parsable {
      */
     public void setRequestDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("requestDateTime", value);
+    }
+    /**
+     * Sets the requestType property value. The requestType property
+     * @param value Value to set for the requestType property.
+     */
+    public void setRequestType(@jakarta.annotation.Nullable final GovernanceRequestType value) {
+        this.backingStore.set("requestType", value);
     }
     /**
      * Sets the status property value. The status property

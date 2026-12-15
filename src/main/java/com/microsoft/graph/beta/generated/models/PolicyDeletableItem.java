@@ -41,6 +41,7 @@ public class PolicyDeletableItem implements AdditionalDataHolder, BackedModel, P
                 case "#microsoft.graph.authenticationStrengthPolicy": return new AuthenticationStrengthPolicy();
                 case "#microsoft.graph.compliantNetworkNamedLocation": return new CompliantNetworkNamedLocation();
                 case "#microsoft.graph.conditionalAccessPolicy": return new ConditionalAccessPolicy();
+                case "#microsoft.graph.conditionalAccessPolicyPlan": return new ConditionalAccessPolicyPlan();
                 case "#microsoft.graph.countryNamedLocation": return new CountryNamedLocation();
                 case "#microsoft.graph.crossTenantAccessPolicyConfigurationPartner": return new CrossTenantAccessPolicyConfigurationPartner();
                 case "#microsoft.graph.crossTenantIdentitySyncPolicyPartner": return new CrossTenantIdentitySyncPolicyPartner();

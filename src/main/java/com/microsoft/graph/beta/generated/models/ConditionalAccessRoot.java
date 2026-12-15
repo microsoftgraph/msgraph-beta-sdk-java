@@ -68,6 +68,7 @@ public class ConditionalAccessRoot extends Entity implements Parsable {
         deserializerMap.put("authenticationStrengths", (n) -> { this.setAuthenticationStrengths(n.getObjectValue(AuthenticationStrengthRoot::createFromDiscriminatorValue)); });
         deserializerMap.put("deletedItems", (n) -> { this.setDeletedItems(n.getObjectValue(CaPoliciesDeletableRoot::createFromDiscriminatorValue)); });
         deserializerMap.put("namedLocations", (n) -> { this.setNamedLocations(n.getCollectionOfObjectValues(NamedLocation::createFromDiscriminatorValue)); });
+        deserializerMap.put("plans", (n) -> { this.setPlans(n.getCollectionOfObjectValues(ConditionalAccessPolicyPlan::createFromDiscriminatorValue)); });
         deserializerMap.put("policies", (n) -> { this.setPolicies(n.getCollectionOfObjectValues(ConditionalAccessPolicy::createFromDiscriminatorValue)); });
         deserializerMap.put("settings", (n) -> { this.setSettings(n.getObjectValue(ConditionalAccessSettings::createFromDiscriminatorValue)); });
         deserializerMap.put("templates", (n) -> { this.setTemplates(n.getCollectionOfObjectValues(ConditionalAccessTemplate::createFromDiscriminatorValue)); });
@@ -80,6 +81,14 @@ public class ConditionalAccessRoot extends Entity implements Parsable {
     @jakarta.annotation.Nullable
     public java.util.List<NamedLocation> getNamedLocations() {
         return this.backingStore.get("namedLocations");
+    }
+    /**
+     * Gets the plans property value. Read-only. Nullable. Returns a collection of Conditional Access policy plans.
+     * @return a {@link java.util.List<ConditionalAccessPolicyPlan>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<ConditionalAccessPolicyPlan> getPlans() {
+        return this.backingStore.get("plans");
     }
     /**
      * Gets the policies property value. Read-only. Nullable. Returns a collection of the specified Conditional Access policies.
@@ -117,6 +126,7 @@ public class ConditionalAccessRoot extends Entity implements Parsable {
         writer.writeObjectValue("authenticationStrengths", this.getAuthenticationStrengths());
         writer.writeObjectValue("deletedItems", this.getDeletedItems());
         writer.writeCollectionOfObjectValues("namedLocations", this.getNamedLocations());
+        writer.writeCollectionOfObjectValues("plans", this.getPlans());
         writer.writeCollectionOfObjectValues("policies", this.getPolicies());
         writer.writeObjectValue("settings", this.getSettings());
         writer.writeCollectionOfObjectValues("templates", this.getTemplates());
@@ -155,6 +165,13 @@ public class ConditionalAccessRoot extends Entity implements Parsable {
      */
     public void setNamedLocations(@jakarta.annotation.Nullable final java.util.List<NamedLocation> value) {
         this.backingStore.set("namedLocations", value);
+    }
+    /**
+     * Sets the plans property value. Read-only. Nullable. Returns a collection of Conditional Access policy plans.
+     * @param value Value to set for the plans property.
+     */
+    public void setPlans(@jakarta.annotation.Nullable final java.util.List<ConditionalAccessPolicyPlan> value) {
+        this.backingStore.set("plans", value);
     }
     /**
      * Sets the policies property value. Read-only. Nullable. Returns a collection of the specified Conditional Access policies.

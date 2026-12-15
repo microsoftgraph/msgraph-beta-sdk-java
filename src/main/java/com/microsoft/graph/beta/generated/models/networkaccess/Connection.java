@@ -156,6 +156,7 @@ public class Connection extends Entity implements Parsable {
         deserializerMap.put("networkProtocol", (n) -> { this.setNetworkProtocol(n.getEnumValue(NetworkingProtocol::forValue)); });
         deserializerMap.put("popProcessingRegion", (n) -> { this.setPopProcessingRegion(n.getStringValue()); });
         deserializerMap.put("privateAccessDetails", (n) -> { this.setPrivateAccessDetails(n.getObjectValue(PrivateAccessDetails::createFromDiscriminatorValue)); });
+        deserializerMap.put("privateSourceIp", (n) -> { this.setPrivateSourceIp(n.getStringValue()); });
         deserializerMap.put("receivedBytes", (n) -> { this.setReceivedBytes(n.getLongValue()); });
         deserializerMap.put("sentBytes", (n) -> { this.setSentBytes(n.getLongValue()); });
         deserializerMap.put("sourceIp", (n) -> { this.setSourceIp(n.getStringValue()); });
@@ -217,6 +218,14 @@ public class Connection extends Entity implements Parsable {
     @jakarta.annotation.Nullable
     public PrivateAccessDetails getPrivateAccessDetails() {
         return this.backingStore.get("privateAccessDetails");
+    }
+    /**
+     * Gets the privateSourceIp property value. The privateSourceIp property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getPrivateSourceIp() {
+        return this.backingStore.get("privateSourceIp");
     }
     /**
      * Gets the receivedBytes property value. Accumulative bytes received.
@@ -340,6 +349,7 @@ public class Connection extends Entity implements Parsable {
         writer.writeEnumValue("networkProtocol", this.getNetworkProtocol());
         writer.writeStringValue("popProcessingRegion", this.getPopProcessingRegion());
         writer.writeObjectValue("privateAccessDetails", this.getPrivateAccessDetails());
+        writer.writeStringValue("privateSourceIp", this.getPrivateSourceIp());
         writer.writeLongValue("receivedBytes", this.getReceivedBytes());
         writer.writeLongValue("sentBytes", this.getSentBytes());
         writer.writeStringValue("sourceIp", this.getSourceIp());
@@ -485,6 +495,13 @@ public class Connection extends Entity implements Parsable {
      */
     public void setPrivateAccessDetails(@jakarta.annotation.Nullable final PrivateAccessDetails value) {
         this.backingStore.set("privateAccessDetails", value);
+    }
+    /**
+     * Sets the privateSourceIp property value. The privateSourceIp property
+     * @param value Value to set for the privateSourceIp property.
+     */
+    public void setPrivateSourceIp(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("privateSourceIp", value);
     }
     /**
      * Sets the receivedBytes property value. Accumulative bytes received.

@@ -72,6 +72,7 @@ public class UserPFXCertificate extends Entity implements Parsable {
         deserializerMap.put("encryptedPfxPassword", (n) -> { this.setEncryptedPfxPassword(n.getStringValue()); });
         deserializerMap.put("expirationDateTime", (n) -> { this.setExpirationDateTime(n.getOffsetDateTimeValue()); });
         deserializerMap.put("intendedPurpose", (n) -> { this.setIntendedPurpose(n.getEnumValue(UserPfxIntendedPurpose::forValue)); });
+        deserializerMap.put("keyAlgorithm", (n) -> { this.setKeyAlgorithm(n.getEnumValue(UserPfxCertificateKeyAlgorithm::forValue)); });
         deserializerMap.put("keyName", (n) -> { this.setKeyName(n.getStringValue()); });
         deserializerMap.put("lastModifiedDateTime", (n) -> { this.setLastModifiedDateTime(n.getOffsetDateTimeValue()); });
         deserializerMap.put("paddingScheme", (n) -> { this.setPaddingScheme(n.getEnumValue(UserPfxPaddingScheme::forValue)); });
@@ -88,6 +89,14 @@ public class UserPFXCertificate extends Entity implements Parsable {
     @jakarta.annotation.Nullable
     public UserPfxIntendedPurpose getIntendedPurpose() {
         return this.backingStore.get("intendedPurpose");
+    }
+    /**
+     * Gets the keyAlgorithm property value. Public key algorithm inferred from the imported PFX certificate. Existing records default to unknown until evaluated by the service.
+     * @return a {@link UserPfxCertificateKeyAlgorithm}
+     */
+    @jakarta.annotation.Nullable
+    public UserPfxCertificateKeyAlgorithm getKeyAlgorithm() {
+        return this.backingStore.get("keyAlgorithm");
     }
     /**
      * Gets the keyName property value. Name of the key (within the provider) used to encrypt the blob.
@@ -199,6 +208,13 @@ public class UserPFXCertificate extends Entity implements Parsable {
      */
     public void setIntendedPurpose(@jakarta.annotation.Nullable final UserPfxIntendedPurpose value) {
         this.backingStore.set("intendedPurpose", value);
+    }
+    /**
+     * Sets the keyAlgorithm property value. Public key algorithm inferred from the imported PFX certificate. Existing records default to unknown until evaluated by the service.
+     * @param value Value to set for the keyAlgorithm property.
+     */
+    public void setKeyAlgorithm(@jakarta.annotation.Nullable final UserPfxCertificateKeyAlgorithm value) {
+        this.backingStore.set("keyAlgorithm", value);
     }
     /**
      * Sets the keyName property value. Name of the key (within the provider) used to encrypt the blob.

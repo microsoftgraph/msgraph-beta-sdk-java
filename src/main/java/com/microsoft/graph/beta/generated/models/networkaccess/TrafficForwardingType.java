@@ -8,7 +8,8 @@ public enum TrafficForwardingType implements ValuedEnum {
     M365("m365"),
     Internet("internet"),
     Private("private"),
-    UnknownFutureValue("unknownFutureValue");
+    UnknownFutureValue("unknownFutureValue"),
+    Entra("entra");
     public final String value;
     TrafficForwardingType(final String value) {
         this.value = value;
@@ -23,6 +24,7 @@ public enum TrafficForwardingType implements ValuedEnum {
             case "internet": return Internet;
             case "private": return Private;
             case "unknownFutureValue": return UnknownFutureValue;
+            case "entra": return Entra;
             default: return null;
         }
     }

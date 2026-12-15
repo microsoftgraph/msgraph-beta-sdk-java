@@ -2,6 +2,7 @@ package com.microsoft.graph.beta.users.item;
 
 import com.microsoft.graph.beta.models.odataerrors.ODataError;
 import com.microsoft.graph.beta.models.User;
+import com.microsoft.graph.beta.users.item.accessibletenants.AccessibleTenantsRequestBuilder;
 import com.microsoft.graph.beta.users.item.activities.ActivitiesRequestBuilder;
 import com.microsoft.graph.beta.users.item.adhoccalls.AdhocCallsRequestBuilder;
 import com.microsoft.graph.beta.users.item.agreementacceptances.AgreementAcceptancesRequestBuilder;
@@ -149,6 +150,14 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class UserItemRequestBuilder extends BaseRequestBuilder {
+    /**
+     * Provides operations to manage the accessibleTenants property of the microsoft.graph.user entity.
+     * @return a {@link AccessibleTenantsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public AccessibleTenantsRequestBuilder accessibleTenants() {
+        return new AccessibleTenantsRequestBuilder(pathParameters, requestAdapter);
+    }
     /**
      * Provides operations to manage the activities property of the microsoft.graph.user entity.
      * @return a {@link ActivitiesRequestBuilder}

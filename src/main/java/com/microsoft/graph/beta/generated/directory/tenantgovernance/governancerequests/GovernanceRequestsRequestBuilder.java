@@ -84,7 +84,7 @@ public class GovernanceRequestsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, GovernanceRequestCollectionResponse::createFromDiscriminatorValue);
     }
     /**
-     * Create a new governanceRequest to establish a governance relationship with a governed tenant. The governed tenant can then accept or reject the request.
+     * Create a governanceRequest to establish a governance relationship with a governed tenant or request renewal of an active relationship. The governed tenant can then accept or reject the request.
      * @param body The request body
      * @return a {@link GovernanceRequest}
      * @throws ODataError When receiving a 4XX or 5XX status code
@@ -95,7 +95,7 @@ public class GovernanceRequestsRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Create a new governanceRequest to establish a governance relationship with a governed tenant. The governed tenant can then accept or reject the request.
+     * Create a governanceRequest to establish a governance relationship with a governed tenant or request renewal of an active relationship. The governed tenant can then accept or reject the request.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link GovernanceRequest}
@@ -131,7 +131,7 @@ public class GovernanceRequestsRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Create a new governanceRequest to establish a governance relationship with a governed tenant. The governed tenant can then accept or reject the request.
+     * Create a governanceRequest to establish a governance relationship with a governed tenant or request renewal of an active relationship. The governed tenant can then accept or reject the request.
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -140,7 +140,7 @@ public class GovernanceRequestsRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Create a new governanceRequest to establish a governance relationship with a governed tenant. The governed tenant can then accept or reject the request.
+     * Create a governanceRequest to establish a governance relationship with a governed tenant or request renewal of an active relationship. The governed tenant can then accept or reject the request.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

@@ -23,6 +23,13 @@ public class ConfigurationDrift extends Entity implements Parsable {
     @jakarta.annotation.Nonnull
     public static ConfigurationDrift createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
         Objects.requireNonNull(parseNode);
+        final ParseNode mappingValueNode = parseNode.getChildNode("@odata.type");
+        if (mappingValueNode != null) {
+            final String mappingValue = mappingValueNode.getStringValue();
+            switch (mappingValue) {
+                case "#microsoft.graph.externalConfigurationDrift": return new ExternalConfigurationDrift();
+            }
+        }
         return new ConfigurationDrift();
     }
     /**

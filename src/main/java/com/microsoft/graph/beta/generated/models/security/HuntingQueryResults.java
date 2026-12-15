@@ -76,7 +76,7 @@ public class HuntingQueryResults implements AdditionalDataHolder, BackedModel, P
         return this.backingStore.get("odataType");
     }
     /**
-     * Gets the results property value. The results of the hunting query.
+     * Gets the results property value. The rows returned by the query.
      * @return a {@link java.util.List<HuntingRowResult>}
      */
     @jakarta.annotation.Nullable
@@ -84,7 +84,7 @@ public class HuntingQueryResults implements AdditionalDataHolder, BackedModel, P
         return this.backingStore.get("results");
     }
     /**
-     * Gets the schema property value. The schema for the response.
+     * Gets the schema property value. The name and data type of each result column.
      * @return a {@link java.util.List<SinglePropertySchema>}
      */
     @jakarta.annotation.Nullable
@@ -125,14 +125,14 @@ public class HuntingQueryResults implements AdditionalDataHolder, BackedModel, P
         this.backingStore.set("odataType", value);
     }
     /**
-     * Sets the results property value. The results of the hunting query.
+     * Sets the results property value. The rows returned by the query.
      * @param value Value to set for the results property.
      */
     public void setResults(@jakarta.annotation.Nullable final java.util.List<HuntingRowResult> value) {
         this.backingStore.set("results", value);
     }
     /**
-     * Sets the schema property value. The schema for the response.
+     * Sets the schema property value. The name and data type of each result column.
      * @param value Value to set for the schema property.
      */
     public void setSchema(@jakarta.annotation.Nullable final java.util.List<SinglePropertySchema> value) {

@@ -23,6 +23,13 @@ public class ConfigurationMonitoringResult extends Entity implements Parsable {
     @jakarta.annotation.Nonnull
     public static ConfigurationMonitoringResult createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
         Objects.requireNonNull(parseNode);
+        final ParseNode mappingValueNode = parseNode.getChildNode("@odata.type");
+        if (mappingValueNode != null) {
+            final String mappingValue = mappingValueNode.getStringValue();
+            switch (mappingValue) {
+                case "#microsoft.graph.externalConfigurationMonitoringResult": return new ExternalConfigurationMonitoringResult();
+            }
+        }
         return new ConfigurationMonitoringResult();
     }
     /**

@@ -29,6 +29,22 @@ public class CloudCertificationAuthorityLeafCertificate extends Entity implement
         return new CloudCertificationAuthorityLeafCertificate();
     }
     /**
+     * Gets the certificateAlgorithm property value. The certificateAlgorithm property
+     * @return a {@link CloudCertificationAuthorityCertificateAlgorithm}
+     */
+    @jakarta.annotation.Nullable
+    public CloudCertificationAuthorityCertificateAlgorithm getCertificateAlgorithm() {
+        return this.backingStore.get("certificateAlgorithm");
+    }
+    /**
+     * Gets the certificateKeySize property value. Enum of possible cloud certification authority certificate cryptography and key size combinations.
+     * @return a {@link CloudCertificationAuthorityCertificateKeySize}
+     */
+    @jakarta.annotation.Nullable
+    public CloudCertificationAuthorityCertificateKeySize getCertificateKeySize() {
+        return this.backingStore.get("certificateKeySize");
+    }
+    /**
      * Gets the certificateStatus property value. Enum type of possible leaf certificate statuses. These statuses indicate whether certificates are active and usable or unusable if they have been revoked or expired.
      * @return a {@link CloudCertificationAuthorityLeafCertificateStatus}
      */
@@ -107,6 +123,8 @@ public class CloudCertificationAuthorityLeafCertificate extends Entity implement
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(super.getFieldDeserializers());
+        deserializerMap.put("certificateAlgorithm", (n) -> { this.setCertificateAlgorithm(n.getEnumValue(CloudCertificationAuthorityCertificateAlgorithm::forValue)); });
+        deserializerMap.put("certificateKeySize", (n) -> { this.setCertificateKeySize(n.getEnumValue(CloudCertificationAuthorityCertificateKeySize::forValue)); });
         deserializerMap.put("certificateStatus", (n) -> { this.setCertificateStatus(n.getEnumValue(CloudCertificationAuthorityLeafCertificateStatus::forValue)); });
         deserializerMap.put("certificationAuthorityIssuerUri", (n) -> { this.setCertificationAuthorityIssuerUri(n.getStringValue()); });
         deserializerMap.put("certificationAuthorityVersionNumber", (n) -> { this.setCertificationAuthorityVersionNumber(n.getIntegerValue()); });
@@ -116,6 +134,7 @@ public class CloudCertificationAuthorityLeafCertificate extends Entity implement
         deserializerMap.put("deviceName", (n) -> { this.setDeviceName(n.getStringValue()); });
         deserializerMap.put("devicePlatform", (n) -> { this.setDevicePlatform(n.getStringValue()); });
         deserializerMap.put("extendedKeyUsages", (n) -> { this.setExtendedKeyUsages(n.getCollectionOfPrimitiveValues(String.class)); });
+        deserializerMap.put("hashingAlgorithm", (n) -> { this.setHashingAlgorithm(n.getEnumValue(CloudCertificationAuthorityHashingAlgorithm::forValue)); });
         deserializerMap.put("issuerId", (n) -> { this.setIssuerId(n.getStringValue()); });
         deserializerMap.put("issuerName", (n) -> { this.setIssuerName(n.getStringValue()); });
         deserializerMap.put("keyUsages", (n) -> { this.setKeyUsages(n.getCollectionOfPrimitiveValues(String.class)); });
@@ -129,6 +148,14 @@ public class CloudCertificationAuthorityLeafCertificate extends Entity implement
         deserializerMap.put("validityEndDateTime", (n) -> { this.setValidityEndDateTime(n.getOffsetDateTimeValue()); });
         deserializerMap.put("validityStartDateTime", (n) -> { this.setValidityStartDateTime(n.getOffsetDateTimeValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the hashingAlgorithm property value. Enum type of possible certificate hashing algorithms used by the certification authority to create certificates.
+     * @return a {@link CloudCertificationAuthorityHashingAlgorithm}
+     */
+    @jakarta.annotation.Nullable
+    public CloudCertificationAuthorityHashingAlgorithm getHashingAlgorithm() {
+        return this.backingStore.get("hashingAlgorithm");
     }
     /**
      * Gets the issuerId property value. The globally unique identifier of the certification authority that issued the leaf certificate. Read-only.
@@ -233,6 +260,8 @@ public class CloudCertificationAuthorityLeafCertificate extends Entity implement
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         super.serialize(writer);
+        writer.writeEnumValue("certificateAlgorithm", this.getCertificateAlgorithm());
+        writer.writeEnumValue("certificateKeySize", this.getCertificateKeySize());
         writer.writeEnumValue("certificateStatus", this.getCertificateStatus());
         writer.writeStringValue("certificationAuthorityIssuerUri", this.getCertificationAuthorityIssuerUri());
         writer.writeIntegerValue("certificationAuthorityVersionNumber", this.getCertificationAuthorityVersionNumber());
@@ -242,6 +271,7 @@ public class CloudCertificationAuthorityLeafCertificate extends Entity implement
         writer.writeStringValue("deviceName", this.getDeviceName());
         writer.writeStringValue("devicePlatform", this.getDevicePlatform());
         writer.writeCollectionOfPrimitiveValues("extendedKeyUsages", this.getExtendedKeyUsages());
+        writer.writeEnumValue("hashingAlgorithm", this.getHashingAlgorithm());
         writer.writeStringValue("issuerId", this.getIssuerId());
         writer.writeStringValue("issuerName", this.getIssuerName());
         writer.writeCollectionOfPrimitiveValues("keyUsages", this.getKeyUsages());
@@ -254,6 +284,20 @@ public class CloudCertificationAuthorityLeafCertificate extends Entity implement
         writer.writeStringValue("userPrincipalName", this.getUserPrincipalName());
         writer.writeOffsetDateTimeValue("validityEndDateTime", this.getValidityEndDateTime());
         writer.writeOffsetDateTimeValue("validityStartDateTime", this.getValidityStartDateTime());
+    }
+    /**
+     * Sets the certificateAlgorithm property value. The certificateAlgorithm property
+     * @param value Value to set for the certificateAlgorithm property.
+     */
+    public void setCertificateAlgorithm(@jakarta.annotation.Nullable final CloudCertificationAuthorityCertificateAlgorithm value) {
+        this.backingStore.set("certificateAlgorithm", value);
+    }
+    /**
+     * Sets the certificateKeySize property value. Enum of possible cloud certification authority certificate cryptography and key size combinations.
+     * @param value Value to set for the certificateKeySize property.
+     */
+    public void setCertificateKeySize(@jakarta.annotation.Nullable final CloudCertificationAuthorityCertificateKeySize value) {
+        this.backingStore.set("certificateKeySize", value);
     }
     /**
      * Sets the certificateStatus property value. Enum type of possible leaf certificate statuses. These statuses indicate whether certificates are active and usable or unusable if they have been revoked or expired.
@@ -317,6 +361,13 @@ public class CloudCertificationAuthorityLeafCertificate extends Entity implement
      */
     public void setExtendedKeyUsages(@jakarta.annotation.Nullable final java.util.List<String> value) {
         this.backingStore.set("extendedKeyUsages", value);
+    }
+    /**
+     * Sets the hashingAlgorithm property value. Enum type of possible certificate hashing algorithms used by the certification authority to create certificates.
+     * @param value Value to set for the hashingAlgorithm property.
+     */
+    public void setHashingAlgorithm(@jakarta.annotation.Nullable final CloudCertificationAuthorityHashingAlgorithm value) {
+        this.backingStore.set("hashingAlgorithm", value);
     }
     /**
      * Sets the issuerId property value. The globally unique identifier of the certification authority that issued the leaf certificate. Read-only.

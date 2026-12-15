@@ -27,6 +27,14 @@ public class DetectionRule extends Entity implements Parsable {
         return new DetectionRule();
     }
     /**
+     * Gets the contentProvenance property value. The contentProvenance property
+     * @return a {@link ContentProvenance}
+     */
+    @jakarta.annotation.Nullable
+    public ContentProvenance getContentProvenance() {
+        return this.backingStore.get("contentProvenance");
+    }
+    /**
      * Gets the createdBy property value. Name of the user or application that created the rule. Read-only. Supports $filter (eq, ne, not, in, startsWith, endsWith, contains).
      * @return a {@link String}
      */
@@ -81,6 +89,7 @@ public class DetectionRule extends Entity implements Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(super.getFieldDeserializers());
+        deserializerMap.put("contentProvenance", (n) -> { this.setContentProvenance(n.getObjectValue(ContentProvenance::createFromDiscriminatorValue)); });
         deserializerMap.put("createdBy", (n) -> { this.setCreatedBy(n.getStringValue()); });
         deserializerMap.put("createdDateTime", (n) -> { this.setCreatedDateTime(n.getOffsetDateTimeValue()); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
@@ -159,6 +168,7 @@ public class DetectionRule extends Entity implements Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         super.serialize(writer);
+        writer.writeObjectValue("contentProvenance", this.getContentProvenance());
         writer.writeStringValue("createdBy", this.getCreatedBy());
         writer.writeOffsetDateTimeValue("createdDateTime", this.getCreatedDateTime());
         writer.writeStringValue("description", this.getDescription());
@@ -172,6 +182,13 @@ public class DetectionRule extends Entity implements Parsable {
         writer.writeObjectValue("queryCondition", this.getQueryCondition());
         writer.writeObjectValue("schedule", this.getSchedule());
         writer.writeEnumValue("status", this.getStatus());
+    }
+    /**
+     * Sets the contentProvenance property value. The contentProvenance property
+     * @param value Value to set for the contentProvenance property.
+     */
+    public void setContentProvenance(@jakarta.annotation.Nullable final ContentProvenance value) {
+        this.backingStore.set("contentProvenance", value);
     }
     /**
      * Sets the createdBy property value. Name of the user or application that created the rule. Read-only. Supports $filter (eq, ne, not, in, startsWith, endsWith, contains).

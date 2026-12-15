@@ -4,6 +4,7 @@ import com.microsoft.graph.beta.models.DelegatedAdminCustomer;
 import com.microsoft.graph.beta.models.DelegatedAdminCustomerCollectionResponse;
 import com.microsoft.graph.beta.models.odataerrors.ODataError;
 import com.microsoft.graph.beta.tenantrelationships.delegatedadmincustomers.count.CountRequestBuilder;
+import com.microsoft.graph.beta.tenantrelationships.delegatedadmincustomers.filterbycurrentuser.FilterByCurrentUserRequestBuilder;
 import com.microsoft.graph.beta.tenantrelationships.delegatedadmincustomers.item.DelegatedAdminCustomerItemRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.BaseRequestConfiguration;
@@ -30,6 +31,14 @@ public class DelegatedAdminCustomersRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public CountRequestBuilder count() {
         return new CountRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to call the filterByCurrentUser method.
+     * @return a {@link FilterByCurrentUserRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public FilterByCurrentUserRequestBuilder filterByCurrentUser() {
+        return new FilterByCurrentUserRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to manage the delegatedAdminCustomers property of the microsoft.graph.tenantRelationship entity.
