@@ -26,7 +26,7 @@ public class ChatMigrationSource extends MigrationSource implements Parsable {
         return new ChatMigrationSource();
     }
     /**
-     * Gets the chatId property value. The chatId property
+     * Gets the chatId property value. ID of the source chat. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -53,7 +53,7 @@ public class ChatMigrationSource extends MigrationSource implements Parsable {
         writer.writeStringValue("chatId", this.getChatId());
     }
     /**
-     * Sets the chatId property value. The chatId property
+     * Sets the chatId property value. ID of the source chat. Read-only.
      * @param value Value to set for the chatId property.
      */
     public void setChatId(@jakarta.annotation.Nullable final String value) {

@@ -213,7 +213,7 @@ public class ChatMessage extends Entity implements Parsable {
         return this.backingStore.get("messageType");
     }
     /**
-     * Gets the migrationDetails property value. The migrationDetails property
+     * Gets the migrationDetails property value. Details of a migration that this message took part in, such as when the message was copied to a channel because the chat that contained it was converted to a channel. null if the message wasn&apos;t migrated. Read-only.
      * @return a {@link MigrationDetails}
      */
     @jakarta.annotation.Nullable
@@ -446,7 +446,7 @@ public class ChatMessage extends Entity implements Parsable {
         this.backingStore.set("messageType", value);
     }
     /**
-     * Sets the migrationDetails property value. The migrationDetails property
+     * Sets the migrationDetails property value. Details of a migration that this message took part in, such as when the message was copied to a channel because the chat that contained it was converted to a channel. null if the message wasn&apos;t migrated. Read-only.
      * @param value Value to set for the migrationDetails property.
      */
     public void setMigrationDetails(@jakarta.annotation.Nullable final MigrationDetails value) {

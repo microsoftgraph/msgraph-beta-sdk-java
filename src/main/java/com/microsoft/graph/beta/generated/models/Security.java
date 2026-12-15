@@ -3,6 +3,7 @@ package com.microsoft.graph.beta.models;
 import com.microsoft.graph.beta.models.partner.security.PartnerSecurity;
 import com.microsoft.graph.beta.models.security.Alert;
 import com.microsoft.graph.beta.models.security.AuditCoreRoot;
+import com.microsoft.graph.beta.models.security.AutomationRoot;
 import com.microsoft.graph.beta.models.security.CaseManagementRoot;
 import com.microsoft.graph.beta.models.security.CasesRoot;
 import com.microsoft.graph.beta.models.security.CollaborationRoot;
@@ -108,6 +109,14 @@ public class Security implements AdditionalDataHolder, BackedModel, Parsable {
         return this.backingStore.get("auditLog");
     }
     /**
+     * Gets the automation property value. Entry point to the tenant&apos;s security automation resources (automation rules).
+     * @return a {@link AutomationRoot}
+     */
+    @jakarta.annotation.Nullable
+    public AutomationRoot getAutomation() {
+        return this.backingStore.get("automation");
+    }
+    /**
      * Gets the backingStore property value. Stores model information.
      * @return a {@link BackingStore}
      */
@@ -185,12 +194,13 @@ public class Security implements AdditionalDataHolder, BackedModel, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(39);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(40);
         deserializerMap.put("agenticSecurity", (n) -> { this.setAgenticSecurity(n.getObjectValue(AgenticSecurityRoot::createFromDiscriminatorValue)); });
         deserializerMap.put("alerts", (n) -> { this.setAlerts(n.getCollectionOfObjectValues(Alert::createFromDiscriminatorValue)); });
         deserializerMap.put("alerts_v2", (n) -> { this.setAlertsV2(n.getCollectionOfObjectValues(Alert::createFromDiscriminatorValue)); });
         deserializerMap.put("attackSimulation", (n) -> { this.setAttackSimulation(n.getObjectValue(AttackSimulationRoot::createFromDiscriminatorValue)); });
         deserializerMap.put("auditLog", (n) -> { this.setAuditLog(n.getObjectValue(AuditCoreRoot::createFromDiscriminatorValue)); });
+        deserializerMap.put("automation", (n) -> { this.setAutomation(n.getObjectValue(AutomationRoot::createFromDiscriminatorValue)); });
         deserializerMap.put("caseManagement", (n) -> { this.setCaseManagement(n.getObjectValue(CaseManagementRoot::createFromDiscriminatorValue)); });
         deserializerMap.put("cases", (n) -> { this.setCases(n.getObjectValue(CasesRoot::createFromDiscriminatorValue)); });
         deserializerMap.put("cloudAppSecurityProfiles", (n) -> { this.setCloudAppSecurityProfiles(n.getCollectionOfObjectValues(CloudAppSecurityProfile::createFromDiscriminatorValue)); });
@@ -244,7 +254,7 @@ public class Security implements AdditionalDataHolder, BackedModel, Parsable {
         return this.backingStore.get("hostSecurityProfiles");
     }
     /**
-     * Gets the huntingSavedFunctions property value. The huntingSavedFunctions property
+     * Gets the huntingSavedFunctions property value. Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
      * @return a {@link java.util.List<HuntingSavedFunction>}
      */
     @jakarta.annotation.Nullable
@@ -446,6 +456,7 @@ public class Security implements AdditionalDataHolder, BackedModel, Parsable {
         writer.writeCollectionOfObjectValues("alerts_v2", this.getAlertsV2());
         writer.writeObjectValue("attackSimulation", this.getAttackSimulation());
         writer.writeObjectValue("auditLog", this.getAuditLog());
+        writer.writeObjectValue("automation", this.getAutomation());
         writer.writeObjectValue("caseManagement", this.getCaseManagement());
         writer.writeObjectValue("cases", this.getCases());
         writer.writeCollectionOfObjectValues("cloudAppSecurityProfiles", this.getCloudAppSecurityProfiles());
@@ -523,6 +534,13 @@ public class Security implements AdditionalDataHolder, BackedModel, Parsable {
      */
     public void setAuditLog(@jakarta.annotation.Nullable final AuditCoreRoot value) {
         this.backingStore.set("auditLog", value);
+    }
+    /**
+     * Sets the automation property value. Entry point to the tenant&apos;s security automation resources (automation rules).
+     * @param value Value to set for the automation property.
+     */
+    public void setAutomation(@jakarta.annotation.Nullable final AutomationRoot value) {
+        this.backingStore.set("automation", value);
     }
     /**
      * Sets the backingStore property value. Stores model information.
@@ -603,7 +621,7 @@ public class Security implements AdditionalDataHolder, BackedModel, Parsable {
         this.backingStore.set("hostSecurityProfiles", value);
     }
     /**
-     * Sets the huntingSavedFunctions property value. The huntingSavedFunctions property
+     * Sets the huntingSavedFunctions property value. Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
      * @param value Value to set for the huntingSavedFunctions property.
      */
     public void setHuntingSavedFunctions(@jakarta.annotation.Nullable final java.util.List<HuntingSavedFunction> value) {

@@ -5,6 +5,7 @@ import com.microsoft.graph.beta.models.callrecords.Organizer;
 import com.microsoft.graph.beta.models.callrecords.Participant;
 import com.microsoft.graph.beta.models.callrecords.ParticipantBase;
 import com.microsoft.graph.beta.models.callrecords.Segment;
+import com.microsoft.graph.beta.models.callrecords.Session;
 import com.microsoft.graph.beta.models.cloudlicensing.AdminCloudLicensing;
 import com.microsoft.graph.beta.models.cloudlicensing.Allotment;
 import com.microsoft.graph.beta.models.cloudlicensing.Assignment;
@@ -15,11 +16,14 @@ import com.microsoft.graph.beta.models.devicemanagement.AlertRecord;
 import com.microsoft.graph.beta.models.devicemanagement.AlertRule;
 import com.microsoft.graph.beta.models.devicemanagement.Monitoring;
 import com.microsoft.graph.beta.models.ediscovery.AddToReviewSetOperation;
+import com.microsoft.graph.beta.models.ediscovery.CaseEscaped;
 import com.microsoft.graph.beta.models.ediscovery.CaseExportOperation;
 import com.microsoft.graph.beta.models.ediscovery.CaseHoldOperation;
 import com.microsoft.graph.beta.models.ediscovery.CaseIndexOperation;
 import com.microsoft.graph.beta.models.ediscovery.CaseSettings;
 import com.microsoft.graph.beta.models.ediscovery.Custodian;
+import com.microsoft.graph.beta.models.ediscovery.DataSource;
+import com.microsoft.graph.beta.models.ediscovery.DataSourceContainer;
 import com.microsoft.graph.beta.models.ediscovery.Ediscoveryroot;
 import com.microsoft.graph.beta.models.ediscovery.EstimateStatisticsOperation;
 import com.microsoft.graph.beta.models.ediscovery.LegalHold;
@@ -29,6 +33,7 @@ import com.microsoft.graph.beta.models.ediscovery.ReviewSet;
 import com.microsoft.graph.beta.models.ediscovery.ReviewSetQuery;
 import com.microsoft.graph.beta.models.ediscovery.SiteSource;
 import com.microsoft.graph.beta.models.ediscovery.SourceCollection;
+import com.microsoft.graph.beta.models.ediscovery.Tag;
 import com.microsoft.graph.beta.models.ediscovery.TagOperation;
 import com.microsoft.graph.beta.models.ediscovery.UnifiedGroupSource;
 import com.microsoft.graph.beta.models.ediscovery.UserSource;
@@ -73,6 +78,7 @@ import com.microsoft.graph.beta.models.identitygovernance.PeriodicAttestationRul
 import com.microsoft.graph.beta.models.identitygovernance.Run;
 import com.microsoft.graph.beta.models.identitygovernance.SponsorPresenceRule;
 import com.microsoft.graph.beta.models.identitygovernance.SubjectProcessingResult;
+import com.microsoft.graph.beta.models.identitygovernance.Task;
 import com.microsoft.graph.beta.models.identitygovernance.TaskDefinition;
 import com.microsoft.graph.beta.models.identitygovernance.TaskProcessingResult;
 import com.microsoft.graph.beta.models.identitygovernance.TaskReport;
@@ -143,7 +149,6 @@ import com.microsoft.graph.beta.models.managedtenants.TenantGroup;
 import com.microsoft.graph.beta.models.managedtenants.TenantTag;
 import com.microsoft.graph.beta.models.managedtenants.WindowsDeviceMalwareState;
 import com.microsoft.graph.beta.models.managedtenants.WindowsProtectionState;
-import com.microsoft.graph.beta.models.networkaccess.Alert;
 import com.microsoft.graph.beta.models.networkaccess.BaseEntity;
 import com.microsoft.graph.beta.models.networkaccess.BranchSite;
 import com.microsoft.graph.beta.models.networkaccess.CloudFirewallPolicy;
@@ -173,6 +178,7 @@ import com.microsoft.graph.beta.models.networkaccess.InternetAccessForwardingRul
 import com.microsoft.graph.beta.models.networkaccess.Logs;
 import com.microsoft.graph.beta.models.networkaccess.M365ForwardingRule;
 import com.microsoft.graph.beta.models.networkaccess.NetworkAccessRoot;
+import com.microsoft.graph.beta.models.networkaccess.Policy;
 import com.microsoft.graph.beta.models.networkaccess.PolicyLink;
 import com.microsoft.graph.beta.models.networkaccess.PolicyRule;
 import com.microsoft.graph.beta.models.networkaccess.PrivateAccessForwardingRule;
@@ -221,6 +227,7 @@ import com.microsoft.graph.beta.models.search.Acronym;
 import com.microsoft.graph.beta.models.search.Bookmark;
 import com.microsoft.graph.beta.models.search.Qna;
 import com.microsoft.graph.beta.models.search.SearchAnswer;
+import com.microsoft.graph.beta.models.security.Alert;
 import com.microsoft.graph.beta.models.security.AnalyzedEmail;
 import com.microsoft.graph.beta.models.security.Article;
 import com.microsoft.graph.beta.models.security.ArticleIndicator;
@@ -230,10 +237,10 @@ import com.microsoft.graph.beta.models.security.AuditLogQuery;
 import com.microsoft.graph.beta.models.security.AuditLogRecord;
 import com.microsoft.graph.beta.models.security.AuthorityTemplate;
 import com.microsoft.graph.beta.models.security.AutoAuditingConfiguration;
+import com.microsoft.graph.beta.models.security.AutomationRoot;
 import com.microsoft.graph.beta.models.security.casemanagement.Activity;
 import com.microsoft.graph.beta.models.security.casemanagement.Attachment;
 import com.microsoft.graph.beta.models.security.casemanagement.AuditLog;
-import com.microsoft.graph.beta.models.security.casemanagement.CaseEscaped;
 import com.microsoft.graph.beta.models.security.casemanagement.CaseManagementEntity;
 import com.microsoft.graph.beta.models.security.casemanagement.CaseTypeConfiguration;
 import com.microsoft.graph.beta.models.security.casemanagement.Comment;
@@ -246,10 +253,10 @@ import com.microsoft.graph.beta.models.security.casemanagement.IncidentRelation;
 import com.microsoft.graph.beta.models.security.casemanagement.NumberCustomFieldDefinition;
 import com.microsoft.graph.beta.models.security.casemanagement.OptionsCustomFieldDefinition;
 import com.microsoft.graph.beta.models.security.casemanagement.RecommendationRelation;
+import com.microsoft.graph.beta.models.security.casemanagement.Relation;
 import com.microsoft.graph.beta.models.security.casemanagement.SlaPolicyDefinition;
 import com.microsoft.graph.beta.models.security.casemanagement.StatusDefinition;
 import com.microsoft.graph.beta.models.security.casemanagement.StringCustomFieldDefinition;
-import com.microsoft.graph.beta.models.security.casemanagement.Task;
 import com.microsoft.graph.beta.models.security.casemanagement.WorkspaceIndicatorRelation;
 import com.microsoft.graph.beta.models.security.CaseManagementRoot;
 import com.microsoft.graph.beta.models.security.CaseOperation;
@@ -262,8 +269,6 @@ import com.microsoft.graph.beta.models.security.contentmanagement.ContentManagem
 import com.microsoft.graph.beta.models.security.DataDiscoveryReport;
 import com.microsoft.graph.beta.models.security.DataDiscoveryRoot;
 import com.microsoft.graph.beta.models.security.DataSet;
-import com.microsoft.graph.beta.models.security.DataSource;
-import com.microsoft.graph.beta.models.security.DataSourceContainer;
 import com.microsoft.graph.beta.models.security.DepartmentTemplate;
 import com.microsoft.graph.beta.models.security.DetectionRule;
 import com.microsoft.graph.beta.models.security.DiscoveredCloudAppDetail;
@@ -342,7 +347,6 @@ import com.microsoft.graph.beta.models.security.Search;
 import com.microsoft.graph.beta.models.security.Security;
 import com.microsoft.graph.beta.models.security.securitycopilot.Evaluation;
 import com.microsoft.graph.beta.models.security.securitycopilot.Prompt;
-import com.microsoft.graph.beta.models.security.securitycopilot.Session;
 import com.microsoft.graph.beta.models.security.securitycopilot.Workspace;
 import com.microsoft.graph.beta.models.security.SensitivityLabel;
 import com.microsoft.graph.beta.models.security.Sensor;
@@ -353,7 +357,6 @@ import com.microsoft.graph.beta.models.security.SettingsContainer;
 import com.microsoft.graph.beta.models.security.SslCertificate;
 import com.microsoft.graph.beta.models.security.SubcategoryTemplate;
 import com.microsoft.graph.beta.models.security.Subdomain;
-import com.microsoft.graph.beta.models.security.Tag;
 import com.microsoft.graph.beta.models.security.ThreatIntelligence;
 import com.microsoft.graph.beta.models.security.ThreatSubmission;
 import com.microsoft.graph.beta.models.security.ThreatSubmissionRoot;
@@ -378,7 +381,6 @@ import com.microsoft.graph.beta.models.teamsadministration.TeamsUserConfiguratio
 import com.microsoft.graph.beta.models.teamsadministration.TelephoneNumberLongRunningOperation;
 import com.microsoft.graph.beta.models.teamsadministration.TelephoneNumberManagementRoot;
 import com.microsoft.graph.beta.models.termstore.Group;
-import com.microsoft.graph.beta.models.termstore.Relation;
 import com.microsoft.graph.beta.models.termstore.Set;
 import com.microsoft.graph.beta.models.termstore.Store;
 import com.microsoft.graph.beta.models.termstore.Term;
@@ -405,7 +407,6 @@ import com.microsoft.graph.beta.models.windowsupdates.FeatureUpdateRing;
 import com.microsoft.graph.beta.models.windowsupdates.KnowledgeBaseArticle;
 import com.microsoft.graph.beta.models.windowsupdates.KnownIssue;
 import com.microsoft.graph.beta.models.windowsupdates.OperationalInsightsConnection;
-import com.microsoft.graph.beta.models.windowsupdates.Policy;
 import com.microsoft.graph.beta.models.windowsupdates.PolicyApproval;
 import com.microsoft.graph.beta.models.windowsupdates.PolicyAssignment;
 import com.microsoft.graph.beta.models.windowsupdates.Product;
@@ -476,6 +477,10 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             final Entity createFromDiscriminatorValue_4_result = createFromDiscriminatorValue_4(mappingValue);
             if (createFromDiscriminatorValue_4_result != null) {
                 return createFromDiscriminatorValue_4_result;
+            }
+            final Entity createFromDiscriminatorValue_5_result = createFromDiscriminatorValue_5(mappingValue);
+            if (createFromDiscriminatorValue_5_result != null) {
+                return createFromDiscriminatorValue_5_result;
             }
         }
         return new Entity();
@@ -836,6 +841,7 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.certificateConnectorDetails": return new CertificateConnectorDetails();
             case "#microsoft.graph.changeTrackedEntity": return new ChangeTrackedEntity();
             case "#microsoft.graph.channel": return new Channel();
+            case "#microsoft.graph.channelJoinRequest": return new ChannelJoinRequest();
             case "#microsoft.graph.chat": return new Chat();
             case "#microsoft.graph.chatActivityStatistics": return new ChatActivityStatistics();
             case "#microsoft.graph.chatMessage": return new ChatMessage();
@@ -915,6 +921,7 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.community": return new Community();
             case "#microsoft.graph.companySubscription": return new CompanySubscription();
             case "#microsoft.graph.complianceManagementPartner": return new ComplianceManagementPartner();
+            case "#microsoft.graph.conditionalAccessPolicyRule": return new ConditionalAccessPolicyRule();
             case "#microsoft.graph.conditionalAccessRoot": return new ConditionalAccessRoot();
             case "#microsoft.graph.conditionalAccessSettings": return new ConditionalAccessSettings();
             case "#microsoft.graph.conditionalAccessTemplate": return new ConditionalAccessTemplate();
@@ -986,8 +993,6 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.crossTenantMigrationJob": return new CrossTenantMigrationJob();
             case "#microsoft.graph.crossTenantMigrationTask": return new CrossTenantMigrationTask();
             case "#microsoft.graph.crossTenantOpenProfileCard": return new CrossTenantOpenProfileCard();
-            case "#microsoft.graph.crossTenantPlacesDeskBooking": return new CrossTenantPlacesDeskBooking();
-            case "#microsoft.graph.crossTenantPlacesRoomBooking": return new CrossTenantPlacesRoomBooking();
         }
         return null;
     }
@@ -999,6 +1004,8 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
     @jakarta.annotation.Nonnull
     private static Entity createFromDiscriminatorValue_1(@jakarta.annotation.Nonnull final String discriminatorValue) {
         switch (discriminatorValue) {
+            case "#microsoft.graph.crossTenantPlacesDeskBooking": return new CrossTenantPlacesDeskBooking();
+            case "#microsoft.graph.crossTenantPlacesRoomBooking": return new CrossTenantPlacesRoomBooking();
             case "#microsoft.graph.customAccessPackageWorkflowExtension": return new CustomAccessPackageWorkflowExtension();
             case "#microsoft.graph.customAppScope": return new CustomAppScope();
             case "#microsoft.graph.customAuthenticationExtension": return new CustomAuthenticationExtension();
@@ -1093,6 +1100,7 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.deviceEnrollmentPlatformRestrictionConfiguration": return new DeviceEnrollmentPlatformRestrictionConfiguration();
             case "#microsoft.graph.deviceEnrollmentPlatformRestrictionsConfiguration": return new DeviceEnrollmentPlatformRestrictionsConfiguration();
             case "#microsoft.graph.deviceEnrollmentWindowsHelloForBusinessConfiguration": return new DeviceEnrollmentWindowsHelloForBusinessConfiguration();
+            case "#microsoft.graph.deviceESimStatus": return new DeviceESimStatus();
             case "#microsoft.graph.deviceHealthScript": return new DeviceHealthScript();
             case "#microsoft.graph.deviceHealthScriptAssignment": return new DeviceHealthScriptAssignment();
             case "#microsoft.graph.deviceHealthScriptDeviceState": return new DeviceHealthScriptDeviceState();
@@ -1329,6 +1337,9 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.external": return new External();
             case "#microsoft.graph.externalAuthenticationMethod": return new ExternalAuthenticationMethod();
             case "#microsoft.graph.externalAuthenticationMethodConfiguration": return new ExternalAuthenticationMethodConfiguration();
+            case "#microsoft.graph.externalConfigurationDrift": return new ExternalConfigurationDrift();
+            case "#microsoft.graph.externalConfigurationMonitor": return new ExternalConfigurationMonitor();
+            case "#microsoft.graph.externalConfigurationMonitoringResult": return new ExternalConfigurationMonitoringResult();
             case "#microsoft.graph.externalConnection": return new ExternalConnection();
             case "#microsoft.graph.externalConnectors.connectionOperation": return new ConnectionOperation();
             case "#microsoft.graph.externalConnectors.connectionQuota": return new ConnectionQuota();
@@ -1350,6 +1361,7 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.externalMeetingRegistration": return new ExternalMeetingRegistration();
             case "#microsoft.graph.externalOriginResourceConnector": return new ExternalOriginResourceConnector();
             case "#microsoft.graph.externalProfile": return new ExternalProfile();
+            case "#microsoft.graph.externalTenants": return new ExternalTenants();
             case "#microsoft.graph.externalUserProfile": return new ExternalUserProfile();
             case "#microsoft.graph.externalUsersSelfServiceSignUpEventsFlow": return new ExternalUsersSelfServiceSignUpEventsFlow();
             case "#microsoft.graph.featureRolloutPolicy": return new FeatureRolloutPolicy();
@@ -1492,13 +1504,6 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.identityProvider": return new IdentityProvider();
             case "#microsoft.graph.identityProviderBase": return new IdentityProviderBase();
             case "#microsoft.graph.identitySecurityDefaultsEnforcementPolicy": return new IdentitySecurityDefaultsEnforcementPolicy();
-            case "#microsoft.graph.identityUserFlow": return new IdentityUserFlow();
-            case "#microsoft.graph.identityUserFlowAttribute": return new IdentityUserFlowAttribute();
-            case "#microsoft.graph.identityUserFlowAttributeAssignment": return new IdentityUserFlowAttributeAssignment();
-            case "#microsoft.graph.identityVerificationEvent": return new IdentityVerificationEvent();
-            case "#microsoft.graph.identityVerificationStatus": return new IdentityVerificationStatus();
-            case "#microsoft.graph.identityVerifiedIdRoot": return new IdentityVerifiedIdRoot();
-            case "#microsoft.graph.impactedResource": return new ImpactedResource();
         }
         return null;
     }
@@ -1510,6 +1515,13 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
     @jakarta.annotation.Nonnull
     private static Entity createFromDiscriminatorValue_2(@jakarta.annotation.Nonnull final String discriminatorValue) {
         switch (discriminatorValue) {
+            case "#microsoft.graph.identityUserFlow": return new IdentityUserFlow();
+            case "#microsoft.graph.identityUserFlowAttribute": return new IdentityUserFlowAttribute();
+            case "#microsoft.graph.identityUserFlowAttributeAssignment": return new IdentityUserFlowAttributeAssignment();
+            case "#microsoft.graph.identityVerificationEvent": return new IdentityVerificationEvent();
+            case "#microsoft.graph.identityVerificationStatus": return new IdentityVerificationStatus();
+            case "#microsoft.graph.identityVerifiedIdRoot": return new IdentityVerifiedIdRoot();
+            case "#microsoft.graph.impactedResource": return new ImpactedResource();
             case "#microsoft.graph.importedAppleDeviceIdentity": return new ImportedAppleDeviceIdentity();
             case "#microsoft.graph.importedAppleDeviceIdentityResult": return new ImportedAppleDeviceIdentityResult();
             case "#microsoft.graph.importedDeviceIdentity": return new ImportedDeviceIdentity();
@@ -2003,13 +2015,6 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.partners.billing.billedUsage": return new BilledUsage();
             case "#microsoft.graph.partners.billing.billing": return new Billing();
             case "#microsoft.graph.partners.billing.billingReconciliation": return new BillingReconciliation();
-            case "#microsoft.graph.partners.billing.exportSuccessOperation": return new ExportSuccessOperation();
-            case "#microsoft.graph.partners.billing.failedOperation": return new FailedOperation();
-            case "#microsoft.graph.partners.billing.manifest": return new Manifest();
-            case "#microsoft.graph.partners.billing.operation": return new Operation();
-            case "#microsoft.graph.partners.billing.runningOperation": return new RunningOperation();
-            case "#microsoft.graph.partners.billing.unbilledReconciliation": return new UnbilledReconciliation();
-            case "#microsoft.graph.partners.billing.unbilledUsage": return new UnbilledUsage();
         }
         return null;
     }
@@ -2021,9 +2026,17 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
     @jakarta.annotation.Nonnull
     private static Entity createFromDiscriminatorValue_3(@jakarta.annotation.Nonnull final String discriminatorValue) {
         switch (discriminatorValue) {
+            case "#microsoft.graph.partners.billing.exportSuccessOperation": return new ExportSuccessOperation();
+            case "#microsoft.graph.partners.billing.failedOperation": return new FailedOperation();
+            case "#microsoft.graph.partners.billing.manifest": return new Manifest();
+            case "#microsoft.graph.partners.billing.operation": return new Operation();
+            case "#microsoft.graph.partners.billing.runningOperation": return new RunningOperation();
+            case "#microsoft.graph.partners.billing.unbilledReconciliation": return new UnbilledReconciliation();
+            case "#microsoft.graph.partners.billing.unbilledUsage": return new UnbilledUsage();
             case "#microsoft.graph.passkeyAuthenticationMethodTarget": return new PasskeyAuthenticationMethodTarget();
             case "#microsoft.graph.passkeyProfile": return new PasskeyProfile();
             case "#microsoft.graph.passwordAuthenticationMethod": return new PasswordAuthenticationMethod();
+            case "#microsoft.graph.passwordAuthenticationMethodConfiguration": return new PasswordAuthenticationMethodConfiguration();
             case "#microsoft.graph.passwordlessMicrosoftAuthenticatorAuthenticationMethod": return new PasswordlessMicrosoftAuthenticatorAuthenticationMethod();
             case "#microsoft.graph.payload": return new Payload();
             case "#microsoft.graph.payloadCompatibleAssignmentFilter": return new PayloadCompatibleAssignmentFilter();
@@ -2267,6 +2280,7 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.security.auditLogRecord": return new AuditLogRecord();
             case "#microsoft.graph.security.authorityTemplate": return new AuthorityTemplate();
             case "#microsoft.graph.security.autoAuditingConfiguration": return new AutoAuditingConfiguration();
+            case "#microsoft.graph.security.automationRoot": return new AutomationRoot();
             case "#microsoft.graph.security.case": return new CaseEscaped();
             case "#microsoft.graph.security.caseManagement.activity": return new Activity();
             case "#microsoft.graph.security.caseManagement.attachment": return new Attachment();
@@ -2512,15 +2526,6 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.spendingPolicy": return new SpendingPolicy();
             case "#microsoft.graph.staleSignInAlertConfiguration": return new StaleSignInAlertConfiguration();
             case "#microsoft.graph.staleSignInAlertIncident": return new StaleSignInAlertIncident();
-            case "#microsoft.graph.standardWebPart": return new StandardWebPart();
-            case "#microsoft.graph.startHoldMusicOperation": return new StartHoldMusicOperation();
-            case "#microsoft.graph.startRecordingOperation": return new StartRecordingOperation();
-            case "#microsoft.graph.startTranscriptionOperation": return new StartTranscriptionOperation();
-            case "#microsoft.graph.stopHoldMusicOperation": return new StopHoldMusicOperation();
-            case "#microsoft.graph.stopRecordingOperation": return new StopRecordingOperation();
-            case "#microsoft.graph.stopTranscriptionOperation": return new StopTranscriptionOperation();
-            case "#microsoft.graph.storageQuotaBreakdown": return new StorageQuotaBreakdown();
-            case "#microsoft.graph.storageSettings": return new StorageSettings();
         }
         return null;
     }
@@ -2532,6 +2537,15 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
     @jakarta.annotation.Nonnull
     private static Entity createFromDiscriminatorValue_4(@jakarta.annotation.Nonnull final String discriminatorValue) {
         switch (discriminatorValue) {
+            case "#microsoft.graph.standardWebPart": return new StandardWebPart();
+            case "#microsoft.graph.startHoldMusicOperation": return new StartHoldMusicOperation();
+            case "#microsoft.graph.startRecordingOperation": return new StartRecordingOperation();
+            case "#microsoft.graph.startTranscriptionOperation": return new StartTranscriptionOperation();
+            case "#microsoft.graph.stopHoldMusicOperation": return new StopHoldMusicOperation();
+            case "#microsoft.graph.stopRecordingOperation": return new StopRecordingOperation();
+            case "#microsoft.graph.stopTranscriptionOperation": return new StopTranscriptionOperation();
+            case "#microsoft.graph.storageQuotaBreakdown": return new StorageQuotaBreakdown();
+            case "#microsoft.graph.storageSettings": return new StorageSettings();
             case "#microsoft.graph.storyline": return new Storyline();
             case "#microsoft.graph.storylineFollower": return new StorylineFollower();
             case "#microsoft.graph.storylineFollowing": return new StorylineFollowing();
@@ -2567,6 +2581,7 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.taxGroup": return new TaxGroup();
             case "#microsoft.graph.team": return new Team();
             case "#microsoft.graph.teamInfo": return new TeamInfo();
+            case "#microsoft.graph.teamJoinRequest": return new TeamJoinRequest();
             case "#microsoft.graph.teamsAdministration.numberAssignment": return new NumberAssignment();
             case "#microsoft.graph.teamsAdministration.policyIdentifierDetail": return new PolicyIdentifierDetail();
             case "#microsoft.graph.teamsAdministration.teamsAdminRoot": return new TeamsAdminRoot();
@@ -3022,6 +3037,17 @@ public class Entity implements AdditionalDataHolder, BackedModel, Parsable {
             case "#microsoft.graph.workspace": return new Workspace();
             case "#microsoft.graph.x509CertificateAuthenticationMethodConfiguration": return new X509CertificateAuthenticationMethodConfiguration();
             case "#microsoft.graph.x509CertificateCombinationConfiguration": return new X509CertificateCombinationConfiguration();
+        }
+        return null;
+    }
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param discriminatorValue Discriminator value from the payload
+     * @return a {@link Entity}
+     */
+    @jakarta.annotation.Nonnull
+    private static Entity createFromDiscriminatorValue_5(@jakarta.annotation.Nonnull final String discriminatorValue) {
+        switch (discriminatorValue) {
             case "#microsoft.graph.zebraFotaArtifact": return new ZebraFotaArtifact();
             case "#microsoft.graph.zebraFotaConnector": return new ZebraFotaConnector();
             case "#microsoft.graph.zebraFotaDeployment": return new ZebraFotaDeployment();

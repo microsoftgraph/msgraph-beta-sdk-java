@@ -77,11 +77,13 @@ public class PlaceExecutionResult implements AdditionalDataHolder, BackedModel, 
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
         deserializerMap.put("children", (n) -> { this.setChildren(n.getCollectionOfObjectValues(PlaceExecutionResult::createFromDiscriminatorValue)); });
         deserializerMap.put("error", (n) -> { this.setError(n.getObjectValue(PublicError::createFromDiscriminatorValue)); });
         deserializerMap.put("@odata.type", (n) -> { this.setOdataType(n.getStringValue()); });
+        deserializerMap.put("operationType", (n) -> { this.setOperationType(n.getEnumValue(PlaceOperationType::forValue)); });
         deserializerMap.put("succeededPlace", (n) -> { this.setSucceededPlace(n.getObjectValue(Place::createFromDiscriminatorValue)); });
+        deserializerMap.put("targetId", (n) -> { this.setTargetId(n.getStringValue()); });
         return deserializerMap;
     }
     /**
@@ -93,12 +95,28 @@ public class PlaceExecutionResult implements AdditionalDataHolder, BackedModel, 
         return this.backingStore.get("odataType");
     }
     /**
+     * Gets the operationType property value. The operationType property
+     * @return a {@link PlaceOperationType}
+     */
+    @jakarta.annotation.Nullable
+    public PlaceOperationType getOperationType() {
+        return this.backingStore.get("operationType");
+    }
+    /**
      * Gets the succeededPlace property value. The succeededPlace property
      * @return a {@link Place}
      */
     @jakarta.annotation.Nullable
     public Place getSucceededPlace() {
         return this.backingStore.get("succeededPlace");
+    }
+    /**
+     * Gets the targetId property value. The targetId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getTargetId() {
+        return this.backingStore.get("targetId");
     }
     /**
      * Serializes information the current object
@@ -149,10 +167,24 @@ public class PlaceExecutionResult implements AdditionalDataHolder, BackedModel, 
         this.backingStore.set("odataType", value);
     }
     /**
+     * Sets the operationType property value. The operationType property
+     * @param value Value to set for the operationType property.
+     */
+    public void setOperationType(@jakarta.annotation.Nullable final PlaceOperationType value) {
+        this.backingStore.set("operationType", value);
+    }
+    /**
      * Sets the succeededPlace property value. The succeededPlace property
      * @param value Value to set for the succeededPlace property.
      */
     public void setSucceededPlace(@jakarta.annotation.Nullable final Place value) {
         this.backingStore.set("succeededPlace", value);
+    }
+    /**
+     * Sets the targetId property value. The targetId property
+     * @param value Value to set for the targetId property.
+     */
+    public void setTargetId(@jakarta.annotation.Nullable final String value) {
+        this.backingStore.set("targetId", value);
     }
 }

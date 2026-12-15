@@ -26,7 +26,7 @@ public class Chat extends Entity implements Parsable {
         return new Chat();
     }
     /**
-     * Gets the channelMigrationDetails property value. The channelMigrationDetails property
+     * Gets the channelMigrationDetails property value. Details about the migration of the chat to a channel, including the destination channel and team, when the migration occurred, and who initiated it. null if the chat wasn&apos;t migrated. Read-only. Returned by the Get chat and List chats operations. Supports $select. Doesn&apos;t support $filter.
      * @return a {@link ChatToChannelMigrationDetails}
      */
     @jakarta.annotation.Nullable
@@ -263,7 +263,7 @@ public class Chat extends Entity implements Parsable {
         writer.writeStringValue("webUrl", this.getWebUrl());
     }
     /**
-     * Sets the channelMigrationDetails property value. The channelMigrationDetails property
+     * Sets the channelMigrationDetails property value. Details about the migration of the chat to a channel, including the destination channel and team, when the migration occurred, and who initiated it. null if the chat wasn&apos;t migrated. Read-only. Returned by the Get chat and List chats operations. Supports $select. Doesn&apos;t support $filter.
      * @param value Value to set for the channelMigrationDetails property.
      */
     public void setChannelMigrationDetails(@jakarta.annotation.Nullable final ChatToChannelMigrationDetails value) {

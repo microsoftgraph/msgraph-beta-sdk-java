@@ -69,12 +69,13 @@ public class RelationshipPolicy implements AdditionalDataHolder, BackedModel, Pa
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("delegatedAdministrationRoleAssignments", (n) -> { this.setDelegatedAdministrationRoleAssignments(n.getCollectionOfObjectValues(DelegatedAdministrationRoleAssignmentSnapshot::createFromDiscriminatorValue)); });
         deserializerMap.put("governedTenantCanTerminate", (n) -> { this.setGovernedTenantCanTerminate(n.getBooleanValue()); });
         deserializerMap.put("multiTenantApplicationsToProvision", (n) -> { this.setMultiTenantApplicationsToProvision(n.getCollectionOfObjectValues(MultiTenantApplicationsToProvisionSnapshot::createFromDiscriminatorValue)); });
         deserializerMap.put("@odata.type", (n) -> { this.setOdataType(n.getStringValue()); });
         deserializerMap.put("policyId", (n) -> { this.setPolicyId(n.getStringValue()); });
+        deserializerMap.put("relationshipLifetimeInDays", (n) -> { this.setRelationshipLifetimeInDays(n.getIntegerValue()); });
         deserializerMap.put("version", (n) -> { this.setVersion(n.getIntegerValue()); });
         return deserializerMap;
     }
@@ -109,6 +110,14 @@ public class RelationshipPolicy implements AdditionalDataHolder, BackedModel, Pa
     @jakarta.annotation.Nullable
     public String getPolicyId() {
         return this.backingStore.get("policyId");
+    }
+    /**
+     * Gets the relationshipLifetimeInDays property value. The relationship lifetime in whole days captured from the policy template when the snapshot was taken. Nullable. Read-only.
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getRelationshipLifetimeInDays() {
+        return this.backingStore.get("relationshipLifetimeInDays");
     }
     /**
      * Gets the version property value. The version property
@@ -180,6 +189,13 @@ public class RelationshipPolicy implements AdditionalDataHolder, BackedModel, Pa
      */
     public void setPolicyId(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("policyId", value);
+    }
+    /**
+     * Sets the relationshipLifetimeInDays property value. The relationship lifetime in whole days captured from the policy template when the snapshot was taken. Nullable. Read-only.
+     * @param value Value to set for the relationshipLifetimeInDays property.
+     */
+    public void setRelationshipLifetimeInDays(@jakarta.annotation.Nullable final Integer value) {
+        this.backingStore.set("relationshipLifetimeInDays", value);
     }
     /**
      * Sets the version property value. The version property

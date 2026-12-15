@@ -72,14 +72,23 @@ public class AuthenticationBehaviors implements AdditionalDataHolder, BackedMode
         return this.backingStore.get("coopEnforcement");
     }
     /**
+     * Gets the extendRefreshTokenLifetime property value. If true, the maximum refresh token lifetime is unlimited. Every new refresh token issued from an older refresh token receives a fresh 90-day lifetime. If false, the maximum refresh token lifetime is 7 days. After 7 days from the issuance of the first refresh token, refresh tokens can no longer extend their lifetime through re-issuance because the original request timestamp is preserved. If this flag is not set, the default behavior depends on the type: For applications, the maximum lifetime of refresh tokens is unlimited. For Agent Identities, the maximum lifetime of refresh tokens is limited to 7 days.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getExtendRefreshTokenLifetime() {
+        return this.backingStore.get("extendRefreshTokenLifetime");
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
         deserializerMap.put("blockAzureADGraphAccess", (n) -> { this.setBlockAzureADGraphAccess(n.getBooleanValue()); });
         deserializerMap.put("coopEnforcement", (n) -> { this.setCoopEnforcement(n.getBooleanValue()); });
+        deserializerMap.put("extendRefreshTokenLifetime", (n) -> { this.setExtendRefreshTokenLifetime(n.getBooleanValue()); });
         deserializerMap.put("@odata.type", (n) -> { this.setOdataType(n.getStringValue()); });
         deserializerMap.put("removeUnverifiedEmailClaim", (n) -> { this.setRemoveUnverifiedEmailClaim(n.getBooleanValue()); });
         deserializerMap.put("requireClientServicePrincipal", (n) -> { this.setRequireClientServicePrincipal(n.getBooleanValue()); });
@@ -117,6 +126,7 @@ public class AuthenticationBehaviors implements AdditionalDataHolder, BackedMode
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("blockAzureADGraphAccess", this.getBlockAzureADGraphAccess());
         writer.writeBooleanValue("coopEnforcement", this.getCoopEnforcement());
+        writer.writeBooleanValue("extendRefreshTokenLifetime", this.getExtendRefreshTokenLifetime());
         writer.writeStringValue("@odata.type", this.getOdataType());
         writer.writeBooleanValue("removeUnverifiedEmailClaim", this.getRemoveUnverifiedEmailClaim());
         writer.writeBooleanValue("requireClientServicePrincipal", this.getRequireClientServicePrincipal());
@@ -150,6 +160,13 @@ public class AuthenticationBehaviors implements AdditionalDataHolder, BackedMode
      */
     public void setCoopEnforcement(@jakarta.annotation.Nullable final Boolean value) {
         this.backingStore.set("coopEnforcement", value);
+    }
+    /**
+     * Sets the extendRefreshTokenLifetime property value. If true, the maximum refresh token lifetime is unlimited. Every new refresh token issued from an older refresh token receives a fresh 90-day lifetime. If false, the maximum refresh token lifetime is 7 days. After 7 days from the issuance of the first refresh token, refresh tokens can no longer extend their lifetime through re-issuance because the original request timestamp is preserved. If this flag is not set, the default behavior depends on the type: For applications, the maximum lifetime of refresh tokens is unlimited. For Agent Identities, the maximum lifetime of refresh tokens is limited to 7 days.
+     * @param value Value to set for the extendRefreshTokenLifetime property.
+     */
+    public void setExtendRefreshTokenLifetime(@jakarta.annotation.Nullable final Boolean value) {
+        this.backingStore.set("extendRefreshTokenLifetime", value);
     }
     /**
      * Sets the @odata.type property value. The OdataType property

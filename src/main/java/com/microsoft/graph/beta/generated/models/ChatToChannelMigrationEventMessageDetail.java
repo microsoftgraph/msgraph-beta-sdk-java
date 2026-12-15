@@ -40,7 +40,7 @@ public class ChatToChannelMigrationEventMessageDetail extends EventMessageDetail
         return deserializerMap;
     }
     /**
-     * Gets the initiator property value. The initiator property
+     * Gets the initiator property value. Identity of the user who initiated the migration. Read-only.
      * @return a {@link IdentitySet}
      */
     @jakarta.annotation.Nullable
@@ -48,7 +48,7 @@ public class ChatToChannelMigrationEventMessageDetail extends EventMessageDetail
         return this.backingStore.get("initiator");
     }
     /**
-     * Gets the migratedAtDateTime property value. The migratedAtDateTime property
+     * Gets the migratedAtDateTime property value. Date and time when the chat was migrated, in UTC. The timestamp uses ISO 8601 format. Read-only.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -56,7 +56,7 @@ public class ChatToChannelMigrationEventMessageDetail extends EventMessageDetail
         return this.backingStore.get("migratedAtDateTime");
     }
     /**
-     * Gets the sourceChatId property value. The sourceChatId property
+     * Gets the sourceChatId property value. ID of the chat that was migrated. Read-only.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -64,7 +64,7 @@ public class ChatToChannelMigrationEventMessageDetail extends EventMessageDetail
         return this.backingStore.get("sourceChatId");
     }
     /**
-     * Gets the targetChannel property value. The targetChannel property
+     * Gets the targetChannel property value. Identity of the channel that the chat was migrated to, and the team that contains it. Read-only.
      * @return a {@link ChannelIdentity}
      */
     @jakarta.annotation.Nullable
@@ -84,28 +84,28 @@ public class ChatToChannelMigrationEventMessageDetail extends EventMessageDetail
         writer.writeObjectValue("targetChannel", this.getTargetChannel());
     }
     /**
-     * Sets the initiator property value. The initiator property
+     * Sets the initiator property value. Identity of the user who initiated the migration. Read-only.
      * @param value Value to set for the initiator property.
      */
     public void setInitiator(@jakarta.annotation.Nullable final IdentitySet value) {
         this.backingStore.set("initiator", value);
     }
     /**
-     * Sets the migratedAtDateTime property value. The migratedAtDateTime property
+     * Sets the migratedAtDateTime property value. Date and time when the chat was migrated, in UTC. The timestamp uses ISO 8601 format. Read-only.
      * @param value Value to set for the migratedAtDateTime property.
      */
     public void setMigratedAtDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("migratedAtDateTime", value);
     }
     /**
-     * Sets the sourceChatId property value. The sourceChatId property
+     * Sets the sourceChatId property value. ID of the chat that was migrated. Read-only.
      * @param value Value to set for the sourceChatId property.
      */
     public void setSourceChatId(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("sourceChatId", value);
     }
     /**
-     * Sets the targetChannel property value. The targetChannel property
+     * Sets the targetChannel property value. Identity of the channel that the chat was migrated to, and the team that contains it. Read-only.
      * @param value Value to set for the targetChannel property.
      */
     public void setTargetChannel(@jakarta.annotation.Nullable final ChannelIdentity value) {

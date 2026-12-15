@@ -42,6 +42,14 @@ public class GovernanceRelationship extends Entity implements Parsable {
         return this.backingStore.get("creationDateTime");
     }
     /**
+     * Gets the expirationDateTime property value. The date and time when the relationship expires, in ISO 8601 format and UTC. When the governed tenant accepts an initial or renewal request with a policy lifetime, the expiration is the acceptance time plus that lifetime. An early renewal replaces the prior expiration; it doesn&apos;t add time to it. This value is separate from the governance request&apos;s expiration. Nullable; older relationships might not have an expiration date. Read-only.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getExpirationDateTime() {
+        return this.backingStore.get("expirationDateTime");
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
@@ -50,6 +58,7 @@ public class GovernanceRelationship extends Entity implements Parsable {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(super.getFieldDeserializers());
         deserializerMap.put("createdType", (n) -> { this.setCreatedType(n.getEnumValue(RelationshipCreationType::forValue)); });
         deserializerMap.put("creationDateTime", (n) -> { this.setCreationDateTime(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("expirationDateTime", (n) -> { this.setExpirationDateTime(n.getOffsetDateTimeValue()); });
         deserializerMap.put("governedTenantId", (n) -> { this.setGovernedTenantId(n.getStringValue()); });
         deserializerMap.put("governedTenantName", (n) -> { this.setGovernedTenantName(n.getStringValue()); });
         deserializerMap.put("governingTenantId", (n) -> { this.setGoverningTenantId(n.getStringValue()); });
@@ -135,6 +144,13 @@ public class GovernanceRelationship extends Entity implements Parsable {
      */
     public void setCreationDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.backingStore.set("creationDateTime", value);
+    }
+    /**
+     * Sets the expirationDateTime property value. The date and time when the relationship expires, in ISO 8601 format and UTC. When the governed tenant accepts an initial or renewal request with a policy lifetime, the expiration is the acceptance time plus that lifetime. An early renewal replaces the prior expiration; it doesn&apos;t add time to it. This value is separate from the governance request&apos;s expiration. Nullable; older relationships might not have an expiration date. Read-only.
+     * @param value Value to set for the expirationDateTime property.
+     */
+    public void setExpirationDateTime(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.backingStore.set("expirationDateTime", value);
     }
     /**
      * Sets the governedTenantId property value. The Microsoft Entra tenant ID of the governed tenant. Supports $filter (eq, ne) and $orderBy.

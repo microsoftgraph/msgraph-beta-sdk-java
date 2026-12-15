@@ -55,7 +55,7 @@ public class HuntingSavedFunctionItemRequestBuilder extends BaseRequestBuilder {
         this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Void.class);
     }
     /**
-     * Get huntingSavedFunctions from security
+     * Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
      * @return a {@link HuntingSavedFunction}
      * @throws ODataError When receiving a 4XX or 5XX status code
      */
@@ -64,7 +64,7 @@ public class HuntingSavedFunctionItemRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Get huntingSavedFunctions from security
+     * Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link HuntingSavedFunction}
      * @throws ODataError When receiving a 4XX or 5XX status code
@@ -122,7 +122,7 @@ public class HuntingSavedFunctionItemRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Get huntingSavedFunctions from security
+     * Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -130,7 +130,7 @@ public class HuntingSavedFunctionItemRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Get huntingSavedFunctions from security
+     * Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -182,7 +182,7 @@ public class HuntingSavedFunctionItemRequestBuilder extends BaseRequestBuilder {
     public class DeleteRequestConfiguration extends BaseRequestConfiguration {
     }
     /**
-     * Get huntingSavedFunctions from security
+     * Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

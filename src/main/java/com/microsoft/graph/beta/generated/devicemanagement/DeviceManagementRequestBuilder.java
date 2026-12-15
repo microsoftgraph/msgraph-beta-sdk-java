@@ -49,6 +49,7 @@ import com.microsoft.graph.beta.devicemanagement.deviceconfigurationsallmanagedd
 import com.microsoft.graph.beta.devicemanagement.deviceconfigurationuserstatesummaries.DeviceConfigurationUserStateSummariesRequestBuilder;
 import com.microsoft.graph.beta.devicemanagement.devicecustomattributeshellscripts.DeviceCustomAttributeShellScriptsRequestBuilder;
 import com.microsoft.graph.beta.devicemanagement.deviceenrollmentconfigurations.DeviceEnrollmentConfigurationsRequestBuilder;
+import com.microsoft.graph.beta.devicemanagement.deviceesimstatuses.DeviceESimStatusesRequestBuilder;
 import com.microsoft.graph.beta.devicemanagement.devicehealthscripts.DeviceHealthScriptsRequestBuilder;
 import com.microsoft.graph.beta.devicemanagement.devicemanagementpartners.DeviceManagementPartnersRequestBuilder;
 import com.microsoft.graph.beta.devicemanagement.devicemanagementscripts.DeviceManagementScriptsRequestBuilder;
@@ -607,6 +608,14 @@ public class DeviceManagementRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public DeviceEnrollmentConfigurationsRequestBuilder deviceEnrollmentConfigurations() {
         return new DeviceEnrollmentConfigurationsRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the deviceESimStatuses property of the microsoft.graph.deviceManagement entity.
+     * @return a {@link DeviceESimStatusesRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public DeviceESimStatusesRequestBuilder deviceESimStatuses() {
+        return new DeviceESimStatusesRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to manage the deviceHealthScripts property of the microsoft.graph.deviceManagement entity.

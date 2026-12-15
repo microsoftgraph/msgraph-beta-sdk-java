@@ -42,6 +42,7 @@ public class DelegatedAdminCustomer extends Entity implements Parsable {
         deserializerMap.put("displayName", (n) -> { this.setDisplayName(n.getStringValue()); });
         deserializerMap.put("serviceManagementDetails", (n) -> { this.setServiceManagementDetails(n.getCollectionOfObjectValues(DelegatedAdminServiceManagementDetail::createFromDiscriminatorValue)); });
         deserializerMap.put("tenantId", (n) -> { this.setTenantId(n.getStringValue()); });
+        deserializerMap.put("viewpoint", (n) -> { this.setViewpoint(n.getObjectValue(DelegatedAdminCustomerViewpoint::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
@@ -59,6 +60,14 @@ public class DelegatedAdminCustomer extends Entity implements Parsable {
     @jakarta.annotation.Nullable
     public String getTenantId() {
         return this.backingStore.get("tenantId");
+    }
+    /**
+     * Gets the viewpoint property value. The signed-in user&apos;s assigned GDAP roles for this customer. Read-only. Nullable. Returned only when explicitly selected with $select. Populated by filterByCurrentUser; null when selected on ordinary customer list or get requests. Supports $filter (any with eq on unifiedRoles/roleDefinitionId) only through filterByCurrentUser.
+     * @return a {@link DelegatedAdminCustomerViewpoint}
+     */
+    @jakarta.annotation.Nullable
+    public DelegatedAdminCustomerViewpoint getViewpoint() {
+        return this.backingStore.get("viewpoint");
     }
     /**
      * Serializes information the current object
@@ -91,5 +100,12 @@ public class DelegatedAdminCustomer extends Entity implements Parsable {
      */
     public void setTenantId(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("tenantId", value);
+    }
+    /**
+     * Sets the viewpoint property value. The signed-in user&apos;s assigned GDAP roles for this customer. Read-only. Nullable. Returned only when explicitly selected with $select. Populated by filterByCurrentUser; null when selected on ordinary customer list or get requests. Supports $filter (any with eq on unifiedRoles/roleDefinitionId) only through filterByCurrentUser.
+     * @param value Value to set for the viewpoint property.
+     */
+    public void setViewpoint(@jakarta.annotation.Nullable final DelegatedAdminCustomerViewpoint value) {
+        this.backingStore.set("viewpoint", value);
     }
 }

@@ -10,6 +10,7 @@ import com.microsoft.graph.beta.teamtemplatedefinition.item.teamdefinition.compl
 import com.microsoft.graph.beta.teamtemplatedefinition.item.teamdefinition.group.GroupRequestBuilder;
 import com.microsoft.graph.beta.teamtemplatedefinition.item.teamdefinition.incomingchannels.IncomingChannelsRequestBuilder;
 import com.microsoft.graph.beta.teamtemplatedefinition.item.teamdefinition.installedapps.InstalledAppsRequestBuilder;
+import com.microsoft.graph.beta.teamtemplatedefinition.item.teamdefinition.joinrequests.JoinRequestsRequestBuilder;
 import com.microsoft.graph.beta.teamtemplatedefinition.item.teamdefinition.members.MembersRequestBuilder;
 import com.microsoft.graph.beta.teamtemplatedefinition.item.teamdefinition.operations.OperationsRequestBuilder;
 import com.microsoft.graph.beta.teamtemplatedefinition.item.teamdefinition.owners.OwnersRequestBuilder;
@@ -104,6 +105,14 @@ public class TeamDefinitionRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public InstalledAppsRequestBuilder installedApps() {
         return new InstalledAppsRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Provides operations to manage the joinRequests property of the microsoft.graph.team entity.
+     * @return a {@link JoinRequestsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public JoinRequestsRequestBuilder joinRequests() {
+        return new JoinRequestsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Provides operations to manage the members property of the microsoft.graph.team entity.

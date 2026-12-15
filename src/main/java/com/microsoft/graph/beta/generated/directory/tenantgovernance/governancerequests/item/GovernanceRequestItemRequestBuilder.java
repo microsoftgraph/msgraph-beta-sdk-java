@@ -88,7 +88,7 @@ public class GovernanceRequestItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, GovernanceRequest::createFromDiscriminatorValue);
     }
     /**
-     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status.
+     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status. Accepting an initial request creates a governance relationship. Accepting a renewal request renews the existing relationship. If the policy defines a lifetime, the relationship expiration is calculated from the time of acceptance, not the previous expiration. To read the expiration, get the governance relationship.
      * @param body The request body
      * @return a {@link GovernanceRequest}
      * @throws ODataError When receiving a 4XX or 5XX status code
@@ -99,7 +99,7 @@ public class GovernanceRequestItemRequestBuilder extends BaseRequestBuilder {
         return patch(body, null);
     }
     /**
-     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status.
+     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status. Accepting an initial request creates a governance relationship. Accepting a renewal request renews the existing relationship. If the policy defines a lifetime, the relationship expiration is calculated from the time of acceptance, not the previous expiration. To read the expiration, get the governance relationship.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link GovernanceRequest}
@@ -155,7 +155,7 @@ public class GovernanceRequestItemRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status.
+     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status. Accepting an initial request creates a governance relationship. Accepting a renewal request renews the existing relationship. If the policy defines a lifetime, the relationship expiration is calculated from the time of acceptance, not the previous expiration. To read the expiration, get the governance relationship.
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -164,7 +164,7 @@ public class GovernanceRequestItemRequestBuilder extends BaseRequestBuilder {
         return toPatchRequestInformation(body, null);
     }
     /**
-     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status.
+     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status. Accepting an initial request creates a governance relationship. Accepting a renewal request renews the existing relationship. If the policy defines a lifetime, the relationship expiration is calculated from the time of acceptance, not the previous expiration. To read the expiration, get the governance relationship.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

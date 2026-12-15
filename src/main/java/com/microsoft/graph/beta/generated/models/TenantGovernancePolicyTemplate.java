@@ -71,6 +71,7 @@ public class TenantGovernancePolicyTemplate extends Entity implements Parsable {
         deserializerMap.put("governedTenantCanTerminate", (n) -> { this.setGovernedTenantCanTerminate(n.getBooleanValue()); });
         deserializerMap.put("lastModifiedDateTime", (n) -> { this.setLastModifiedDateTime(n.getOffsetDateTimeValue()); });
         deserializerMap.put("multiTenantApplicationsToProvision", (n) -> { this.setMultiTenantApplicationsToProvision(n.getCollectionOfObjectValues(MultiTenantApplicationsToProvision::createFromDiscriminatorValue)); });
+        deserializerMap.put("relationshipLifetimeInDays", (n) -> { this.setRelationshipLifetimeInDays(n.getIntegerValue()); });
         deserializerMap.put("version", (n) -> { this.setVersion(n.getStringValue()); });
         return deserializerMap;
     }
@@ -99,6 +100,14 @@ public class TenantGovernancePolicyTemplate extends Entity implements Parsable {
         return this.backingStore.get("multiTenantApplicationsToProvision");
     }
     /**
+     * Gets the relationshipLifetimeInDays property value. The relationship lifetime in whole days, from 1 through 730, inclusive. Nullable.
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getRelationshipLifetimeInDays() {
+        return this.backingStore.get("relationshipLifetimeInDays");
+    }
+    /**
      * Gets the version property value. The version of the policy template. Version count increased by 1 when updated. Supports $filter (lt, le, gt, ge, eq, ne) and $orderBy.
      * @return a {@link String}
      */
@@ -120,6 +129,7 @@ public class TenantGovernancePolicyTemplate extends Entity implements Parsable {
         writer.writeBooleanValue("governedTenantCanTerminate", this.getGovernedTenantCanTerminate());
         writer.writeOffsetDateTimeValue("lastModifiedDateTime", this.getLastModifiedDateTime());
         writer.writeCollectionOfObjectValues("multiTenantApplicationsToProvision", this.getMultiTenantApplicationsToProvision());
+        writer.writeIntegerValue("relationshipLifetimeInDays", this.getRelationshipLifetimeInDays());
         writer.writeStringValue("version", this.getVersion());
     }
     /**
@@ -170,6 +180,13 @@ public class TenantGovernancePolicyTemplate extends Entity implements Parsable {
      */
     public void setMultiTenantApplicationsToProvision(@jakarta.annotation.Nullable final java.util.List<MultiTenantApplicationsToProvision> value) {
         this.backingStore.set("multiTenantApplicationsToProvision", value);
+    }
+    /**
+     * Sets the relationshipLifetimeInDays property value. The relationship lifetime in whole days, from 1 through 730, inclusive. Nullable.
+     * @param value Value to set for the relationshipLifetimeInDays property.
+     */
+    public void setRelationshipLifetimeInDays(@jakarta.annotation.Nullable final Integer value) {
+        this.backingStore.set("relationshipLifetimeInDays", value);
     }
     /**
      * Sets the version property value. The version of the policy template. Version count increased by 1 when updated. Supports $filter (lt, le, gt, ge, eq, ne) and $orderBy.

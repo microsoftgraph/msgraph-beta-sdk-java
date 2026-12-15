@@ -60,19 +60,21 @@ public class HuntingSavedFunctionsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/security/huntingSavedFunctions{?%24count,%24expand,%24filter,%24orderby,%24search,%24select,%24skip,%24top}", rawUrl);
     }
     /**
-     * Get huntingSavedFunctions from security
+     * Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function&apos;s Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user&apos;s existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
      * @return a {@link HuntingSavedFunctionCollectionResponse}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/security-list-huntingsavedfunctions?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public HuntingSavedFunctionCollectionResponse get() {
         return get(null);
     }
     /**
-     * Get huntingSavedFunctions from security
+     * Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function&apos;s Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user&apos;s existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link HuntingSavedFunctionCollectionResponse}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/security-list-huntingsavedfunctions?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public HuntingSavedFunctionCollectionResponse get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
@@ -82,21 +84,23 @@ public class HuntingSavedFunctionsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, HuntingSavedFunctionCollectionResponse::createFromDiscriminatorValue);
     }
     /**
-     * Create new navigation property to huntingSavedFunctions for security
+     * Create a huntingSavedFunction with a caller-provided, immutable ID. Delegated calls respect the signed-in user&apos;s existing Defender hunting access. Application-only callers can create only shared organizational functions and must set isShared to true.
      * @param body The request body
      * @return a {@link HuntingSavedFunction}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/security-post-huntingsavedfunctions?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public HuntingSavedFunction post(@jakarta.annotation.Nonnull final HuntingSavedFunction body) {
         return post(body, null);
     }
     /**
-     * Create new navigation property to huntingSavedFunctions for security
+     * Create a huntingSavedFunction with a caller-provided, immutable ID. Delegated calls respect the signed-in user&apos;s existing Defender hunting access. Application-only callers can create only shared organizational functions and must set isShared to true.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link HuntingSavedFunction}
      * @throws ODataError When receiving a 4XX or 5XX status code
+     * @see <a href="https://learn.microsoft.com/graph/api/security-post-huntingsavedfunctions?view=graph-rest-beta">Find more info here</a>
      */
     @jakarta.annotation.Nullable
     public HuntingSavedFunction post(@jakarta.annotation.Nonnull final HuntingSavedFunction body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
@@ -107,7 +111,7 @@ public class HuntingSavedFunctionsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, HuntingSavedFunction::createFromDiscriminatorValue);
     }
     /**
-     * Get huntingSavedFunctions from security
+     * Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function&apos;s Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user&apos;s existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -115,7 +119,7 @@ public class HuntingSavedFunctionsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Get huntingSavedFunctions from security
+     * Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function&apos;s Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user&apos;s existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -127,7 +131,7 @@ public class HuntingSavedFunctionsRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Create new navigation property to huntingSavedFunctions for security
+     * Create a huntingSavedFunction with a caller-provided, immutable ID. Delegated calls respect the signed-in user&apos;s existing Defender hunting access. Application-only callers can create only shared organizational functions and must set isShared to true.
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -136,7 +140,7 @@ public class HuntingSavedFunctionsRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Create new navigation property to huntingSavedFunctions for security
+     * Create a huntingSavedFunction with a caller-provided, immutable ID. Delegated calls respect the signed-in user&apos;s existing Defender hunting access. Application-only callers can create only shared organizational functions and must set isShared to true.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
@@ -161,7 +165,7 @@ public class HuntingSavedFunctionsRequestBuilder extends BaseRequestBuilder {
         return new HuntingSavedFunctionsRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Get huntingSavedFunctions from security
+     * Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function&apos;s Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user&apos;s existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

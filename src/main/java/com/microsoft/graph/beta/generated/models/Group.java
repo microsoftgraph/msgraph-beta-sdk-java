@@ -156,7 +156,7 @@ public class Group extends DirectoryObject implements Parsable {
         return this.backingStore.get("description");
     }
     /**
-     * Gets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can&apos;t be added as members. You can set this property only for security groups that have isAssignableToRole set to false. The property is read-only for Microsoft 365 groups and groups that have isAssignableToRole set to true. Not nullable. Requires $select to retrieve. Supports $filter (eq). The least privileged permission to read or write this property is Group-NestingSupport.ReadWrite.All.
+     * Gets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can&apos;t be added as members. You can set this property only when you create a security group that has isAssignableToRole set to false. After the group is created, this property is read-only. Not nullable. Requires $select to retrieve. Supports $filter (eq).
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -301,6 +301,7 @@ public class Group extends DirectoryObject implements Parsable {
         deserializerMap.put("serviceProvisioningErrors", (n) -> { this.setServiceProvisioningErrors(n.getCollectionOfObjectValues(ServiceProvisioningError::createFromDiscriminatorValue)); });
         deserializerMap.put("settings", (n) -> { this.setSettings(n.getCollectionOfObjectValues(DirectorySetting::createFromDiscriminatorValue)); });
         deserializerMap.put("sites", (n) -> { this.setSites(n.getCollectionOfObjectValues(Site::createFromDiscriminatorValue)); });
+        deserializerMap.put("sponsorOf", (n) -> { this.setSponsorOf(n.getCollectionOfObjectValues(DirectoryObject::createFromDiscriminatorValue)); });
         deserializerMap.put("team", (n) -> { this.setTeam(n.getObjectValue(Team::createFromDiscriminatorValue)); });
         deserializerMap.put("theme", (n) -> { this.setTheme(n.getStringValue()); });
         deserializerMap.put("threads", (n) -> { this.setThreads(n.getCollectionOfObjectValues(ConversationThread::createFromDiscriminatorValue)); });
@@ -724,6 +725,14 @@ public class Group extends DirectoryObject implements Parsable {
         return this.backingStore.get("sites");
     }
     /**
+     * Gets the sponsorOf property value. The directory objects that the group directly sponsors. Can include applications, service principals, users, and their derived types. Doesn&apos;t include objects sponsored separately by group members. Read-only.
+     * @return a {@link java.util.List<DirectoryObject>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<DirectoryObject> getSponsorOf() {
+        return this.backingStore.get("sponsorOf");
+    }
+    /**
      * Gets the team property value. The team associated with this group.
      * @return a {@link Team}
      */
@@ -901,6 +910,7 @@ public class Group extends DirectoryObject implements Parsable {
         writer.writeCollectionOfObjectValues("serviceProvisioningErrors", this.getServiceProvisioningErrors());
         writer.writeCollectionOfObjectValues("settings", this.getSettings());
         writer.writeCollectionOfObjectValues("sites", this.getSites());
+        writer.writeCollectionOfObjectValues("sponsorOf", this.getSponsorOf());
         writer.writeObjectValue("team", this.getTeam());
         writer.writeStringValue("theme", this.getTheme());
         writer.writeCollectionOfObjectValues("threads", this.getThreads());
@@ -1027,7 +1037,7 @@ public class Group extends DirectoryObject implements Parsable {
         this.backingStore.set("description", value);
     }
     /**
-     * Sets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can&apos;t be added as members. You can set this property only for security groups that have isAssignableToRole set to false. The property is read-only for Microsoft 365 groups and groups that have isAssignableToRole set to true. Not nullable. Requires $select to retrieve. Supports $filter (eq). The least privileged permission to read or write this property is Group-NestingSupport.ReadWrite.All.
+     * Sets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can&apos;t be added as members. You can set this property only when you create a security group that has isAssignableToRole set to false. After the group is created, this property is read-only. Not nullable. Requires $select to retrieve. Supports $filter (eq).
      * @param value Value to set for the disableNesting property.
      */
     public void setDisableNesting(@jakarta.annotation.Nullable final Boolean value) {
@@ -1438,6 +1448,13 @@ public class Group extends DirectoryObject implements Parsable {
      */
     public void setSites(@jakarta.annotation.Nullable final java.util.List<Site> value) {
         this.backingStore.set("sites", value);
+    }
+    /**
+     * Sets the sponsorOf property value. The directory objects that the group directly sponsors. Can include applications, service principals, users, and their derived types. Doesn&apos;t include objects sponsored separately by group members. Read-only.
+     * @param value Value to set for the sponsorOf property.
+     */
+    public void setSponsorOf(@jakarta.annotation.Nullable final java.util.List<DirectoryObject> value) {
+        this.backingStore.set("sponsorOf", value);
     }
     /**
      * Sets the team property value. The team associated with this group.

@@ -45,6 +45,14 @@ public class User extends DirectoryObject implements Parsable {
         return this.backingStore.get("aboutMe");
     }
     /**
+     * Gets the accessibleTenants property value. The accessibleTenants property
+     * @return a {@link java.util.List<AccessibleTenant>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<AccessibleTenant> getAccessibleTenants() {
+        return this.backingStore.get("accessibleTenants");
+    }
+    /**
      * Gets the accountEnabled property value. true if the account is enabled; otherwise, false. This property is required when creating the object. Supports $filter (eq, ne, not, and in). This property is subject to sensitive action restrictions; only specific privileged administrator roles can update it.
      * @return a {@link Boolean}
      */
@@ -261,7 +269,7 @@ public class User extends DirectoryObject implements Parsable {
         return this.backingStore.get("cloudRealtimeCommunicationInfo");
     }
     /**
-     * Gets the communications property value. The user&apos;s communications settings on Teams.
+     * Gets the communications property value. The user&apos;s communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
      * @return a {@link UserCloudCommunication}
      */
     @jakarta.annotation.Nullable
@@ -532,6 +540,7 @@ public class User extends DirectoryObject implements Parsable {
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(super.getFieldDeserializers());
         deserializerMap.put("aboutMe", (n) -> { this.setAboutMe(n.getStringValue()); });
+        deserializerMap.put("accessibleTenants", (n) -> { this.setAccessibleTenants(n.getCollectionOfObjectValues(AccessibleTenant::createFromDiscriminatorValue)); });
         deserializerMap.put("accountEnabled", (n) -> { this.setAccountEnabled(n.getBooleanValue()); });
         deserializerMap.put("activities", (n) -> { this.setActivities(n.getCollectionOfObjectValues(UserActivity::createFromDiscriminatorValue)); });
         deserializerMap.put("adhocCalls", (n) -> { this.setAdhocCalls(n.getCollectionOfObjectValues(AdhocCall::createFromDiscriminatorValue)); });
@@ -1447,7 +1456,7 @@ public class User extends DirectoryObject implements Parsable {
         return this.backingStore.get("solutions");
     }
     /**
-     * Gets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that&apos;s a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, $top, and $skip.
+     * Gets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that&apos;s a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, and $top.
      * @return a {@link java.util.List<DirectoryObject>}
      */
     @jakarta.annotation.Nullable
@@ -1574,6 +1583,7 @@ public class User extends DirectoryObject implements Parsable {
         Objects.requireNonNull(writer);
         super.serialize(writer);
         writer.writeStringValue("aboutMe", this.getAboutMe());
+        writer.writeCollectionOfObjectValues("accessibleTenants", this.getAccessibleTenants());
         writer.writeBooleanValue("accountEnabled", this.getAccountEnabled());
         writer.writeCollectionOfObjectValues("activities", this.getActivities());
         writer.writeCollectionOfObjectValues("adhocCalls", this.getAdhocCalls());
@@ -1749,6 +1759,13 @@ public class User extends DirectoryObject implements Parsable {
      */
     public void setAboutMe(@jakarta.annotation.Nullable final String value) {
         this.backingStore.set("aboutMe", value);
+    }
+    /**
+     * Sets the accessibleTenants property value. The accessibleTenants property
+     * @param value Value to set for the accessibleTenants property.
+     */
+    public void setAccessibleTenants(@jakarta.annotation.Nullable final java.util.List<AccessibleTenant> value) {
+        this.backingStore.set("accessibleTenants", value);
     }
     /**
      * Sets the accountEnabled property value. true if the account is enabled; otherwise, false. This property is required when creating the object. Supports $filter (eq, ne, not, and in). This property is subject to sensitive action restrictions; only specific privileged administrator roles can update it.
@@ -1940,7 +1957,7 @@ public class User extends DirectoryObject implements Parsable {
         this.backingStore.set("cloudRealtimeCommunicationInfo", value);
     }
     /**
-     * Sets the communications property value. The user&apos;s communications settings on Teams.
+     * Sets the communications property value. The user&apos;s communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
      * @param value Value to set for the communications property.
      */
     public void setCommunications(@jakarta.annotation.Nullable final UserCloudCommunication value) {
@@ -2822,7 +2839,7 @@ public class User extends DirectoryObject implements Parsable {
         this.backingStore.set("solutions", value);
     }
     /**
-     * Sets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that&apos;s a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, $top, and $skip.
+     * Sets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that&apos;s a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, and $top.
      * @param value Value to set for the sponsorOf property.
      */
     public void setSponsorOf(@jakarta.annotation.Nullable final java.util.List<DirectoryObject> value) {
